@@ -2531,7 +2531,7 @@ const NORMA_ALGOLIA = {
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxwxRuoqciTYFUd6GB0P-vKMF4ctptuTD6Ir0NX1_IEFN9rmL1tK5omrkH3rWv_Z7vHQw/exec';
+const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbw4MM13kgcWMYiLscphfciQSu2IA-jbEJ4e0ADcGHZ5rmg7g6MmcScpKqeF10oTn_gMHQ/exec';
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
       authDomain: "santa-182f9.firebaseapp.com",
@@ -2558,6 +2558,7 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxwxRuoqciTYFUd
         penny: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="PENNY"><rect x="6" y="4" width="108" height="48" rx="8" fill="#CD1414"/><text x="60" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1">PENNY</text><rect x="20" y="41" width="80" height="4" rx="2" fill="#FFD500"/></svg>`,
         rossmann: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="ROSSMANN"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/><rect x="10" y="8" width="100" height="40" rx="5" fill="#C8102E"/><text x="60" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.8">ROSSMANN</text></svg>`,
         netto: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Netto"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><text x="60" y="36" text-anchor="middle" fill="#E30613" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="0.5">Netto</text></svg>`,
+        action: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Netto"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><text x="60" y="36" text-anchor="middle" fill="#E30613" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="0.5">Netto</text></svg>`,
       };
       return logos[storeId] || logos.aldi_nord;
     }
@@ -2567,12 +2568,12 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxwxRuoqciTYFUd
       { id: 'dm', name: 'dm', bannerBg: '#1E2A78', bannerText: '#FFFFFF', dotColor: '#E6007E', active: true, siteSearchBase: 'https://www.dm.de/search?query=' },
       { id: 'lidl', name: 'Lidl', bannerBg: '#0050AA', bannerText: '#FFF000', dotColor: '#FFF000', active: true, siteSearchBase: 'https://www.lidl.de/q/search?q=' },
       { id: 'rewe', name: 'REWE', bannerBg: '#CC071E', bannerText: '#FFFFFF', dotColor: '#FCA5A5', active: false, siteSearchBase: 'https://shop.rewe.de/productList?search=' },
-      { id: 'edeka', name: 'EDEKA', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: false, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },
-      { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
+{ id: 'edeka', name: 'EDEKA', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },      { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
       { id: 'penny', name: 'PENNY', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
-      { id: 'rossmann', name: 'ROSSMANN', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
+      { id: 'rossmann', name: 'ROSSMANN გასასწორებელია', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
       { id: 'norma', name: 'NORMA', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' },
-      { id: 'netto', name: 'Netto', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=' }
+      { id: 'netto', name: 'Netto გასასწორებელია', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=' },
+      { id: 'action', name: 'Action', bannerBg: '#001489', bannerText: '#FFFFFF', dotColor: '#62B5E5', active: true, siteSearchBase: 'https://www.action.com/de-de/search/?q=' }
     ];
 
     function getStoreById(storeId) {
@@ -4165,6 +4166,380 @@ netto: {
           return found;
         }
       },
+
+      edeka: {
+        _parseHtml(html, searchQuery, onlyPromos = false) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const items = [];
+          const seenKeys = new Set();
+
+          const tiles = Array.from(doc.querySelectorAll('#searchList .product-list > li, .product-item'));
+          tiles.forEach((el, idx) => {
+            const container = el.classList.contains('product-item') ? el : el.querySelector('.product-item');
+            if (!container) return;
+
+            const aidInput = el.querySelector('input[name="aid"]');
+            const actionBtn = container.querySelector('.jq_ajaxArticleToBasketBtn');
+            const id = String(
+              aidInput?.getAttribute('value') ||
+              actionBtn?.getAttribute('data-ArToBaConf_sArticleId') ||
+              `edeka_${idx}`
+            ).trim();
+
+            const name = (container.querySelector('.product-details a.title h2, .product-details h2')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!name) return;
+
+            const priceText = container.querySelector('.pricing-wrapper .price')?.textContent || '';
+            const price = parseAnyPrice(priceText);
+            if (price <= 0) return;
+
+            const basePriceText = (container.querySelector('.pricing-wrapper .price-note')?.textContent || '')
+              .replace(/\s+/g, ' ')
+              .trim();
+
+            const imgEl = container.querySelector('.product-image img');
+            const rawImg = imgEl?.getAttribute('src') || imgEl?.getAttribute('data-src') || '';
+            const image = rawImg.startsWith('/') ? `https://edeka24.de${rawImg}` : rawImg;
+
+            const linkHref = container.querySelector('.product-image a')?.getAttribute('href') || '';
+            const productUrl = linkHref
+              ? (linkHref.startsWith('http') ? linkHref : `https://edeka24.de${linkHref}`)
+              : `https://edeka24.de/index.php?cl=search&searchparam=${encodeURIComponent(searchQuery || name)}`;
+
+            const isNew = Boolean(container.querySelector('.flags .new-badge'));
+            const isBio = Array.from(container.querySelectorAll('.characteristics .badge-text'))
+              .some(b => /bio/i.test(b.textContent || ''));
+
+            const isDiscount = /aktion|reduziert|angebot|rabatt|%/i.test(
+              container.querySelector('.flags')?.textContent || ''
+            );
+            if (onlyPromos && !isDiscount && !isNew) return;
+
+            const brandName = name.split(' ')[0] || 'EDEKA';
+            const isCooling = /frische milch|gekühlt|butter|käse|joghurt|quark|sahne/i.test(name);
+            const isAlcohol = /wein|sekt|bier|vodka|whisky|rum|gin|likör/i.test(name);
+            const isNonFood = /seife|shampoo|duschgel|reiniger|waschmittel|zahnpasta|tier/i.test(name);
+            const vatClass = (isAlcohol || isNonFood) ? 'B' : 'A';
+
+            const mapKey = makeProdMapKey('edeka', id);
+            if (seenKeys.has(mapKey)) return;
+            seenKeys.add(mapKey);
+
+            const parsed = {
+              storeId: 'edeka',
+              storeName: 'EDEKA',
+              objectID: id,
+              mapKey,
+              productUrl,
+              name,
+              brandName,
+              salesUnit: isBio ? 'BIO' : '',
+              price,
+              strikePrice: null,
+              strikeLabel: '',
+              discountPct: isDiscount ? 'Aktion' : null,
+              discountNum: isDiscount ? 10 : 0,
+              hasDiscount: isDiscount,
+              extraBadge: isNew ? 'NEU' : (isBio ? 'BIO' : ''),
+              isAngebote: isDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'EDEKA24 Angebote',
+              basePriceText,
+              depositValue: 0,
+              vatClass,
+              isCooling,
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: '',
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: [isBio ? 'Bio-Produkte' : 'Lebensmittel'],
+              lvl1: [isBio ? 'Bio-Produkte' : 'Lebensmittel']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          });
+
+          return items;
+        },
+
+        async _fetchSearchHtml(query, page = 0) {
+          const q = (query || '').trim() || 'milch';
+          if (!DM_CUSTOM_PROXY) throw new Error('EDEKA-ისთვის საჭიროა DM_CUSTOM_PROXY');
+          const url = `https://www.edeka24.de/index.php?cl=search&searchparam=${encodeURIComponent(q)}&pgNr=${page}`;
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(url)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`EDEKA HTTP ${resp.status}`);
+          return resp.text();
+        },
+
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'milch';
+          const html = await this._fetchSearchHtml(q, page);
+          const items = this._parseHtml(html, q, false).slice(0, hitsPerPage);
+          return { items, nbPages: items.length >= 10 ? 5 : 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = (cat.dmQuery || cat.query || 'milch').split(/[&,]/)[0].trim() || 'milch';
+          const html = await this._fetchSearchHtml(q, 0);
+          return this._parseHtml(html, q, false);
+        },
+
+        async fetchPromos() {
+          const html = await this._fetchSearchHtml('aktionen', 0);
+          return this._parseHtml(html, 'aktionen', true).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('milch', 0, 60);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
+
+action: {
+        _extractNextProducts(html) {
+          const productsById = new Map();
+          const chunks = Array.from(html.matchAll(/self\.__next_f\.push\(\[1,\s*"([\s\S]*?)"\]\)/g));
+          for (const m of chunks) {
+            let decoded = '';
+            try {
+              decoded = JSON.parse(`"${m[1]}"`);
+            } catch (_) {
+              continue;
+            }
+            const idx = decoded.indexOf('"product":');
+            if (idx === -1) continue;
+
+            // მოძებნე ყველა "product":{...} ბლოკი
+            let pos = 0;
+            while ((pos = decoded.indexOf('"product":{', pos)) !== -1) {
+              const start = pos + '"product":'.length;
+              let depth = 0;
+              let inStr = false;
+              let esc = false;
+              let end = -1;
+              for (let i = start; i < decoded.length; i++) {
+                const ch = decoded[i];
+                if (esc) { esc = false; continue; }
+                if (ch === '\\') { esc = true; continue; }
+                if (ch === '"') { inStr = !inStr; continue; }
+                if (inStr) continue;
+                if (ch === '{') depth++;
+                else if (ch === '}') {
+                  depth--;
+                  if (depth === 0) { end = i + 1; break; }
+                }
+              }
+              if (end === -1) break;
+              try {
+                const obj = JSON.parse(decoded.slice(start, end));
+                if (obj && obj.id && obj.title) {
+                  productsById.set(String(obj.id), obj);
+                }
+              } catch (_) {}
+              pos = end;
+            }
+          }
+          return Array.from(productsById.values());
+        },
+
+        _parseHtml(html, searchQuery, onlyPromos = false) {
+          const items = [];
+          const seenKeys = new Set();
+          const rscProducts = this._extractNextProducts(html);
+
+          const pushNormalized = (raw, fallbackIdx = 0) => {
+            const id = String(raw.id || raw.code || `action_${fallbackIdx}`).trim();
+            const name = String(raw.title || raw.name || '').replace(/\s+/g, ' ').trim();
+            if (!name) return;
+
+            const price = Number(raw.price?.current?.amount ?? raw.price ?? 0);
+            if (!(price > 0)) return;
+
+            const strikeRaw = raw.price?.original?.amount;
+            const strikePrice = strikeRaw && Number(strikeRaw) > price ? Number(strikeRaw) : null;
+            const pctRaw = raw.priceAbtestData?.discount?.percentage || '';
+            const discountNum = strikePrice
+              ? Math.max(1, Math.round(((strikePrice - price) / strikePrice) * 100))
+              : (parseInt(String(pctRaw).replace(/[^\d]/g, ''), 10) || 0);
+            const hasDiscount = Boolean(strikePrice || raw.isDeal || discountNum > 0);
+
+            const stickers = Array.isArray(raw.stickers) ? raw.stickers : [];
+            const dealSticker = stickers.find(s => s && s.code === 'IS_DEAL');
+            const isEco = stickers.some(s => s && s.code === 'IS_SUSTAINABLE_CHOICE');
+
+            if (onlyPromos && !hasDiscount && !raw.isNew) return;
+
+            const basePriceText = String(raw.price?.unitInfo?.formatted || '').replace(/\s+/g, ' ').trim();
+            const rawImg = String(raw.image || (Array.isArray(raw.assets) ? raw.assets[0] : '') || '');
+            const image = rawImg
+              ? (rawImg.includes('/image/upload/') && !rawImg.includes('/t_digital_product_image/')
+                  ? rawImg.replace('/image/upload/', '/image/upload/t_digital_product_image/w_640/') + '.webp'
+                  : rawImg)
+              : '';
+
+            const gallery = Array.isArray(raw.assets) && raw.assets.length
+              ? raw.assets.map(u =>
+                  u.includes('/image/upload/') && !u.includes('/t_digital_product_image/')
+                    ? u.replace('/image/upload/', '/image/upload/t_digital_product_image/w_1080/') + '.webp'
+                    : u
+                )
+              : (image ? [image] : []);
+
+            const href = String(raw.href || '').trim();
+            const productUrl = href
+              ? (href.startsWith('http') ? href : `https://www.action.com${href}`)
+              : `https://www.action.com/de-de/search/?q=${encodeURIComponent(searchQuery || name)}`;
+
+            const brandName = String(raw.brand || name.split(' ')[0] || 'Action').trim();
+            const isNonFood = !/essen|trinken|schokolade|kaffee|tee|nüsse|chips|getränk/i.test(
+              `${name} ${raw.description || ''}`
+            );
+
+            const mapKey = makeProdMapKey('action', id);
+            if (seenKeys.has(mapKey)) return;
+            seenKeys.add(mapKey);
+
+            const parsed = {
+              storeId: 'action',
+              storeName: 'Action',
+              objectID: id,
+              mapKey,
+              productUrl,
+              name,
+              brandName,
+              salesUnit: isEco ? 'Nachhaltig' : '',
+              price,
+              strikePrice,
+              strikeLabel: strikePrice ? 'Vorher' : '',
+              discountPct: hasDiscount ? (pctRaw || `-${discountNum}%`) : null,
+              discountNum,
+              hasDiscount,
+              extraBadge: raw.isNew ? 'NEU' : (isEco ? 'ECO' : ''),
+              isAngebote: hasDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: dealSticker?.subValue || '',
+              promoDateKey: dealSticker?.subValue || 'ongoing',
+              promoDateGroupTitle: dealSticker?.subValue ? `Aktion ${dealSticker.subValue}` : 'Action Angebote',
+              basePriceText,
+              depositValue: 0,
+              vatClass: isNonFood ? 'B' : 'A',
+              isCooling: false,
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: String(raw.description || '').trim(),
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery,
+              seals: isEco ? ['Nachhaltigkeit'] : [],
+              lvl0: ['Non-Food'],
+              lvl1: ['Non-Food']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          };
+
+          if (rscProducts.length > 0) {
+            rscProducts.forEach((p, i) => pushNormalized(p, i));
+            return items;
+          }
+
+          // Fallback: DOM parsing
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('[data-testid="product-card"]').forEach((card, idx) => {
+            const link = card.querySelector('[data-testid="product-card-link"]');
+            const href = link?.getAttribute('href') || '';
+            const idMatch = href.match(/\/p\/(\d+)\//);
+            const id = idMatch ? idMatch[1] : `action_dom_${idx}`;
+            const title = card.querySelector('[data-testid="product-card-title"]')?.textContent || '';
+            const desc = card.querySelector('[data-testid="product-card-description"]')?.textContent || '';
+            const whole = card.querySelector('[data-testid="product-card-price-whole"]')?.textContent || '0';
+            const frac = card.querySelector('[data-testid="product-card-price-fractional"]')?.textContent || '00';
+            const price = parseAnyPrice(`${whole},${frac}`);
+            const unit = card.querySelector('[data-testid="product-card-price-description"]')?.textContent || '';
+            const img = card.querySelector('[data-testid="product-card-image"]')?.getAttribute('src') || '';
+            const isDeal = Boolean(card.querySelector('[data-testid="product-tag"]'));
+            pushNormalized({
+              id,
+              href,
+              title,
+              description: desc,
+              image: img,
+              assets: img ? [img] : [],
+              isDeal,
+              price: { current: { amount: price }, unitInfo: { formatted: unit } }
+            }, idx);
+          });
+
+          return items;
+        },
+
+        async _fetchSearchHtml(query, page = 0) {
+          const q = (query || '').trim() || 'papier';
+          if (!DM_CUSTOM_PROXY) throw new Error('Action-ისთვის საჭიროა DM_CUSTOM_PROXY');
+          const nextPage = Math.max(1, Number(page) + 1);
+          const url = `https://www.action.com/de-de/search/?q=${encodeURIComponent(q)}&page=${nextPage}`;
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(url)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`Action HTTP ${resp.status}`);
+          return resp.text();
+        },
+
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'papier';
+          const html = await this._fetchSearchHtml(q, page);
+          const nbMatch = html.match(/"numberOfPages":(\d+)/);
+          const nbPages = nbMatch ? Math.max(1, Number(nbMatch[1])) : 1;
+          const items = this._parseHtml(html, q, false).slice(0, hitsPerPage);
+          return { items, nbPages };
+        },
+
+        async fetchCategory(cat) {
+          const q = (cat.dmQuery || cat.query || 'papier').split(/[&,]/)[0].trim() || 'papier';
+          const html = await this._fetchSearchHtml(q, 0);
+          return this._parseHtml(html, q, false);
+        },
+
+        async fetchPromos() {
+          const html = await this._fetchSearchHtml('wochenangebote', 0);
+          return this._parseHtml(html, 'wochenangebote', true).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('papier', 0, 60);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
      };
 
     // =========================================================================
@@ -4392,90 +4767,109 @@ function enterCompareMode() {
 
     let assortmentLoadVersion = 0;
 
-    async function resetAndLoadAssortment() {
-      assortmentLoadVersion++;
-      const selectedCats = getActiveCategoryObjects();
-      state.assortmentQueue = selectedCats.length > 0 ? selectedCats : [...DEFAULT_ASSORTMENT_QUEUE];
-      state.assortmentSections = [];
-      state.assortmentNextCatIdx = 0;
-      state.assortmentSeenIds = new Set();
+let assortmentTimer = null;
+
+async function resetAndLoadAssortment() {
+  assortmentLoadVersion++;
+  clearTimeout(assortmentTimer);
+
+  const selectedCats = getActiveCategoryObjects();
+  state.assortmentQueue = selectedCats.length > 0 ? selectedCats : [...DEFAULT_ASSORTMENT_QUEUE];
+  state.assortmentSections = [];
+  state.assortmentNextCatIdx = 0;
+  state.assortmentSeenIds = new Set();
+  state.assortmentLoading = true;
+
+  document.getElementById('catalogContent').innerHTML = '';
+  updateCatalogMetaAndSentinel();
+
+  await loadNextAssortmentChunk({ force: true, emptyRetries: 0 });
+}
+
+async function loadNextAssortmentChunk(opts = {}) {
+  if (!isCategoryAssortmentMode()) {
+    state.assortmentLoading = false;
+    return;
+  }
+  if (state.assortmentLoading && !opts.force) return;
+
+  const myVersion = assortmentLoadVersion;
+  const adapter = STORE_ADAPTERS[state.currentStoreId];
+  if (!adapter) {
+    state.assortmentLoading = false;
+    updateCatalogMetaAndSentinel();
+    return;
+  }
+
+  state.assortmentLoading = true;
+  updateCatalogMetaAndSentinel();
+
+  try {
+    const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
+    if (lastSec && lastSec.shownCount < lastSec.items.length) {
+      const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 16);
+      const newlyVisible = lastSec.items.slice(lastSec.shownCount, nextCount);
+      lastSec.shownCount = nextCount;
+      appendCardsToSection(lastSec.cat.id, newlyVisible);
+      return;
+    }
+
+    const emptyRetries = opts.emptyRetries || 0;
+    const maxEmptyRetries = 3;
+
+    if (state.assortmentNextCatIdx >= state.assortmentQueue.length || emptyRetries >= maxEmptyRetries) {
+      return;
+    }
+
+    const cat = state.assortmentQueue[state.assortmentNextCatIdx++];
+    let filtered = [];
+    try {
+      filtered = await adapter.fetchCategory(cat);
+    } catch (catErr) {
+      console.warn('Category fetch skipped:', cat.id, catErr);
+      filtered = [];
+    }
+
+    if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
+
+    const uniqueItems = [];
+    for (const item of (filtered || [])) {
+      if (item && !state.assortmentSeenIds.has(item.mapKey)) {
+        state.assortmentSeenIds.add(item.mapKey);
+        uniqueItems.push(item);
+      }
+    }
+
+    sortProductsArray(uniqueItems);
+
+    if (uniqueItems.length > 0) {
+      const initialShow = Math.min(16, uniqueItems.length);
+      const section = { cat, items: uniqueItems, shownCount: initialShow };
+      state.assortmentSections.push(section);
+      renderNewAssortmentSection(section);
+      return;
+    }
+
+    // თუ კატეგორია ცარიელია, შემდეგი კატეგორია ცალკე macrotask-ში ვცადოთ
+    if (myVersion === assortmentLoadVersion && state.assortmentNextCatIdx < state.assortmentQueue.length) {
+      assortmentTimer = setTimeout(() => {
+        if (myVersion === assortmentLoadVersion && isCategoryAssortmentMode()) {
+          loadNextAssortmentChunk({ force: true, emptyRetries: emptyRetries + 1 });
+        }
+      }, 60);
+    }
+  } catch (err) {
+    console.error(err);
+    if (myVersion === assortmentLoadVersion) {
+      showErrorPopup('კატალოგის შეცდომა', 'პროდუქტების ჩატვირთვა ვერ მოხერხდა.');
+    }
+  } finally {
+    if (myVersion === assortmentLoadVersion) {
       state.assortmentLoading = false;
-      document.getElementById('catalogContent').innerHTML = '';
-      await loadNextAssortmentChunk();
-    }
-
-async function loadNextAssortmentChunk() {
-      if (!isCategoryAssortmentMode() || state.assortmentLoading) return;
-      const myVersion = assortmentLoadVersion;
-      const adapter = STORE_ADAPTERS[state.currentStoreId];
-      if (!adapter) return;
-
-      const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
-      if (lastSec && lastSec.shownCount < lastSec.items.length) {
-        const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 16);
-        const newlyVisible = lastSec.items.slice(lastSec.shownCount, nextCount);
-        lastSec.shownCount = nextCount;
-        appendCardsToSection(lastSec.cat.id, newlyVisible);
-        updateCatalogMetaAndSentinel();
-        return;
-      }
-
-      if (state.assortmentNextCatIdx >= state.assortmentQueue.length) {
-        updateCatalogMetaAndSentinel();
-        return;
-      }
-
-      state.assortmentLoading = true;
       updateCatalogMetaAndSentinel();
-
-      let emptyStreak = 0;
-      const maxEmptyStreak = 4;
-
-      try {
-        while (state.assortmentNextCatIdx < state.assortmentQueue.length && emptyStreak < maxEmptyStreak) {
-          const cat = state.assortmentQueue[state.assortmentNextCatIdx++];
-          let filtered = [];
-          try {
-            filtered = await adapter.fetchCategory(cat);
-          } catch (catErr) {
-            console.warn('Category fetch skipped:', cat.id, catErr);
-            emptyStreak++;
-            continue;
-          }
-          if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
-
-          const uniqueItems = [];
-          for (const item of (filtered || [])) {
-            if (item && !state.assortmentSeenIds.has(item.mapKey)) {
-              state.assortmentSeenIds.add(item.mapKey);
-              uniqueItems.push(item);
-            }
-          }
-
-          sortProductsArray(uniqueItems);
-
-          if (uniqueItems.length > 0) {
-            const initialShow = Math.min(16, uniqueItems.length);
-            const section = { cat, items: uniqueItems, shownCount: initialShow };
-            state.assortmentSections.push(section);
-            renderNewAssortmentSection(section);
-            break;
-          } else {
-            emptyStreak++;
-          }
-        }
-      } catch (err) {
-        console.error(err);
-        if (myVersion === assortmentLoadVersion) {
-          showErrorPopup('კატალოგის შეცდომა', 'პროდუქტების ჩატვირთვა ვერ მოხერხდა. შეამოწმე ინტერნეტკავშირი და სცადე ხელახლა.');
-        }
-      } finally {
-        if (myVersion === assortmentLoadVersion) {
-          state.assortmentLoading = false;
-          updateCatalogMetaAndSentinel();
-        }
-      }
     }
+  }
+}
 
     let flatRequestId = 0;
 
