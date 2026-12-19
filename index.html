@@ -2531,7 +2531,7 @@ const NORMA_ALGOLIA = {
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbyyIb3vkw20lDtBp0qWMUtv9Ngfk179to7TRNYXmyunrxzFA5NZly-rMmbA2wmDh3eR9g/exec';
+const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxN3TNyB9UjXA3k1oDJ4BGzGYbX-wpqyY-fVZ_2Aw_SLrpagzKhyWlJIs5JO6Wn3GPm7g/exec';
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
       authDomain: "santa-182f9.firebaseapp.com",
@@ -2568,7 +2568,7 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbyyIb3vkw20lDtB
       { id: 'rewe', name: 'REWE', bannerBg: '#CC071E', bannerText: '#FFFFFF', dotColor: '#FCA5A5', active: false, siteSearchBase: 'https://shop.rewe.de/productList?search=' },
       { id: 'edeka', name: 'EDEKA', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: false, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },
       { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
-      { id: 'penny', name: 'PENNY', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: false, siteSearchBase: 'https://www.penny.de/' },
+      { id: 'penny', name: 'PENNY', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
       { id: 'rossmann', name: 'ROSSMANN', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
       { id: 'norma', name: 'NORMA', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' }
     ];
@@ -2795,6 +2795,73 @@ const state = {
       return inferPromoCategoryLabel(prod || it);
     }
 
+function parsePennySilvesterHtml(html) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  const links = Array.from(doc.querySelectorAll('a.offer-tile__link'));
+  const items = [];
+
+  links.forEach((a, idx) => {
+    const title = a.querySelector('.offer-tile__headline')?.textContent?.replace(/\*+$/, '').trim();
+    if (!title) return;
+
+    const appPriceText = a.querySelector('.bubble:not(.bubble--secondary) .bubble__price-value')?.textContent?.trim() || '';
+    const mainPriceText = a.querySelector('.bubble--secondary .bubble__price-value, .bubble .bubble__price-value')?.textContent?.trim() || '';
+    const price = parseGermanPrice(appPriceText || mainPriceText);
+    const strikePrice = (appPriceText && mainPriceText && parseGermanPrice(mainPriceText) > price)
+      ? parseGermanPrice(mainPriceText)
+      : null;
+
+    const img = a.querySelector('img.offer-tile__image')?.getAttribute('src') || '';
+    const unit = a.querySelector('.offer-tile__unit-price')?.textContent?.trim() || '';
+    const href = a.getAttribute('href') || '';
+    const slug = href.split('/').filter(Boolean).pop() || `silvester_${idx}`;
+    const id = `silvester_${slug}`;
+
+    const parsed = {
+      storeId: 'penny',
+      storeName: 'PENNY',
+      objectID: id,
+      mapKey: makeProdMapKey('penny', id),
+      productUrl: href ? (href.startsWith('http') ? href : `https://www.penny.de${href}`) : 'https://www.penny.de/angebote/silvester',
+      name: title,
+      brandName: 'Silvester / Feuerwerk',
+      salesUnit: unit,
+      price,
+      strikePrice,
+      strikeLabel: '',
+      discountPct: strikePrice ? 'App' : 'Aktion',
+      discountNum: strikePrice ? 15 : 5,
+      hasDiscount: true,
+      extraBadge: '29.12.–31.12.2026',
+      isAngebote: true,
+      validFromIso: '2026-12-29',
+      validUntilIso: '2026-12-31',
+      promoDateText: 'აქციაში 29.12-დან 31.12-მდე',
+      promoDateKey: '2026-12-29_2026-12-31',
+      promoDateGroupTitle: 'Silvester Feuerwerk (29.12–31.12)',
+      basePriceText: '',
+      depositValue: 0,
+      vatClass: 'B',
+      isCooling: false,
+      isFreezing: false,
+      nutriScore: '',
+      shortDescription: 'Feuerwerk (Verkauf 29.12–31.12.2026)',
+      longDescription: '',
+      drainedWeight: '',
+      image: img,
+      gallery: img ? [img] : [],
+      seals: [],
+      lvl0: ['Silvester / Feuerwerk'],
+      lvl1: ['Silvester / Feuerwerk']
+    };
+
+    state.productMap.set(parsed.mapKey, parsed);
+    items.push(parsed);
+  });
+
+  return items;
+}
     function getCategoryOrderIndex(label) {
       const idx = CATEGORIES.findIndex(c => c.label === label);
       return idx !== -1 ? idx : 999;
@@ -3692,7 +3759,178 @@ norma: {
           });
           return found;
         }
-      }
+      },
+
+penny: {
+        _cache: null,
+        _cacheAt: 0,
+
+        async _loadAllOffers() {
+          const now = Date.now();
+          if (this._cache && (now - this._cacheAt) < 10 * 60 * 1000) {
+            return this._cache;
+          }
+          if (!DM_CUSTOM_PROXY) {
+            throw new Error('PENNY-ისთვის საჭიროა DM_CUSTOM_PROXY (Apps Script)');
+          }
+
+          const pennyUrl = 'https://www.penny.de/angebote/';
+          const silvesterUrl = 'https://www.penny.de/angebote/silvester';
+          const makeProxyUrl = (u) => `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(u)}`;
+
+          const [angeboteResp, silvesterResp] = await Promise.allSettled([
+            fetch(makeProxyUrl(pennyUrl)),
+            fetch(makeProxyUrl(silvesterUrl))
+          ]);
+
+          const byKey = new Map();
+
+          if (angeboteResp.status === 'fulfilled' && angeboteResp.value.ok) {
+            const html = await angeboteResp.value.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+
+            scripts.forEach((sc, sIdx) => {
+              let json;
+              try {
+                json = JSON.parse(sc.textContent || '{}');
+              } catch (e) {
+                return;
+              }
+              const graph = Array.isArray(json['@graph']) ? json['@graph'] : [];
+              const catalog = graph.find(g => g['@type'] === 'OfferCatalog');
+              if (!catalog || !Array.isArray(catalog.itemListElement)) return;
+
+              const catalogName = String(catalog.name || 'Angebote').trim();
+              const catalogId = String(catalog['@id'] || '');
+              const isNextWeek = /naechsten-montag|2026-52/i.test(catalogId);
+
+              catalog.itemListElement.forEach((entry, eIdx) => {
+                const prod = entry?.item || {};
+                const offer = prod.offers || {};
+                const url = String(prod.url || offer.url || '').trim();
+                const slug = url.split('/').filter(Boolean).pop() || `${sIdx}_${eIdx}`;
+                const id = `${isNextWeek ? 'next_' : 'curr_'}${slug}`;
+
+                const price = parseGermanPrice(offer.price);
+                const validFrom = String(offer.validFrom || '').trim();
+                const validThrough = String(offer.validThrough || '').trim();
+                const appOnly = /app/i.test(String(offer.description || ''));
+
+                const name = String(prod.name || 'უცნობი პროდუქტი').replace(/\s+/g, ' ').trim();
+                const desc = String(prod.description || '').replace(/\s+/g, ' ').trim();
+                const offerDesc = String(offer.description || '').replace(/\s+/g, ' ').trim();
+
+                const isCooling = /kühl|butter|käse|joghurt|sahne|quark|milch/i.test(`${catalogId} ${name}`);
+                const isAlcohol = /wein|sekt|prosecco|vodka|whiskey|whisky|rum|likör|bier|grappa|aperitivo/i.test(name);
+                const isNonFood = /reiniger|waschmittel|spülmittel|zahnpasta|mundspülung|duschgel|deo|haarspray|creme|luftmatratze|regal|spiel|wetterstation|staubfilterbeutel|luftentfeuchter/i.test(`${catalogId} ${name}`);
+                const vatClass = (isAlcohol || isNonFood) ? 'B' : 'A';
+
+                const promoDateText = formatPromoDateText(validFrom, validThrough);
+                const promoDateKey = (validFrom || validThrough) ? `${validFrom}_${validThrough}` : (isNextWeek ? 'next_week' : 'current_week');
+                const promoDateGroupTitle = isNextWeek
+                  ? (promoDateText ? `შემდეგი კვირა (${promoDateText})` : 'შემდეგი კვირის აქციები')
+                  : (promoDateText || 'მიმდინარე კვირის აქციები');
+
+                const parsed = {
+                  storeId: 'penny',
+                  storeName: 'PENNY',
+                  objectID: id,
+                  mapKey: makeProdMapKey('penny', id),
+                  productUrl: url || pennyUrl,
+                  name,
+                  brandName: catalogName,
+                  salesUnit: desc,
+                  price,
+                  strikePrice: null,
+                  strikeLabel: '',
+                  discountPct: appOnly ? 'App' : 'აქცია',
+                  discountNum: appOnly ? 10 : 5,
+                  hasDiscount: true,
+                  extraBadge: offerDesc || (isNextWeek ? 'შემდეგი კვირა' : ''),
+                  isAngebote: true,
+                  validFromIso: validFrom,
+                  validUntilIso: validThrough,
+                  promoDateText,
+                  promoDateKey,
+                  promoDateGroupTitle,
+                  basePriceText: '',
+                  depositValue: 0,
+                  vatClass,
+                  isCooling,
+                  isFreezing: false,
+                  nutriScore: '',
+                  shortDescription: offerDesc,
+                  longDescription: '',
+                  drainedWeight: '',
+                  image: String(prod.image || '').trim(),
+                  gallery: prod.image ? [String(prod.image).trim()] : [],
+                  seals: [],
+                  lvl0: [catalogName],
+                  lvl1: [catalogName]
+                };
+
+                state.productMap.set(parsed.mapKey, parsed);
+                if (!byKey.has(parsed.mapKey)) byKey.set(parsed.mapKey, parsed);
+              });
+            });
+          }
+
+          if (silvesterResp.status === 'fulfilled' && silvesterResp.value.ok) {
+            const sHtml = await silvesterResp.value.text();
+            const sItems = await parsePennySilvesterHtml(sHtml);
+            sItems.forEach(p => {
+              if (!byKey.has(p.mapKey)) byKey.set(p.mapKey, p);
+            });
+          }
+
+          const list = Array.from(byKey.values());
+          this._cache = list;
+          this._cacheAt = now;
+          return list;
+        },
+        
+        async search(query, page = 0, hitsPerPage = 60) {
+          const all = await this._loadAllOffers();
+          const q = (query || '').trim().toLowerCase();
+          const filtered = q
+            ? all.filter(p => `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(q))
+            : all;
+
+          const start = page * hitsPerPage;
+          const items = filtered.slice(start, start + hitsPerPage);
+          return {
+            items,
+            nbPages: Math.max(1, Math.ceil(filtered.length / hitsPerPage))
+          };
+        },
+
+        async fetchCategory(cat) {
+          const all = await this._loadAllOffers();
+          const q = (cat.query || cat.label || '').toLowerCase();
+          if (!q) return all;
+          const matched = all.filter(p => inferPromoCategoryLabel(p).toLowerCase().includes(q) || `${p.name} ${p.brandName}`.toLowerCase().includes(q));
+          return matched.length > 0 ? matched : all;
+        },
+
+        async fetchPromos() {
+          const all = await this._loadAllOffers();
+          return all.map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const all = await this._loadAllOffers();
+          const found = new Map();
+          all.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
      };
 
     // =========================================================================
