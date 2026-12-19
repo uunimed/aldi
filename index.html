@@ -2124,24 +2124,52 @@
       return 'A';
     }
 
-    function inferPromoCategoryLabel(p) {
+function inferPromoCategoryLabel(p) {
       const lvl0 = p.lvl0 || [];
       for (const c of CATEGORIES) {
         if (c.lvl0 && lvl0.some(l => l.trim().toLowerCase() === c.lvl0.toLowerCase())) {
           return c.label;
         }
       }
-      const text = `${p.name} ${p.brandName} ${p.shortDescription} ${p.mainCategoryID}`.toLowerCase();
+      const text = `${p.name || ''} ${p.brandName || ''} ${p.shortDescription || ''} ${p.mainCategoryID || ''}`.toLowerCase();
       if (/milch|butter|käse|joghurt|quark|sahne|skyr|rama|géramont|leerdammer|bresso|mascarpone|pudding|cremefine/.test(text)) return 'რძის პროდუქტები';
       if (/obst|gemüse|banane|apfel|birne|trauben|erdbeer|orange|tomate|brokkoli|kartoffel|gurke|kiwi|mango|avocado|spinat|zucchini|chicorée/.test(text)) return 'ხილი და ბოსტნეული';
       if (/fleisch|wurst|hack|filet|braten|bacon|speck|salami|ente|hähnchen|pute|schwein|rind|hirsch|reh|kaninchen|aufschnitt|salsiccia/.test(text)) return 'ხორცი და ძეხვეული';
       if (/fisch|lachs|heilbutt|garnelen|thunfisch|tilapia|seelachs|schlemmerfilet/.test(text)) return 'თევზი და ზღვის პროდუქტები';
+      if (/brot|brötchen|toast|croissant|zimtschnecke|gebäck|müsli|cornflakes|konfitüre|marmelade|honig|aufstrich|nutella/.test(text)) return 'პური, საცხობი და საუზმე';
       if (/bier|wein|sekt|vodka|whiskey|rum|brandy|likör|champagne|prosecco|glühwein|pastis|pils|krombacher|heineken|absolut|jim beam|rotkäppchen/.test(text)) return 'ალკოჰოლური სასმელები';
       if (/cola|fanta|sprite|red bull|energy|wasser|saft|eistee|orangina|gerolsteiner|fuze|hella|kaffee|espresso|tee|jacobs|lavazza|messmer/.test(text)) return 'სასმელები, ყავა და ჩაი';
       if (/schoko|milka|praline|keks|cookie|chip|snack|mentos|balisto|malteser|mars|snickers|pom-bär|crunchips|werther|bonbon|nuss|mandel|eis|kuchen|torte|schnitte/.test(text)) return 'ტკბილეული და სნექები';
-      if (/pasta|spaghetti|fusilli|penne|maccheroni|barilla|knödel|sauce|suppe|knorr|konfitüre|honig|olivenöl|rotkohl|brötchen|zimtschnecke|pizza|ofenfrische/.test(text)) return 'მარაგი, პური და მზა კერძები';
-      if (/adidas|mexx|hoodie|hose|socken|pullover|t-shirt|pyjama|jacke|hausschuhe|decke|handtuch|topf|kanne|gläser|samsung|galaxy|multistyler|waschmittel|toilettenpapier|nasenspray/.test(text)) return 'საოჯახო, ტექნიკა და ტანსაცმელი';
+      if (/pasta|spaghetti|fusilli|penne|maccheroni|barilla|knödel|sauce|suppe|knorr|olivenöl|rotkohl|reis|mehl|zucker/.test(text)) return 'მარაგი და ბურღულეული';
+      if (/pizza|ofenfrische|fertiggericht|lasagne/.test(text)) return 'მზა კერძები';
+      if (/adidas|mexx|hoodie|hose|socken|pullover|t-shirt|pyjama|jacke|hausschuhe|decke|handtuch|topf|kanne|gläser|samsung|galaxy|multistyler|waschmittel|toilettenpapier|nasenspray/.test(text)) return 'საოჯახო პროდუქტები';
       return 'სხვა აქციები';
+    }
+
+    function getItemCategoryLabel(it) {
+      if (it.categoryLabel) return it.categoryLabel;
+      const prod = it.objectID ? state.productMap.get(String(it.objectID)) : null;
+      return inferPromoCategoryLabel(prod || it);
+    }
+
+    function getCategoryOrderIndex(label) {
+      const idx = CATEGORIES.findIndex(c => c.label === label);
+      return idx !== -1 ? idx : 999;
+    }
+
+    function sortReceiptItems(arr, respectChecked = true) {
+      return arr.sort((a, b) => {
+        if (respectChecked && Boolean(a.checked) !== Boolean(b.checked)) {
+          return a.checked ? 1 : -1;
+        }
+        const catA = getItemCategoryLabel(a);
+        const catB = getItemCategoryLabel(b);
+        const rankA = getCategoryOrderIndex(catA);
+        const rankB = getCategoryOrderIndex(catB);
+        if (rankA !== rankB) return rankA - rankB;
+        if (catA !== catB) return catA.localeCompare(catB, 'ka');
+        return (a.addedAt || 0) - (b.addedAt || 0);
+      });
     }
 
     function parseProduct(hit) {
@@ -3257,6 +3285,7 @@
             promoDateText: fresh.promoDateText || '',
             depositValue: fresh.depositValue || 0,
             vatClass: fresh.vatClass,
+            categoryLabel: inferPromoCategoryLabel(fresh),
             image: fresh.image || oldItem.image || '',
             lastSyncedAt: Date.now()
           };
@@ -3298,6 +3327,7 @@
           promoDateText: prod.promoDateText || '',
           depositValue: prod.depositValue || 0,
           vatClass: prod.vatClass || 'A',
+          categoryLabel: inferPromoCategoryLabel(prod),
           image: prod.image || '',
           qty: 1,
           checked: false,
@@ -3414,10 +3444,7 @@
       if (!list) return;
 
       const itemsArr = Object.values(list.items || {}).filter(Boolean);
-      itemsArr.sort((a, b) => {
-        if (Boolean(a.checked) !== Boolean(b.checked)) return a.checked ? 1 : -1;
-        return (a.addedAt || 0) - (b.addedAt || 0);
-      });
+sortReceiptItems(itemsArr, true);
 
       const calc = calculateReceiptTotals(itemsArr);
       document.getElementById('mobCartBadge').textContent = calc.totalQty;
@@ -3602,8 +3629,7 @@
       }
 
       try {
-        itemsArr.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
-        const calc = calculateReceiptTotals(itemsArr);
+sortReceiptItems(itemsArr, false);        const calc = calculateReceiptTotals(itemsArr);
         const dateStr = list.name || todayDateLabel();
         const timeStr = currentTimeLabel();
 
