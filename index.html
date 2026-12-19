@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MarktBon — პროდუქტების კატალოგი და ჩეკი</title>
+  <title>ShogiLebensmittel — პროდუქტების კატალოგი და ჩეკი</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -99,20 +99,22 @@
       transition: background 0.15s;
       flex-shrink: 0;
       font-family: inherit;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
     }
 
     .brand-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      width: 34px;
+      height: 34px;
+      background: transparent;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
       flex-shrink: 0;
     }
 
@@ -125,6 +127,10 @@
       font-weight: 800;
       letter-spacing: -0.3px;
       line-height: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
     }
 
     .brand-name span {
@@ -285,7 +291,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       flex-shrink: 0;
     }
 
@@ -297,6 +303,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .results-meta strong {
@@ -315,17 +322,22 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
+    }
+
+    .active-cat-chip:hover {
+      background: #DBEAFE;
     }
 
     .sort-controls {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .sort-select {
-      height: 33px;
+      height: 34px;
       padding: 0 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -352,6 +364,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .back-btn:hover {
@@ -469,6 +482,7 @@
       border: 1px solid var(--border);
       padding: 3px 9px;
       border-radius: 99px;
+      white-space: nowrap;
     }
 
     .promo-subcat-title {
@@ -759,8 +773,6 @@
       border: none;
       background: transparent;
       color: var(--brand-dark);
-      font-weight: 800;
-      font-size: 15px;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -807,7 +819,6 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 9px;
       flex-shrink: 0;
     }
 
@@ -876,13 +887,6 @@
       background: var(--promo-red-bg);
     }
 
-    .list-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .mini-btn {
       height: 29px;
       padding: 0 9px;
@@ -906,43 +910,28 @@
       background: #fff;
     }
 
-    .mini-btn svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    /* Receipt Paper Wrapper */
+    /* Receipt Paper Wrapper (Block container so white paper ALWAYS expands with content) */
     .receipt-scroll-wrap {
       flex: 1;
       overflow-y: auto;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
+      display: block;
     }
 
     .receipt-paper {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
       background: var(--receipt-bg);
       color: var(--receipt-ink);
       font-family: 'JetBrains Mono', 'Noto Sans Georgian', monospace;
       border: 1px solid #CBD5E1;
       border-radius: 4px;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
-      padding: 16px 14px 18px;
+      padding: 16px 14px 20px;
       display: flex;
       flex-direction: column;
       position: relative;
-      min-height: 100%;
-    }
-
-    .receipt-paper::before,
-    .receipt-paper::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background-size: 12px 6px;
-      background-repeat: repeat-x;
     }
 
     .receipt-head {
@@ -955,7 +944,7 @@
     .receipt-store-title {
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.4px;
       color: #0F172A;
     }
 
@@ -984,7 +973,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      flex: 1;
+      flex: 1 0 auto;
     }
 
     .receipt-item {
@@ -1103,15 +1092,12 @@
     }
 
     .r-qty-btn {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border: 1px solid #CBD5E1;
       border-radius: 4px;
       background: #fff;
       color: #0F172A;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -1138,12 +1124,13 @@
 
     /* Receipt Totals & VAT Table */
     .receipt-totals {
-      margin-top: 12px;
+      margin-top: 14px;
       padding-top: 10px;
       border-top: 1px dashed #64748B;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .r-sum-row {
@@ -1211,6 +1198,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      flex-shrink: 0;
     }
 
     /* Empty & Loading states */
@@ -1275,8 +1263,10 @@
       animation: modalIn 0.16s ease;
     }
 
-    .modal-card.medium {
-      max-width: 560px;
+    .modal-card.large {
+      max-width: 880px;
+      width: 94vw;
+      max-height: 88vh;
     }
 
     .modal-card.small {
@@ -1289,16 +1279,17 @@
     }
 
     .modal-head {
-      padding: 14px 18px;
+      padding: 15px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .modal-head h2 {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--text);
       display: flex;
@@ -1307,31 +1298,52 @@
     }
 
     .modal-body {
-      padding: 18px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Categories Popup Grid */
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-foot-info {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .modal-foot-info strong {
+      color: var(--text);
+    }
+
+    /* Categories Popup Grid (Multi-Select & Larger) */
     .cat-popup-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 12px;
     }
 
     .cat-popup-item {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface-2);
-      border-radius: 10px;
-      padding: 12px 11px;
+      border-radius: 12px;
+      padding: 13px 13px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 11px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
       text-align: left;
@@ -1345,15 +1357,22 @@
     }
 
     .cat-popup-item.active {
+      background: #EFF6FF;
+      border-color: var(--brand-primary);
+      color: var(--brand-dark);
+      box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.2);
+    }
+
+    .cat-popup-item.all-item.active {
       background: var(--brand-dark);
       border-color: var(--brand-dark);
       color: #fff;
     }
 
     .cat-popup-ico {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: #fff;
       color: var(--brand-primary);
       display: grid;
@@ -1362,10 +1381,39 @@
       border: 1px solid var(--border);
     }
 
-    .cat-popup-item.active .cat-popup-ico {
-      background: rgba(255, 255, 255, 0.15);
+    .cat-popup-item.all-item.active .cat-popup-ico {
+      background: rgba(255, 255, 255, 0.14);
       border-color: transparent;
       color: #38BDF8;
+    }
+
+    .cat-popup-label {
+      flex: 1;
+      line-height: 1.25;
+    }
+
+    .cat-check-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid var(--border-strong);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+      transition: all 0.15s;
+    }
+
+    .cat-popup-item.active .cat-check-indicator {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+    }
+
+    .cat-popup-item.all-item.active .cat-check-indicator {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: #0F172A;
     }
 
     /* Product Detail Modal */
@@ -1438,42 +1486,9 @@
       border: 1px solid var(--border);
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .form-input {
-      height: 38px;
-      padding: 0 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
-      background: #fff;
-    }
-
-    .form-input:focus {
-      border-color: var(--brand-primary);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .btn-primary {
       height: 40px;
-      padding: 0 16px;
+      padding: 0 18px;
       border: none;
       border-radius: 9px;
       background: var(--brand-dark);
@@ -1526,6 +1541,11 @@
       gap: 6px;
     }
 
+    .btn-secondary:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
     .popup-actions {
       display: flex;
       justify-content: flex-end;
@@ -1550,7 +1570,7 @@
       color: var(--amber);
     }
 
-    /* Toast (only for non-error subtle success feedback) */
+    /* Toast */
     .toast-wrap {
       position: fixed;
       bottom: 20px;
@@ -1630,6 +1650,10 @@
         gap: 10px;
       }
 
+      .cat-popup-grid {
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      }
+
       .card-img-box {
         height: 128px;
       }
@@ -1697,16 +1721,16 @@
 
   <!-- Top Header -->
   <header class="topbar">
-    <button class="brand-btn" id="brandLogoBtn" title="მონაცემების განახლება">
+    <button class="brand-btn" id="brandLogoBtn" title="მონაცემების განახლება და ყველა პროდუქტის ჩვენება">
       <div class="brand-mark">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 3h16v18l-2.5-1.8L15 21l-3-2-3 2-2.5-1.8L4 21V3z"/>
-          <path d="M8 8h8"/>
-          <path d="M8 12h5"/>
-          <path d="M15 12h1"/>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10h14l-1.4 9.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 10Z" stroke="#FFFFFF" stroke-width="1.9"/>
+          <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="#38BDF8" stroke-width="1.9"/>
+          <path d="M9.5 14.5h5" stroke="#38BDF8" stroke-width="1.9"/>
+          <path d="M12 12.2v4.6" stroke="#38BDF8" stroke-width="1.9"/>
         </svg>
       </div>
-      <div class="brand-name">Markt<span>Bon</span></div>
+      <div class="brand-name">Shogi<span>Lebensmittel</span></div>
     </button>
 
     <div class="search-group">
@@ -1781,7 +1805,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
 
-          <!-- 2. Print / Download PDF Receipt Button (between Add and Delete) -->
+          <!-- 2. Print / Download PDF Receipt Button -->
           <button class="icon-btn print-btn" id="printReceiptBtn" title="ჩეკის PDF ფაილის გადმოწერა">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 6 2 18 2 18 9"/>
@@ -1795,21 +1819,6 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
             </svg>
-          </button>
-        </div>
-
-        <div class="list-actions-row">
-          <button class="mini-btn" id="refreshPricesBtn" title="ფასების განახლება ALDI Nord-დან">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-            ფასების განახლება
-          </button>
-          <button class="mini-btn" id="addCustomBtn" title="ხელით დაამატე პროდუქტი">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            ხელით დამატება
-          </button>
-          <button class="mini-btn" id="clearCheckedBtn" title="მონიშნული პროდუქტების წაშლა">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            ნაყიდების წაშლა
           </button>
         </div>
       </div>
@@ -1833,12 +1842,12 @@
     </button>
   </nav>
 
-  <!-- Categories Popup Modal -->
+  <!-- Larger Multi-Select Categories Popup Modal -->
   <div class="modal-backdrop" id="categoriesModal">
-    <div class="modal-card medium">
+    <div class="modal-card large">
       <div class="modal-head">
         <h2>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5"/>
             <rect x="14" y="3" width="7" height="7" rx="1.5"/>
             <rect x="3" y="14" width="7" height="7" rx="1.5"/>
@@ -1853,6 +1862,13 @@
       <div class="modal-body">
         <div class="cat-popup-grid" id="categoriesPopupGrid"></div>
       </div>
+      <div class="modal-foot">
+        <div class="modal-foot-info" id="catModalSelectedInfo">არჩეულია: <strong>ყველა კატეგორია</strong></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-secondary" id="clearCategoriesBtn">გასუფთავება</button>
+          <button class="btn-primary" id="applyCategoriesBtn">გამოყენება</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1866,52 +1882,6 @@
         </button>
       </div>
       <div class="modal-body" id="detailModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Custom Product Modal -->
-  <div class="modal-backdrop" id="customModal">
-    <div class="modal-card small">
-      <div class="modal-head">
-        <h2>პროდუქტის ხელით დამატება</h2>
-        <button class="icon-btn" id="closeCustomModal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label for="customName">პროდუქტის დასახელება *</label>
-          <input id="customName" class="form-input" type="text" placeholder="მაგ: Vollkornbrot, Eier..." />
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="customPrice">ფასი (€) *</label>
-            <input id="customPrice" class="form-input" type="number" step="0.01" min="0" placeholder="1.49" />
-          </div>
-          <div class="form-group">
-            <label for="customQty">რაოდენობა</label>
-            <input id="customQty" class="form-input" type="number" min="1" value="1" />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="customUnit">წონა / შეფუთვა</label>
-            <input id="customUnit" class="form-input" type="text" placeholder="500 g, 1 L, Stück" />
-          </div>
-          <div class="form-group">
-            <label for="customVat">დღგ (MwSt)</label>
-            <select id="customVat" class="form-input">
-              <option value="A">A — 7% (საკვები)</option>
-              <option value="B">B — 19% (სასმელი / არასაკვები)</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="customPfand">Pfand (€)</label>
-          <input id="customPfand" class="form-input" type="number" step="0.01" min="0" value="0" />
-        </div>
-        <button class="btn-primary" id="saveCustomBtn">ჩეკში დამატება</button>
-      </div>
     </div>
   </div>
 
@@ -1962,8 +1932,8 @@
     };
 
     const DB_ROOT = 'aldi_nord_lists';
-    const LOCAL_CACHE_KEY = 'marktbon_lists_cache_v2';
-    const DRAFT_STORAGE_KEY = 'marktbon_draft_v2';
+    const LOCAL_CACHE_KEY = 'shogilebensmittel_lists_cache_v3';
+    const DRAFT_STORAGE_KEY = 'shogilebensmittel_draft_v3';
 
     const CATEGORIES = [
       { id: 'all', label: 'ყველა კატეგორია', query: '', lvl0: null, icon: 'grid' },
@@ -1985,7 +1955,7 @@
       { id: 'tier', label: 'ცხოველთა საკვები', query: 'Tierfutter', lvl0: 'Tierfutter', icon: 'paw' }
     ];
 
-    const ASSORTMENT_QUEUE = CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'bio' && c.id !== 'vegan');
+    const DEFAULT_ASSORTMENT_QUEUE = CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'bio' && c.id !== 'vegan');
 
     // =========================================================================
     // 2. SVG ICON LIBRARY (ZERO EMOJIS)
@@ -2013,7 +1983,10 @@
         tag: `<svg ${attrs}><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
         calendar: `<svg ${attrs}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
         alert: `<svg ${attrs}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-        warn: `<svg ${attrs}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+        warn: `<svg ${attrs}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        minus: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>`,
+        plus: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+        check: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`
       };
       return map[name] || map.grid;
     }
@@ -2024,16 +1997,18 @@
     const state = {
       viewMode: 'catalog', // 'catalog' | 'promos'
       searchQuery: '',
-      activeCategory: 'all',
+      activeCategories: [], // empty = all categories; otherwise array of category IDs
+      tempSelectedCategories: [], // used while Categories Popup is open
       sortBy: 'relevance',
 
-      // Assortment infinite scroll (grouped by category when search is empty & category === 'all')
+      // Grouped-by-category infinite scroll (used when search is empty)
+      assortmentQueue: [...DEFAULT_ASSORTMENT_QUEUE],
       assortmentSections: [],
       assortmentNextCatIdx: 0,
       assortmentSeenIds: new Set(),
       assortmentLoading: false,
 
-      // Flat search / single category infinite scroll
+      // Search infinite scroll (used when search query is non-empty)
       flatHits: [],
       flatVisibleCount: 24,
       flatPage: 0,
@@ -2047,18 +2022,18 @@
       promoSelectedDate: 'all',
       promoSelectedCat: 'all',
 
-      // Global product lookup map for detail modal
+      // Global product lookup map
       productMap: new Map(),
 
       // Shopping lists (Firebase)
       lists: {},
-      draftList: null, // Unsaved working cart for today
-      activeListId: '__draft__', // '__draft__' or Firebase list ID
+      draftList: null,
+      activeListId: '__draft__',
       db: null
     };
 
     // =========================================================================
-    // 4. HELPERS (DATES, FORMATTING, VAT CLASSIFICATION, PRODUCT PARSING)
+    // 4. HELPERS (DATES, FORMATTING, VAT, PRODUCT PARSING)
     // =========================================================================
     function escHtml(str) {
       return String(str ?? '')
@@ -2116,7 +2091,7 @@
       return '';
     }
 
-    // German VAT classification: A = 7% (Groceries), B = 19% (Beverages, Alcohol, Non-food, Household, Cosmetics)
+    // German VAT classification: A = 7% (Groceries), B = 19% (Beverages, Alcohol, Non-food)
     function determineVatClass(hit) {
       const lvl0 = (hit.hierarchicalCategories?.lvl0 || []).join(' ').toLowerCase();
       const mainCat = (hit.mainCategoryID || '').toLowerCase();
@@ -2125,7 +2100,6 @@
       const desc = (hit.shortDescription || '').toLowerCase();
       const combined = `${lvl0} ${mainCat} ${cats} ${name} ${desc}`;
 
-      // 19% categories
       const b19Keywords = [
         'alkohol', 'bier', 'wein', 'sekt', 'vodka', 'whiskey', 'rum', 'brandy', 'likör', 'champagne', 'prosecco', 'glühwein', 'pastis', 'pils', 'spirituose',
         'energydrink', 'cola', 'fanta', 'sprite', 'eistee', 'saft', 'mineralwasser', 'orangina', 'near water', 'limonade', 'getränke',
@@ -2135,7 +2109,6 @@
         'blutdruck', 'inhalator', 'nasenspray', 'augentropfen', 'husten', 'wärmepflaster', 'wärmesohlen', 'gutschein'
       ];
 
-      // Exceptions that are 7% even if inside Getränke (milk, coffee, tea, cocoa)
       const a7Exceptions = ['milch', 'kaffee', 'espresso', 'tee', 'kakao', 'buttermilch', 'kefir', 'skyr', 'joghurt', 'sahne', 'butter'];
       if (a7Exceptions.some(k => name.includes(k)) && !combined.includes('likör') && !combined.includes('scheuermilch') && !combined.includes('körpermilch') && !combined.includes('eistee')) {
         return 'A';
@@ -2200,7 +2173,6 @@
       let validFromIso = promoInfo?.validFromLocalDate || '';
       let validUntilIso = promoInfo?.validUntilLocalDate || '';
 
-      // If no promotionPrices dates but short-term currentPrice discount (<= 45 days), derive dates
       if (!validFromIso && !validUntilIso && hasDiscount && cp.validFrom && cp.validUntil && (cp.validUntil - cp.validFrom) <= 45 * 86400) {
         validFromIso = unixToIso(cp.validFrom);
         validUntilIso = unixToIso(cp.validUntil);
@@ -2327,7 +2299,7 @@
     }
 
     // =========================================================================
-    // 6. ALGOLIA API LAYER
+    // 6. ALGOLIA API LAYER (MULTI-CATEGORY + INFINITE SCROLL)
     // =========================================================================
     async function algoliaMultiQuery(requests) {
       const resp = await fetch(ALGOLIA.url, {
@@ -2340,13 +2312,23 @@
     }
 
     function isCategoryAssortmentMode() {
-      return state.viewMode === 'catalog'
-        && state.searchQuery.trim() === ''
-        && state.activeCategory === 'all';
+      return state.viewMode === 'catalog' && state.searchQuery.trim() === '';
     }
 
-    // Mode A: Full Assortment grouped by Categories with Infinite Scroll
+    function getActiveCategoryObjects() {
+      if (state.activeCategories.length === 0) return [];
+      return state.activeCategories
+        .map(id => CATEGORIES.find(c => c.id === id))
+        .filter(Boolean);
+    }
+
+    let assortmentLoadVersion = 0;
+
+    // Mode A: Category-grouped Assortment with Infinite Scroll (All OR Multiple Selected Categories)
     async function resetAndLoadAssortment() {
+      assortmentLoadVersion++;
+      const selectedCats = getActiveCategoryObjects();
+      state.assortmentQueue = selectedCats.length > 0 ? selectedCats : [...DEFAULT_ASSORTMENT_QUEUE];
       state.assortmentSections = [];
       state.assortmentNextCatIdx = 0;
       state.assortmentSeenIds = new Set();
@@ -2357,8 +2339,9 @@
 
     async function loadNextAssortmentChunk() {
       if (!isCategoryAssortmentMode() || state.assortmentLoading) return;
+      const myVersion = assortmentLoadVersion;
 
-      // First check if last loaded section still has unrendered items
+      // Expand current section first if it still has unrendered items
       const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
       if (lastSec && lastSec.shownCount < lastSec.items.length) {
         const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 16);
@@ -2369,8 +2352,7 @@
         return;
       }
 
-      // Otherwise fetch the next category from Algolia
-      if (state.assortmentNextCatIdx >= ASSORTMENT_QUEUE.length) {
+      if (state.assortmentNextCatIdx >= state.assortmentQueue.length) {
         updateCatalogMetaAndSentinel();
         return;
       }
@@ -2379,14 +2361,14 @@
       updateCatalogMetaAndSentinel();
 
       try {
-        while (state.assortmentNextCatIdx < ASSORTMENT_QUEUE.length) {
-          const cat = ASSORTMENT_QUEUE[state.assortmentNextCatIdx++];
+        while (state.assortmentNextCatIdx < state.assortmentQueue.length) {
+          const cat = state.assortmentQueue[state.assortmentNextCatIdx++];
           const data = await algoliaMultiQuery([{
             indexName: ALGOLIA.indexName,
             query: cat.query,
             hitsPerPage: 160
           }]);
-          if (!isCategoryAssortmentMode()) return;
+          if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
 
           const hits = (data?.results?.[0]?.hits || []).map(parseProduct);
           let filtered = hits.filter(p =>
@@ -2394,7 +2376,6 @@
           );
           if (filtered.length === 0) filtered = hits;
 
-          // Deduplicate across already displayed categories
           const uniqueItems = [];
           for (const item of filtered) {
             if (!state.assortmentSeenIds.has(item.objectID)) {
@@ -2415,15 +2396,28 @@
         }
       } catch (err) {
         console.error(err);
-        showErrorPopup('კატალოგის შეცდომა', 'პროდუქტების ჩატვირთვა ვერ მოხერხდა. შეამოწმე ინტერნეტკავშირი და სცადე ხელახლა.');
+        if (myVersion === assortmentLoadVersion) {
+          showErrorPopup('კატალოგის შეცდომა', 'პროდუქტების ჩატვირთვა ვერ მოხერხდა. შეამოწმე ინტერნეტკავშირი და სცადე ხელახლა.');
+        }
       } finally {
-        state.assortmentLoading = false;
-        updateCatalogMetaAndSentinel();
+        if (myVersion === assortmentLoadVersion) {
+          state.assortmentLoading = false;
+          updateCatalogMetaAndSentinel();
+        }
       }
     }
 
-    // Mode B: Search or Single Selected Category with Infinite Scroll
+    // Mode B: Text Search (optionally filtered by multiple selected categories)
     let flatRequestId = 0;
+
+    function filterHitsByActiveCategories(items) {
+      const selectedCats = getActiveCategoryObjects();
+      if (selectedCats.length === 0) return items;
+      const targetLvl0 = selectedCats.map(c => c.lvl0.toLowerCase());
+      return items.filter(p =>
+        p.lvl0.some(l => targetLvl0.includes(l.trim().toLowerCase()))
+      );
+    }
 
     async function resetAndLoadFlatCatalog() {
       const reqId = ++flatRequestId;
@@ -2434,31 +2428,21 @@
       state.flatLoading = true;
       renderFlatCatalog();
 
-      const catObj = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
       const userQ = state.searchQuery.trim();
-      const algoliaQ = userQ || catObj.query || '';
 
       try {
         const data = await algoliaMultiQuery([{
           indexName: ALGOLIA.indexName,
-          query: algoliaQ,
-          hitsPerPage: 100,
+          query: userQ,
+          hitsPerPage: 150,
           page: 0
         }]);
         if (reqId !== flatRequestId) return;
 
         const res = data?.results?.[0] || {};
         state.flatNbPages = res.nbPages || 1;
-        let items = (res.hits || []).map(parseProduct);
-
-        if (catObj.lvl0) {
-          const strict = items.filter(p =>
-            p.lvl0.some(l => l.trim().toLowerCase() === catObj.lvl0.toLowerCase())
-          );
-          if (strict.length > 0 || !userQ) items = strict;
-        }
-
-        state.flatHits = items;
+        const rawItems = (res.hits || []).map(parseProduct);
+        state.flatHits = filterHitsByActiveCategories(rawItems);
       } catch (err) {
         console.error(err);
         if (reqId !== flatRequestId) return;
@@ -2486,30 +2470,19 @@
       state.flatLoading = true;
       updateCatalogMetaAndSentinel();
 
-      const catObj = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
-      const userQ = state.searchQuery.trim();
-      const algoliaQ = userQ || catObj.query || '';
-
       try {
         const nextPage = state.flatPage + 1;
         const data = await algoliaMultiQuery([{
           indexName: ALGOLIA.indexName,
-          query: algoliaQ,
-          hitsPerPage: 100,
+          query: state.searchQuery.trim(),
+          hitsPerPage: 150,
           page: nextPage
         }]);
         if (reqId !== flatRequestId) return;
 
         state.flatPage = nextPage;
         const res = data?.results?.[0] || {};
-        let newItems = (res.hits || []).map(parseProduct);
-
-        if (catObj.lvl0) {
-          const strict = newItems.filter(p =>
-            p.lvl0.some(l => l.trim().toLowerCase() === catObj.lvl0.toLowerCase())
-          );
-          if (strict.length > 0 || !userQ) newItems = strict;
-        }
+        const newItems = filterHitsByActiveCategories((res.hits || []).map(parseProduct));
 
         const existingIds = new Set(state.flatHits.map(p => p.objectID));
         newItems.forEach(item => {
@@ -2548,7 +2521,6 @@
         (data.results || []).forEach(res => {
           (res.hits || []).forEach(h => {
             const p = parseProduct(h);
-            // Strictly only discounted products
             if (p.hasDiscount && !combinedMap.has(p.objectID)) {
               p.promoCategoryLabel = inferPromoCategoryLabel(p);
               combinedMap.set(p.objectID, p);
@@ -2578,7 +2550,7 @@
     }
 
     // =========================================================================
-    // 7. RENDERING CATALOG & PROMOTIONS
+    // 7. RENDERING CATALOG, CATEGORIES POPUP & PROMOTIONS
     // =========================================================================
     function renderProductCardHtml(p) {
       const activeList = getActiveList();
@@ -2612,16 +2584,12 @@
 
       const actionHtml = inCart
         ? `<div class="qty-stepper">
-             <button data-dec="${escHtml(key)}" aria-label="შემცირება">
-               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
-             </button>
+             <button data-dec="${escHtml(key)}" aria-label="შემცირება">${getIconSvg('minus', 13)}</button>
              <span>${inCart.qty}</span>
-             <button data-inc="${escHtml(key)}" aria-label="გაზრდა">
-               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-             </button>
+             <button data-inc="${escHtml(key)}" aria-label="გაზრდა">${getIconSvg('plus', 13)}</button>
            </div>`
         : `<button class="add-btn" data-add="${escHtml(p.objectID)}">
-             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+             ${getIconSvg('plus', 13)}
              დამატება
            </button>`;
 
@@ -2652,6 +2620,16 @@
             </div>
           </div>
         </article>`;
+    }
+
+    function renderActiveCategoryChipsHtml() {
+      const selectedCats = getActiveCategoryObjects();
+      if (selectedCats.length === 0) return '';
+      return selectedCats.map(c => `
+        <button class="active-cat-chip" data-remove-cat="${escHtml(c.id)}">
+          ${escHtml(c.label)}
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>`).join('');
     }
 
     function renderNewAssortmentSection(section) {
@@ -2708,28 +2686,18 @@
       sortProductsArray(items);
       const visible = items.slice(0, state.flatVisibleCount);
 
-      const catObj = CATEGORIES.find(c => c.id === state.activeCategory);
-      const catChipHtml = state.activeCategory !== 'all' && catObj
-        ? `<button class="active-cat-chip" id="clearCatChip">${escHtml(catObj.label)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`
-        : '';
-
       const qLabel = state.searchQuery.trim()
         ? `ძებნა „<strong>${escHtml(state.searchQuery.trim())}</strong>“ — `
         : '';
 
-      meta.innerHTML = `${qLabel}ნაპოვნია <strong>${items.length}</strong> პროდუქტი ${catChipHtml}`;
-
-      const clearBtn = document.getElementById('clearCatChip');
-      if (clearBtn) {
-        clearBtn.onclick = () => selectCategory('all');
-      }
+      meta.innerHTML = `${qLabel}ნაპოვნია <strong>${items.length}</strong> პროდუქტი ${renderActiveCategoryChipsHtml()}`;
 
       if (visible.length === 0) {
         container.innerHTML = `
           <div class="state-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
             <div><strong>პროდუქტი ვერ მოიძებნა</strong></div>
-            <div style="font-size:12.5px;">სცადე სხვა გერმანული სიტყვა (მაგ: Butter, Brot, Käse, Kaffee).</div>
+            <div style="font-size:12.5px;">სცადე სხვა გერმანული სიტყვა (მაგ: Butter, Brot, Käse, Kaffee) ან გაასუფთავე კატეგორიის ფილტრი.</div>
           </div>`;
       } else {
         container.innerHTML = `<div class="product-grid">${visible.map(renderProductCardHtml).join('')}</div>`;
@@ -2747,12 +2715,12 @@
 
       promoBar.style.display = 'flex';
 
+      // First row cleanly contains only the back button on the left and sort select on the right
       meta.innerHTML = `
         <button class="back-btn" id="backFromPromosBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           ასორტიმენტში დაბრუნება
-        </button>
-        <strong>მიმდინარე აქციები (მხოლოდ ფასდაკლებული)</strong>`;
+        </button>`;
 
       document.getElementById('backFromPromosBtn').onclick = () => setViewMode('catalog');
 
@@ -2768,14 +2736,12 @@
         return;
       }
 
-      // Filter by search query if typed while on promos page
       const q = state.searchQuery.trim().toLowerCase();
       let pool = state.promoItems.filter(p => {
         if (!q) return true;
         return `${p.name} ${p.brandName} ${p.shortDescription} ${p.promoCategoryLabel}`.toLowerCase().includes(q);
       });
 
-      // Collect unique date groups
       const dateGroupMap = new Map();
       pool.forEach(p => {
         if (!dateGroupMap.has(p.promoDateKey)) {
@@ -2804,7 +2770,6 @@
             ${escHtml(dg.title)} (${dg.count})
           </button>`).join('')}`;
 
-      // Filter by selected date to build available category chips
       const afterDatePool = state.promoSelectedDate === 'all'
         ? pool
         : pool.filter(p => p.promoDateKey === state.promoSelectedDate);
@@ -2843,7 +2808,6 @@
         return;
       }
 
-      // Group finalItems by Date -> then by Category
       const groupedByDate = new Map();
       finalItems.forEach(p => {
         if (!groupedByDate.has(p.promoDateKey)) {
@@ -2902,18 +2866,23 @@
 
       if (isCategoryAssortmentMode()) {
         const totalLoaded = state.assortmentSections.reduce((s, sec) => s + sec.shownCount, 0);
-        meta.innerHTML = `სრული ასორტიმენტი კატეგორიების მიხედვით • ნაჩვენებია <strong>${totalLoaded}</strong> პროდუქტი`;
+        const chipsHtml = renderActiveCategoryChipsHtml();
+        const labelPrefix = state.activeCategories.length > 0
+          ? `არჩეული კატეგორიები • <strong>${totalLoaded}</strong> პროდუქტი`
+          : `სრული ასორტიმენტი • ნაჩვენებია <strong>${totalLoaded}</strong> პროდუქტი`;
+
+        meta.innerHTML = `${labelPrefix} ${chipsHtml}`;
 
         const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
         const hasMoreInLast = lastSec && lastSec.shownCount < lastSec.items.length;
-        const hasMoreCats = state.assortmentNextCatIdx < ASSORTMENT_QUEUE.length;
+        const hasMoreCats = state.assortmentNextCatIdx < state.assortmentQueue.length;
 
         if (state.assortmentLoading) {
           sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება შემდეგი პროდუქტები...</span>`;
         } else if (hasMoreInLast || hasMoreCats) {
           sentinel.innerHTML = `<span>ჩასქროლე მეტი პროდუქტის ჩასატვირთად</span>`;
         } else {
-          sentinel.innerHTML = `<span>ყველა კატეგორია ჩატვირთულია</span>`;
+          sentinel.innerHTML = `<span>ყველა პროდუქტი ჩატვირთულია</span>`;
         }
       } else {
         const hasMore = state.flatVisibleCount < state.flatHits.length || (state.flatPage + 1 < state.flatNbPages);
@@ -2927,7 +2896,6 @@
       }
     }
 
-    // Update just the button/border state on visible product cards without scrolling jump
     function syncVisibleCardsCartState() {
       const activeList = getActiveList();
       const cartItems = activeList?.items || {};
@@ -2944,20 +2912,71 @@
         if (oldAction) oldAction.remove();
         const actionHtml = inCart
           ? `<div class="qty-stepper">
-               <button data-dec="${escHtml(key)}" aria-label="შემცირება">
-                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
-               </button>
+               <button data-dec="${escHtml(key)}" aria-label="შემცირება">${getIconSvg('minus', 13)}</button>
                <span>${inCart.qty}</span>
-               <button data-inc="${escHtml(key)}" aria-label="გაზრდა">
-                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-               </button>
+               <button data-inc="${escHtml(key)}" aria-label="გაზრდა">${getIconSvg('plus', 13)}</button>
              </div>`
           : `<button class="add-btn" data-add="${escHtml(oid)}">
-               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+               ${getIconSvg('plus', 13)}
                დამატება
              </button>`;
         priceBlock.insertAdjacentHTML('beforeend', actionHtml);
       });
+    }
+
+    function updateCategoriesButtonUi() {
+      const catBtn = document.getElementById('openCategoriesBtn');
+      const catLbl = document.getElementById('catTriggerLabel');
+      const count = state.activeCategories.length;
+
+      if (count === 0) {
+        catBtn.classList.remove('has-filter');
+        catLbl.textContent = 'კატეგორიები';
+      } else if (count === 1) {
+        const c = CATEGORIES.find(x => x.id === state.activeCategories[0]);
+        catBtn.classList.add('has-filter');
+        catLbl.textContent = c ? c.label : 'კატეგორია (1)';
+      } else {
+        catBtn.classList.add('has-filter');
+        catLbl.textContent = `კატეგორიები (${count})`;
+      }
+    }
+
+    function renderCategoriesPopup() {
+      const grid = document.getElementById('categoriesPopupGrid');
+      const infoEl = document.getElementById('catModalSelectedInfo');
+      const sel = state.tempSelectedCategories;
+      const isAll = sel.length === 0;
+
+      grid.innerHTML = CATEGORIES.map(c => {
+        const isActive = c.id === 'all' ? isAll : sel.includes(c.id);
+        return `
+          <button class="cat-popup-item ${c.id === 'all' ? 'all-item' : ''} ${isActive ? 'active' : ''}" data-pick-cat="${escHtml(c.id)}">
+            <span class="cat-popup-ico">${getIconSvg(c.icon, 17)}</span>
+            <span class="cat-popup-label">${escHtml(c.label)}</span>
+            <span class="cat-check-indicator">${isActive ? getIconSvg('check', 12) : ''}</span>
+          </button>`;
+      }).join('');
+
+      infoEl.innerHTML = isAll
+        ? 'არჩეულია: <strong>ყველა კატეგორია</strong>'
+        : `არჩეულია: <strong>${sel.length}</strong> კატეგორია`;
+    }
+
+    function applyCategoriesSelection(newIds) {
+      state.activeCategories = [...newIds];
+      state.viewMode = 'catalog';
+      document.getElementById('promoPageBtn').classList.remove('active');
+      document.getElementById('promoFiltersBar').style.display = 'none';
+      updateCategoriesButtonUi();
+      closeModal('categoriesModal');
+      document.getElementById('productsScroll').scrollTop = 0;
+
+      if (isCategoryAssortmentMode()) {
+        resetAndLoadAssortment();
+      } else {
+        resetAndLoadFlatCatalog();
+      }
     }
 
     function setViewMode(mode) {
@@ -2984,43 +3003,6 @@
           resetAndLoadFlatCatalog();
         }
       }
-    }
-
-    function selectCategory(catId) {
-      state.activeCategory = catId;
-      state.viewMode = 'catalog';
-      document.getElementById('promoPageBtn').classList.remove('active');
-      document.getElementById('promoFiltersBar').style.display = 'none';
-
-      const catObj = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
-      const catBtn = document.getElementById('openCategoriesBtn');
-      const catLbl = document.getElementById('catTriggerLabel');
-
-      if (catId === 'all') {
-        catBtn.classList.remove('has-filter');
-        catLbl.textContent = 'კატეგორიები';
-      } else {
-        catBtn.classList.add('has-filter');
-        catLbl.textContent = catObj.label;
-      }
-
-      closeModal('categoriesModal');
-      document.getElementById('productsScroll').scrollTop = 0;
-
-      if (isCategoryAssortmentMode()) {
-        resetAndLoadAssortment();
-      } else {
-        resetAndLoadFlatCatalog();
-      }
-    }
-
-    function renderCategoriesPopup() {
-      const grid = document.getElementById('categoriesPopupGrid');
-      grid.innerHTML = CATEGORIES.map(c => `
-        <button class="cat-popup-item ${state.activeCategory === c.id ? 'active' : ''}" data-pick-cat="${escHtml(c.id)}">
-          <span class="cat-popup-ico">${getIconSvg(c.icon, 16)}</span>
-          <span>${escHtml(c.label)}</span>
-        </button>`).join('');
     }
 
     // =========================================================================
@@ -3117,7 +3099,6 @@
     }
 
     async function handleSaveOrNewList() {
-      // If currently on an already-saved list, create a fresh blank draft for a new list
       if (state.activeListId !== '__draft__') {
         state.draftList = createBlankDraft();
         saveDraftToLocal();
@@ -3128,7 +3109,6 @@
         return;
       }
 
-      // Currently on draft -> save directly to Firebase under today's date
       const itemsObj = state.draftList.items || {};
       if (Object.keys(itemsObj).length === 0) {
         showErrorPopup('სია ცარიელია', 'შენახვისთვის ჯერ დაამატე მინიმუმ ერთი პროდუქტი ჩეკში.');
@@ -3239,16 +3219,12 @@
       );
     }
 
-    async function refreshActiveListPrices(silent = false) {
+    async function refreshActiveListPricesSilent() {
       const list = getActiveList();
       if (!list) return;
       const itemsObj = list.items || {};
       const aldiItems = Object.entries(itemsObj).filter(([, item]) => item && item.source === 'aldi' && item.objectID);
-
-      if (aldiItems.length === 0) {
-        if (!silent) showErrorPopup('განახლება ვერ მოხერხდა', 'გახსნილ სიაში კატალოგის პროდუქტები არ არის.');
-        return;
-      }
+      if (aldiItems.length === 0) return;
 
       try {
         const requests = aldiItems.map(([, item]) => ({
@@ -3263,19 +3239,12 @@
           results.push(...(data.results || []));
         }
 
-        let updatedCount = 0;
-        let priceChangedCount = 0;
         const updatedItems = { ...itemsObj };
-
         aldiItems.forEach(([key, oldItem], idx) => {
           const hits = results[idx]?.hits || [];
           const exact = hits.find(h => String(h.objectID) === String(oldItem.objectID));
           if (!exact) return;
-
           const fresh = parseProduct(exact);
-          updatedCount++;
-          if (Number(fresh.price) !== Number(oldItem.price)) priceChangedCount++;
-
           updatedItems[key] = {
             ...oldItem,
             name: fresh.name,
@@ -3294,16 +3263,8 @@
         });
 
         await persistActiveListItems(updatedItems);
-        if (!silent) {
-          showToast(
-            priceChangedCount > 0
-              ? `განახლდა ${updatedCount} პროდუქტი • ${priceChangedCount} ფასი შეიცვალა`
-              : `განახლდა ${updatedCount} პროდუქტი • ყველა ფასი აქტუალურია`
-          );
-        }
       } catch (err) {
         console.error(err);
-        if (!silent) showErrorPopup('განახლების შეცდომა', 'ფასების განახლება ვერ მოხერხდა.');
       }
     }
 
@@ -3375,83 +3336,13 @@
       persistActiveListItems(items);
     }
 
-    function clearCheckedItems() {
-      const list = getActiveList();
-      if (!list || !list.items) return;
-      const items = { ...list.items };
-      let removed = 0;
-      Object.keys(items).forEach(k => {
-        if (items[k]?.checked) {
-          delete items[k];
-          removed++;
-        }
-      });
-      if (removed === 0) {
-        showErrorPopup('მონიშნული არ არის', 'ნაყიდად მონიშნული პროდუქტები სიაში არ არის.');
-        return;
-      }
-      persistActiveListItems(items);
-      showToast(`წაიშალა ${removed} ნაყიდი პროდუქტი`);
-    }
-
-    function addCustomItem() {
-      const name = document.getElementById('customName').value.trim();
-      const priceVal = parseFloat(document.getElementById('customPrice').value);
-      const qty = Math.max(1, parseInt(document.getElementById('customQty').value, 10) || 1);
-      const unit = document.getElementById('customUnit').value.trim();
-      const vatClass = document.getElementById('customVat').value || 'A';
-      const pfand = Math.max(0, parseFloat(document.getElementById('customPfand').value) || 0);
-
-      if (!name) {
-        showErrorPopup('არასწორი მონაცემი', 'გთხოვ ჩაწერო პროდუქტის დასახელება.');
-        return;
-      }
-      if (isNaN(priceVal) || priceVal < 0) {
-        showErrorPopup('არასწორი ფასი', 'გთხოვ ჩაწერო სწორი ფასი (მაგ: 1.49).');
-        return;
-      }
-
-      const list = getActiveList();
-      if (!list) return;
-      const key = 'custom_' + Date.now();
-      const items = { ...(list.items || {}) };
-      items[key] = {
-        key,
-        source: 'custom',
-        objectID: null,
-        name,
-        brandName: '',
-        salesUnit: unit,
-        price: priceVal,
-        strikePrice: null,
-        discountPct: null,
-        hasDiscount: false,
-        promoDateText: '',
-        depositValue: pfand,
-        vatClass,
-        image: '',
-        qty,
-        checked: false,
-        addedAt: Date.now()
-      };
-
-      persistActiveListItems(items);
-      closeModal('customModal');
-      document.getElementById('customName').value = '';
-      document.getElementById('customPrice').value = '';
-      document.getElementById('customQty').value = '1';
-      document.getElementById('customUnit').value = '';
-      document.getElementById('customPfand').value = '0';
-      showToast(`„${name}“ დაემატა ჩეკში`);
-    }
-
     function calculateReceiptTotals(itemsArr) {
       let totalQty = 0;
       let productsSubtotal = 0;
       let pfandTotal = 0;
       let savingsTotal = 0;
-      let bruttoA = 0; // 7% MwSt
-      let bruttoB = 0; // 19% MwSt
+      let bruttoA = 0;
+      let bruttoB = 0;
 
       itemsArr.forEach(it => {
         const q = Number(it.qty) || 1;
@@ -3472,7 +3363,6 @@
         if (vat === 'A') bruttoA += lineSum;
         else bruttoB += lineSum;
 
-        // Einwegpfand in Germany is 19% MwSt (Class B)
         if (linePfand > 0) {
           bruttoB += linePfand;
         }
@@ -3532,7 +3422,6 @@
       const calc = calculateReceiptTotals(itemsArr);
       document.getElementById('mobCartBadge').textContent = calc.totalQty;
 
-      // Update save button tooltip depending on draft vs saved
       const saveBtn = document.getElementById('saveListBtn');
       saveBtn.title = state.activeListId === '__draft__'
         ? `სიის შენახვა (${todayDateLabel()})`
@@ -3543,7 +3432,7 @@
       if (itemsArr.length === 0) {
         paper.innerHTML = `
           <div class="receipt-head">
-            <div class="receipt-store-title">MARKTBON KASSENBON</div>
+            <div class="receipt-store-title">ShogiLebensmittel</div>
             <div class="receipt-meta-line">
               <span>DATUM: ${escHtml(dateDisplay)}</span>
               <span>EUR</span>
@@ -3583,7 +3472,7 @@
           <div class="receipt-item ${it.checked ? 'checked' : ''}">
             <div class="r-top-row">
               <button class="r-check-btn" data-check="${escHtml(it.key)}" title="მონიშნე როგორც ნაყიდი">
-                ${it.checked ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+                ${it.checked ? getIconSvg('check', 11) : ''}
               </button>
               ${it.image
                 ? `<img class="r-thumb" src="${escHtml(thumbUrl(it.image))}" alt="" data-list-detail="${escHtml(it.objectID || '')}" onerror="this.style.display='none'" />`
@@ -3596,10 +3485,14 @@
               <div class="r-price-col">
                 <div class="r-price-val">${fmtReceiptPrice(lineSum)}<span class="r-vat-letter">${vat}</span></div>
                 <div class="r-qty-controls">
-                  <button class="r-qty-btn" data-dec="${escHtml(it.key)}" title="შემცირება">−</button>
-                  <button class="r-qty-btn" data-inc="${escHtml(it.key)}" title="გაზრდა">+</button>
-                  <button class="r-qty-btn del" data-rem="${escHtml(it.key)}" title="პროდუქტის წაშლა">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  <button class="r-qty-btn" data-dec="${escHtml(it.key)}" title="შემცირება" aria-label="შემცირება">
+                    ${getIconSvg('minus', 11)}
+                  </button>
+                  <button class="r-qty-btn" data-inc="${escHtml(it.key)}" title="გაზრდა" aria-label="გაზრდა">
+                    ${getIconSvg('plus', 11)}
+                  </button>
+                  <button class="r-qty-btn del" data-rem="${escHtml(it.key)}" title="პროდუქტის წაშლა" aria-label="წაშლა">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                   </button>
                 </div>
               </div>
@@ -3630,7 +3523,7 @@
 
       paper.innerHTML = `
         <div class="receipt-head">
-          <div class="receipt-store-title">MARKTBON KASSENBON</div>
+          <div class="receipt-store-title">ShogiLebensmittel</div>
           <div class="receipt-meta-line">
             <span>DATUM: ${escHtml(dateDisplay)}</span>
             <span>ALDI NORD PREISE</span>
@@ -3714,14 +3607,13 @@
         const dateStr = list.name || todayDateLabel();
         const timeStr = currentTimeLabel();
 
-        // Build receipt text rows
         const rows = [];
         const addCenter = (text, bold = false, size = 12) => rows.push({ type: 'center', text, bold, size });
         const addDash = (char = '-') => rows.push({ type: 'dash', char });
         const addLR = (left, right, bold = false, size = 11.5, color = '#111827') => rows.push({ type: 'lr', left, right, bold, size, color });
         const addSpace = (h = 8) => rows.push({ type: 'space', h });
 
-        addCenter('MARKTBON', true, 18);
+        addCenter('ShogiLebensmittel', true, 17);
         addCenter('EINKAUFSZETTEL / KASSENBON', true, 11);
         addCenter('ALDI NORD SORTIMENT & ANGEBOTE', false, 10);
         addCenter(`DATUM: ${dateStr}   UHR: ${timeStr}`, false, 10.5);
@@ -3769,7 +3661,6 @@
         addDash('=');
         addSpace(6);
 
-        // VAT Table Header & Rows
         rows.push({ type: 'vatHead' });
         addDash('-');
         if (calc.bruttoA > 0) {
@@ -3787,7 +3678,6 @@
         addCenter('VIELEN DANK FUER IHREN EINKAUF!', true, 10.5);
         rows.push({ type: 'barcode' });
 
-        // Measure total canvas height
         const widthPx = 380;
         const padX = 22;
         const padTop = 26;
@@ -3803,14 +3693,13 @@
           else if (r.type === 'barcode') totalH += 56;
         });
 
-        const scale = 3; // High-DPI crisp text
+        const scale = 3;
         const canvas = document.createElement('canvas');
         canvas.width = widthPx * scale;
         canvas.height = totalH * scale;
         const ctx = canvas.getContext('2d');
         ctx.scale(scale, scale);
 
-        // Receipt paper background
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, widthPx, totalH);
 
@@ -3824,8 +3713,7 @@
             ctx.font = monoFont(11, false);
             ctx.fillStyle = '#64748B';
             ctx.textAlign = 'left';
-            const line = r.char.repeat(44);
-            ctx.fillText(line, padX, y + 10);
+            ctx.fillText(r.char.repeat(44), padX, y + 10);
             y += 14;
           } else if (r.type === 'center') {
             ctx.font = monoFont(r.size, r.bold);
@@ -3893,8 +3781,8 @@
 
         doc.addImage(imgData, 'PNG', 0, 0, pdfWidthMm, pdfHeightMm);
         const safeDate = dateStr.replace(/[^0-9._-]/g, '_');
-        doc.save(`Kassenbon_${safeDate}.pdf`);
-        showToast(`PDF ჩეკი გადმოიწერა: Kassenbon_${safeDate}.pdf`);
+        doc.save(`ShogiLebensmittel_${safeDate}.pdf`);
+        showToast(`PDF ჩეკი გადმოიწერა: ShogiLebensmittel_${safeDate}.pdf`);
       } catch (err) {
         console.error('PDF generation failed:', err);
         showErrorPopup('PDF-ის შეცდომა', 'ჩეკის PDF ფაილის გენერაცია ვერ მოხერხდა.');
@@ -3975,7 +3863,7 @@
 
             <div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">
               <button class="btn-primary" id="modalAddBtn" style="flex:1;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                ${getIconSvg('plus', 15)}
                 ჩეკში დამატება
               </button>
               <a class="mini-btn" style="height:40px;text-decoration:none;padding:0 14px;" target="_blank" rel="noopener" href="https://www.aldi-nord.de/suchergebnisse.html?query=${encodeURIComponent(prod.objectID)}">
@@ -4021,22 +3909,27 @@
 
     scrollObserver.observe(document.getElementById('scrollSentinel'));
 
-    // Logo Click -> Live data refresh without browser reload
+    // Logo Click -> Live refresh + clear selected categories/search & show all products
     document.getElementById('brandLogoBtn').addEventListener('click', async () => {
       const btn = document.getElementById('brandLogoBtn');
       btn.classList.add('refreshing');
+
+      state.activeCategories = [];
+      state.searchQuery = '';
+      state.viewMode = 'catalog';
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      document.getElementById('promoPageBtn').classList.remove('active');
+      document.getElementById('promoFiltersBar').style.display = 'none';
+      updateCategoriesButtonUi();
+      document.getElementById('productsScroll').scrollTop = 0;
+
       try {
-        if (state.viewMode === 'promos') {
-          await loadPromotionsPage(true);
-        } else if (isCategoryAssortmentMode()) {
-          await resetAndLoadAssortment();
-        } else {
-          await resetAndLoadFlatCatalog();
-        }
-        await refreshActiveListPrices(true);
-        showToast('ინფორმაცია განახლდა');
+        await resetAndLoadAssortment();
+        await refreshActiveListPricesSilent();
+        showToast('ყველა პროდუქტი განახლდა');
       } finally {
-        setTimeout(() => btn.classList.remove('refreshing'), 400);
+        setTimeout(() => btn.classList.remove('refreshing'), 350);
       }
     });
 
@@ -4083,6 +3976,15 @@
       searchInput.focus();
     });
 
+    // Removable category chips in subbar
+    document.getElementById('resultsMeta').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-remove-cat]');
+      if (!chip) return;
+      const remId = chip.dataset.removeCat;
+      const next = state.activeCategories.filter(id => id !== remId);
+      applyCategoriesSelection(next);
+    });
+
     // Promotions Page Button
     document.getElementById('promoPageBtn').addEventListener('click', () => {
       setViewMode(state.viewMode === 'promos' ? 'catalog' : 'promos');
@@ -4103,8 +4005,9 @@
       renderPromotionsPage();
     });
 
-    // Categories Popup
+    // Multi-Select Categories Popup Events
     document.getElementById('openCategoriesBtn').addEventListener('click', () => {
+      state.tempSelectedCategories = [...state.activeCategories];
       renderCategoriesPopup();
       openModal('categoriesModal');
     });
@@ -4112,7 +4015,27 @@
     document.getElementById('categoriesPopupGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pick-cat]');
       if (!btn) return;
-      selectCategory(btn.dataset.pickCat);
+      const id = btn.dataset.pickCat;
+      if (id === 'all') {
+        state.tempSelectedCategories = [];
+      } else {
+        const idx = state.tempSelectedCategories.indexOf(id);
+        if (idx >= 0) {
+          state.tempSelectedCategories.splice(idx, 1);
+        } else {
+          state.tempSelectedCategories.push(id);
+        }
+      }
+      renderCategoriesPopup();
+    });
+
+    document.getElementById('clearCategoriesBtn').addEventListener('click', () => {
+      state.tempSelectedCategories = [];
+      renderCategoriesPopup();
+    });
+
+    document.getElementById('applyCategoriesBtn').addEventListener('click', () => {
+      applyCategoriesSelection(state.tempSelectedCategories);
     });
 
     // Sort Select
@@ -4189,22 +4112,13 @@
     document.getElementById('saveListBtn').addEventListener('click', handleSaveOrNewList);
     document.getElementById('printReceiptBtn').addEventListener('click', downloadReceiptPdf);
     document.getElementById('deleteListBtn').addEventListener('click', handleDeleteOpenedList);
-    document.getElementById('refreshPricesBtn').addEventListener('click', () => refreshActiveListPrices(false));
-    document.getElementById('clearCheckedBtn').addEventListener('click', clearCheckedItems);
-
-    document.getElementById('addCustomBtn').addEventListener('click', () => {
-      openModal('customModal');
-      setTimeout(() => document.getElementById('customName').focus(), 50);
-    });
-    document.getElementById('saveCustomBtn').addEventListener('click', addCustomItem);
 
     // Close Modal Buttons & Backdrop Click
     document.getElementById('closeCategoriesModal').addEventListener('click', () => closeModal('categoriesModal'));
     document.getElementById('closeDetailModal').addEventListener('click', () => closeModal('detailModal'));
-    document.getElementById('closeCustomModal').addEventListener('click', () => closeModal('customModal'));
     document.getElementById('closeSysPopup').addEventListener('click', () => closeModal('systemPopupModal'));
 
-    ['categoriesModal', 'detailModal', 'customModal', 'systemPopupModal'].forEach(id => {
+    ['categoriesModal', 'detailModal', 'systemPopupModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
