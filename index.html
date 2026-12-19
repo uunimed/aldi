@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShogiLebensmittel — პროდუქტების კატალოგი და ჩეკი</title>
+  <title>ShogiLebensmittel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1771,7 +1771,7 @@
     <!-- Left Pane: Main Assortment OR Promotions Page -->
     <section class="catalog-pane mobile-active" id="catalogPane">
       <div class="subbar" id="catalogSubbar">
-        <div class="results-meta" id="resultsMeta">იტვირთება ასორტიმენტი...</div>
+        <div class="results-meta" id="resultsMeta">იტვირთება...</div>
         <div class="sort-controls" id="catalogSortControls">
           <select id="sortSelect" class="sort-select">
             <option value="relevance">რელევანტურობით</option>
@@ -1801,7 +1801,7 @@
           <select id="listSelect" class="list-select" title="შენახული სიები"></select>
 
           <!-- 1. Save / Add List Button -->
-          <button class="icon-btn save-btn" id="saveListBtn" title="სიის შენახვა (მიმდინარე თარიღით)">
+          <button class="icon-btn save-btn" id="saveListBtn" title="სიის შენახვა">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
 
@@ -2672,11 +2672,11 @@
       const meta = document.getElementById('resultsMeta');
 
       if (state.flatLoading && state.flatHits.length === 0) {
-        meta.textContent = 'მიმდინარეობს ძებნა...';
+        meta.textContent = 'იძებნება...';
         container.innerHTML = `
           <div class="state-box">
             <div class="spinner"></div>
-            <div>იტვირთება პროდუქტები...</div>
+            <div>იტვირთება...</div>
           </div>`;
         updateCatalogMetaAndSentinel();
         return;
@@ -2687,17 +2687,17 @@
       const visible = items.slice(0, state.flatVisibleCount);
 
       const qLabel = state.searchQuery.trim()
-        ? `ძებნა „<strong>${escHtml(state.searchQuery.trim())}</strong>“ — `
+        ? `<strong>${escHtml(state.searchQuery.trim())}</strong> — `
         : '';
 
-      meta.innerHTML = `${qLabel}ნაპოვნია <strong>${items.length}</strong> პროდუქტი ${renderActiveCategoryChipsHtml()}`;
+      meta.innerHTML = `${qLabel} <strong>${items.length}</strong> პროდუქტი ${renderActiveCategoryChipsHtml()}`;
 
       if (visible.length === 0) {
         container.innerHTML = `
           <div class="state-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
             <div><strong>პროდუქტი ვერ მოიძებნა</strong></div>
-            <div style="font-size:12.5px;">სცადე სხვა გერმანული სიტყვა (მაგ: Butter, Brot, Käse, Kaffee) ან გაასუფთავე კატეგორიის ფილტრი.</div>
+            <div style="font-size:12.5px;">პროდუქტი ვერ მოიძებნა</div>
           </div>`;
       } else {
         container.innerHTML = `<div class="product-grid">${visible.map(renderProductCardHtml).join('')}</div>`;
@@ -2878,9 +2878,9 @@
         const hasMoreCats = state.assortmentNextCatIdx < state.assortmentQueue.length;
 
         if (state.assortmentLoading) {
-          sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება შემდეგი პროდუქტები...</span>`;
+          sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება...</span>`;
         } else if (hasMoreInLast || hasMoreCats) {
-          sentinel.innerHTML = `<span>ჩასქროლე მეტი პროდუქტის ჩასატვირთად</span>`;
+          sentinel.innerHTML = `<span>ჩატვირთვა...</span>`;
         } else {
           sentinel.innerHTML = `<span>ყველა პროდუქტი ჩატვირთულია</span>`;
         }
@@ -2889,7 +2889,7 @@
         if (state.flatLoading && state.flatHits.length > 0) {
           sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება...</span>`;
         } else if (hasMore) {
-          sentinel.innerHTML = `<span>ჩასქროლე მეტის სანახავად</span>`;
+          sentinel.innerHTML = `<span>მეტის ნახვა</span>`;
         } else {
           sentinel.innerHTML = '';
         }
@@ -3081,11 +3081,11 @@
           syncVisibleCardsCartState();
         }, (err) => {
           console.error('Firebase read error:', err);
-          showErrorPopup('Firebase კავშირის შეცდომა', 'მონაცემთა ბაზიდან სიების წაკითხვა ვერ მოხერხდა. შეამოწმე Firebase Realtime Database-ის წესები.');
+          showErrorPopup('კავშირის შეცდომა', 'მონაცემთა ბაზიდან სიების წაკითხვა ვერ მოხერხდა. შეამოწმე Firebase Realtime Database-ის წესები.');
         });
       } catch (err) {
         console.error('Firebase init error:', err);
-        showErrorPopup('Firebase შეცდომა', 'Firebase ბაზასთან დაკავშირება ვერ მოხერხდა.');
+        showErrorPopup('შეცდომა', 'Firebase ბაზასთან დაკავშირება ვერ მოხერხდა.');
       }
     }
 
@@ -3782,7 +3782,7 @@
         doc.addImage(imgData, 'PNG', 0, 0, pdfWidthMm, pdfHeightMm);
         const safeDate = dateStr.replace(/[^0-9._-]/g, '_');
         doc.save(`ShogiLebensmittel_${safeDate}.pdf`);
-        showToast(`PDF ჩეკი გადმოიწერა: ShogiLebensmittel_${safeDate}.pdf`);
+        showToast(`ჩეკი გადმოიწერა: ShogiLebensmittel_${safeDate}.pdf`);
       } catch (err) {
         console.error('PDF generation failed:', err);
         showErrorPopup('PDF-ის შეცდომა', 'ჩეკის PDF ფაილის გენერაცია ვერ მოხერხდა.');
@@ -3828,12 +3828,12 @@
 
       const infoRows = [
         prod.salesUnit ? `<strong>შეფუთვა / წონა:</strong> ${escHtml(prod.salesUnit)}` : '',
-        prod.drainedWeight ? `<strong>წმინდა წონა (ATG):</strong> ${escHtml(prod.drainedWeight)}` : '',
+        prod.drainedWeight ? `<strong>წმინდა წონა:</strong> ${escHtml(prod.drainedWeight)}` : '',
         prod.basePriceText ? `<strong>ერთეულის ფასი:</strong> ${escHtml(prod.basePriceText)}` : '',
-        `<strong>დღგ (MwSt):</strong> ${prod.vatClass === 'B' ? '19% (B)' : '7% (A)'}`,
-        prod.depositValue > 0 ? `<strong>Pfand (დეპოზიტი):</strong> +${fmtEuro(prod.depositValue)}` : '',
-        prod.isCooling ? `<strong>შენახვა:</strong> მაცივრის პროდუქტი (Gekühlt)` : '',
-        prod.isFreezing ? `<strong>შენახვა:</strong> გაყინული პროდუქტი (Tiefkühl)` : '',
+        `<strong>დღგ:</strong> ${prod.vatClass === 'B' ? '19% (B)' : '7% (A)'}`,
+        prod.depositValue > 0 ? `<strong>Pfand:</strong> +${fmtEuro(prod.depositValue)}` : '',
+        prod.isCooling ? `<strong>შენახვა:</strong> სამაცივრე` : '',
+        prod.isFreezing ? `<strong>შენახვა:</strong> გაყინული პროდუქტი` : '',
         prod.lvl1.length > 0 ? `<strong>კატეგორია:</strong> ${escHtml(prod.lvl1[prod.lvl1.length - 1])}` : ''
       ].filter(Boolean).join('<br>');
 
