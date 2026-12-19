@@ -2531,7 +2531,7 @@ const NORMA_ALGOLIA = {
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxN3TNyB9UjXA3k1oDJ4BGzGYbX-wpqyY-fVZ_2Aw_SLrpagzKhyWlJIs5JO6Wn3GPm7g/exec';
+const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxwxRuoqciTYFUd6GB0P-vKMF4ctptuTD6Ir0NX1_IEFN9rmL1tK5omrkH3rWv_Z7vHQw/exec';
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
       authDomain: "santa-182f9.firebaseapp.com",
@@ -2556,7 +2556,8 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxN3TNyB9UjXA3k
         edeka: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="EDEKA"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><rect x="11" y="9" width="98" height="38" rx="5" fill="#005AA9"/><text x="60" y="35" text-anchor="middle" fill="#FFE500" font-family="Inter, sans-serif" font-weight="900" font-size="19" letter-spacing="1.2">EDEKA</text></svg>`,
         kaufland: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Kaufland"><rect x="6" y="4" width="108" height="48" rx="8" fill="#E10915"/><rect x="13" y="13" width="22" height="30" rx="3" fill="#FFFFFF"/><text x="24" y="35" text-anchor="middle" fill="#E10915" font-family="Inter, sans-serif" font-weight="900" font-size="20">K</text><text x="73" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="14">Kaufland</text></svg>`,
         penny: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="PENNY"><rect x="6" y="4" width="108" height="48" rx="8" fill="#CD1414"/><text x="60" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1">PENNY</text><rect x="20" y="41" width="80" height="4" rx="2" fill="#FFD500"/></svg>`,
-        rossmann: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="ROSSMANN"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/><rect x="10" y="8" width="100" height="40" rx="5" fill="#C8102E"/><text x="60" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.8">ROSSMANN</text></svg>`
+        rossmann: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="ROSSMANN"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/><rect x="10" y="8" width="100" height="40" rx="5" fill="#C8102E"/><text x="60" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.8">ROSSMANN</text></svg>`,
+        netto: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Netto"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><text x="60" y="36" text-anchor="middle" fill="#E30613" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="0.5">Netto</text></svg>`,
       };
       return logos[storeId] || logos.aldi_nord;
     }
@@ -2570,7 +2571,8 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxN3TNyB9UjXA3k
       { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
       { id: 'penny', name: 'PENNY', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
       { id: 'rossmann', name: 'ROSSMANN', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
-      { id: 'norma', name: 'NORMA', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' }
+      { id: 'norma', name: 'NORMA', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' },
+      { id: 'netto', name: 'Netto', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=' }
     ];
 
     function getStoreById(storeId) {
@@ -3934,6 +3936,230 @@ const catalogId = String(catalog['@id'] || '');
           const all = await this._loadAllOffers();
           const found = new Map();
           all.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
+netto: {
+        _parsePriceFromEl(el) {
+          if (!el) return 0;
+          const clone = el.cloneNode(true);
+          clone.querySelectorAll('.sr-only, .product__current-price--asterisk').forEach(n => n.remove());
+          const raw = (clone.textContent || '')
+            .replace(/[–—−]/g, '.00')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const parsed = parseAnyPrice(raw);
+          if (parsed > 0) return parsed;
+          const m = raw.match(/(\d+(?:[.,]\d{1,2})?)/);
+          return m ? (parseFloat(m[1].replace(',', '.')) || 0) : 0;
+        },
+
+        async _fetchSearchHtml(query) {
+          const q = (query || '').trim() || 'milch';
+          if (!DM_CUSTOM_PROXY) throw new Error('Netto-ისთვის საჭიროა DM_CUSTOM_PROXY');
+          const url = `https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=${encodeURIComponent(q)}`;
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(url)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`Netto HTTP ${resp.status}`);
+          const html = await resp.text();
+          if (!html || (!html.includes('tc-store-product-tile') && !html.includes('product-list__item'))) {
+            throw new Error('Netto-მ დაბლოკა მოთხოვნა ან ცარიელი HTML დაბრუნდა');
+          }
+          return html;
+        },
+
+        _parseHtml(html, searchQuery, onlyPromos = false) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const items = [];
+          const seenKeys = new Set();
+
+          // 1) Filial-Angebote
+          const storeTiles = Array.from(doc.querySelectorAll('#search_result_article_tab .tc-store-product-tile, .tc-store-product-tile'));
+          storeTiles.forEach((el, idx) => {
+            const sku = String(el.getAttribute('data-ff-id') || el.getAttribute('data-sku') || `store_${idx}`);
+            const name = (el.querySelector('.tc-product-name')?.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!name) return;
+
+            const mainPrice = this._parsePriceFromEl(el.querySelector('.grid-top-price .tc-product-price, .tc-product-price'));
+            const appPrice = this._parsePriceFromEl(el.querySelector('.price-product--app'));
+            const hasAppDiscount = appPrice > 0 && (mainPrice <= 0 || appPrice < mainPrice);
+            const price = hasAppDiscount ? appPrice : mainPrice;
+            if (price <= 0) return;
+
+            const oldText = el.querySelector('.product__old-price')?.textContent || '';
+            const oldPrice = parseAnyPrice(String(oldText).replace(/[–—−]/g, '.00'));
+            const strikePrice = oldPrice > price ? oldPrice : (hasAppDiscount && mainPrice > price ? mainPrice : null);
+
+            const pctText = (el.querySelector('.product__percent-saving__text')?.textContent || '').replace(/\s+/g, ' ').trim();
+            const pctMatch = pctText.match(/(\d+)\s*%/);
+            const discountNum = pctMatch ? Number(pctMatch[1]) : (strikePrice ? Math.round((1 - price / strikePrice) * 100) : 5);
+            const discountPct = hasAppDiscount ? 'App' : (pctText || (strikePrice ? `-${discountNum}%` : 'აქცია'));
+
+            const bundleText = (el.querySelector('.product-property__bundle-text')?.textContent || '').trim();
+            const basePriceText = (el.querySelector('.product-property__base-price')?.textContent || '').replace(/\s+/g, ' ').trim();
+            const shortDesc = (el.querySelector('.product-property__description-short')?.textContent || '').trim();
+            const depositText = el.querySelector('.product__properties')?.textContent || '';
+            const depositValue = /pfand\s*0[.,]25/i.test(depositText) ? 0.25 : 0;
+
+            const validFromText = (el.querySelector('.product__store__offer-valid-from')?.textContent || '').replace(/\s+/g, ' ').trim();
+            const imgEl = el.querySelector('.product__img-wrapper img.tc-product-image, .product__img-wrapper img');
+            const rawImg = imgEl?.getAttribute('data-src') || imgEl?.getAttribute('src') || '';
+            const image = rawImg.includes('fallback-weiss.tiff')
+              ? ''
+              : (rawImg.startsWith('/') ? `https://www.netto-online.de${rawImg}` : rawImg);
+
+            const mapKey = makeProdMapKey('netto', `filiale_${sku}`);
+            if (seenKeys.has(mapKey)) return;
+            seenKeys.add(mapKey);
+
+            const parsed = {
+              storeId: 'netto',
+              storeName: 'Netto',
+              objectID: `filiale_${sku}`,
+              mapKey,
+              productUrl: 'https://www.netto-online.de/filialangebote',
+              name,
+              brandName: 'Filiale',
+              salesUnit: [bundleText, shortDesc].filter(Boolean).join(' • '),
+              price,
+              strikePrice,
+              strikeLabel: '',
+              discountPct,
+              discountNum,
+              hasDiscount: true,
+              extraBadge: hasAppDiscount ? 'App-Preis' : 'Filiale',
+              isAngebote: true,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: validFromText || 'Filial-Angebot',
+              promoDateKey: validFromText || 'filiale',
+              promoDateGroupTitle: validFromText || 'Netto Filial-Angebote',
+              basePriceText,
+              depositValue,
+              vatClass: /wein|sekt|bier|vodka|whisky|rum|gin|likör/i.test(name) ? 'B' : 'A',
+              isCooling: /gekühlt|milch|joghurt|butter|käse|sahne/i.test(`${name} ${shortDesc}`),
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: shortDesc,
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: ['Filial-Angebote'],
+              lvl1: ['Filial-Angebote']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          });
+
+          if (onlyPromos) return items;
+
+          // 2) Online-Shop
+          const shopTiles = Array.from(doc.querySelectorAll('#search_result_product_tab .product-list > li.product-list__item'));
+          shopTiles.forEach((el, idx) => {
+            const sku = String(el.getAttribute('data-sku') || `shop_${idx}`);
+            const name = (el.querySelector('.tc-product-name')?.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!name) return;
+
+            const price = this._parsePriceFromEl(el.querySelector('.tc-product-price'));
+            if (price <= 0) return;
+
+            const basePriceText = (el.querySelector('.product-property__base-price')?.textContent || '').replace(/\s+/g, ' ').trim();
+            const linkHref = el.querySelector('a.product__link')?.getAttribute('href') || '';
+            const productUrl = linkHref
+              ? (linkHref.startsWith('http') ? linkHref : `https://www.netto-online.de${linkHref}`)
+              : `https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=${encodeURIComponent(searchQuery || name)}`;
+
+            const imgEl = el.querySelector('.product__tile__img img');
+            const rawImg = imgEl?.getAttribute('data-src') || imgEl?.getAttribute('src') || '';
+            const image = rawImg.includes('fallback-weiss.tiff')
+              ? ''
+              : (rawImg.startsWith('/') ? `https://www.netto-online.de${rawImg}` : rawImg);
+
+            const mapKey = makeProdMapKey('netto', sku);
+            if (seenKeys.has(mapKey)) return;
+            seenKeys.add(mapKey);
+
+            const isAlcohol = /wein|sekt|bier|vodka|whisky|rum|gin|likör/i.test(name);
+            const isNonFood = /reiniger|waschmittel|spülmittel|seife|shampoo|duschgel|zahnpasta|haushalt/i.test(name);
+
+            const parsed = {
+              storeId: 'netto',
+              storeName: 'Netto',
+              objectID: sku,
+              mapKey,
+              productUrl,
+              name,
+              brandName: name.split(' ')[0] || 'Netto',
+              salesUnit: '',
+              price,
+              strikePrice: null,
+              strikeLabel: '',
+              discountPct: null,
+              discountNum: 0,
+              hasDiscount: false,
+              extraBadge: 'Online-Shop',
+              isAngebote: false,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'Netto Online-Shop',
+              basePriceText,
+              depositValue: 0,
+              vatClass: (isAlcohol || isNonFood) ? 'B' : 'A',
+              isCooling: /milch|sahne|butter|käse|joghurt|skyr/i.test(name),
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: '',
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: ['Online-Shop'],
+              lvl1: ['Online-Shop']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          });
+
+          return items;
+        },
+
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'milch';
+          const html = await this._fetchSearchHtml(q);
+          const items = this._parseHtml(html, q, false).slice(0, hitsPerPage);
+          return { items, nbPages: 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = (cat.query || '').split(/[&,]/)[0].trim() || 'milch';
+          const html = await this._fetchSearchHtml(q);
+          return this._parseHtml(html, q, false);
+        },
+
+        async fetchPromos() {
+          const q = 'milch';
+          const html = await this._fetchSearchHtml(q);
+          return this._parseHtml(html, q, true).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('milch', 0, 60);
+          res.items.forEach(p => {
             if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
           });
           return found;
