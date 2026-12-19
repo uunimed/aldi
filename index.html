@@ -1,1 +1,4238 @@
-<doctype>ALDI</doctype>
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MarktBon — პროდუქტების კატალოგი და ჩეკი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --brand-dark: #0F172A;
+      --brand-primary: #1D4ED8;
+      --brand-accent: #0EA5E9;
+      --promo-red: #DC2626;
+      --promo-red-bg: #FEF2F2;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --bg: #EEF2F6;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --receipt-bg: #FFFEFA;
+      --receipt-ink: #1E293B;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.18);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --header-h: 64px;
+      --sidebar-w: 430px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Noto Sans Georgian', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Top Header */
+    .topbar {
+      width: 100%;
+      height: var(--header-h);
+      background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      border-bottom: 2px solid var(--brand-accent);
+      position: relative;
+      z-index: 30;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 6px 10px 6px 4px;
+      border-radius: 10px;
+      transition: background 0.15s;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .brand-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-btn.refreshing .brand-mark svg {
+      animation: spin 0.7s linear infinite;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: #38BDF8;
+    }
+
+    /* Search & Promo Box */
+    .search-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg.search-ico {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      color: #64748B;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 0 38px 0 40px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: #E2E8F0;
+      color: #475569;
+      border-radius: 50%;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: grid;
+    }
+
+    .promo-nav-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .promo-nav-btn:hover {
+      background: #B91C1C;
+    }
+
+    .promo-nav-btn.active {
+      background: #fff;
+      color: var(--promo-red);
+      border-color: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    .topbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cat-trigger-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .cat-trigger-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .cat-trigger-btn.has-filter {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      color: #0F172A;
+    }
+
+    /* Main Workspace Edge-to-Edge */
+    .workspace {
+      width: 100%;
+      height: calc(100vh - var(--header-h));
+      display: grid;
+      grid-template-columns: 1fr var(--sidebar-w);
+      overflow: hidden;
+    }
+
+    /* Left Catalog / Promo Pane */
+    .catalog-pane {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .subbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-meta strong {
+      color: var(--text);
+    }
+
+    .active-cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #EFF6FF;
+      color: var(--brand-primary);
+      border: 1px solid #BFDBFE;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      height: 33px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .back-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    /* Promo Page Filter Bar */
+    .promo-filters-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--promo-red);
+      color: var(--promo-red);
+    }
+
+    .filter-chip.active {
+      background: var(--promo-red);
+      border-color: var(--promo-red);
+      color: #fff;
+    }
+
+    .filter-chip.cat-chip.active {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #fff;
+    }
+
+    /* Scroll Area */
+    .products-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 32px;
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #E0F2FE;
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon.promo {
+      background: #FEE2E2;
+      color: var(--promo-red);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .promo-subcat-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .promo-subcat-title::before {
+      content: '';
+      width: 4px;
+      height: 15px;
+      border-radius: 4px;
+      background: var(--promo-red);
+      display: inline-block;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+
+    .product-card.in-cart {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.25);
+    }
+
+    .card-img-box {
+      height: 152px;
+      background: #FFFFFF;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .card-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover .card-img-box img {
+      transform: scale(1.04);
+    }
+
+    .badges-top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+      width: fit-content;
+    }
+
+    .badge-discount {
+      background: var(--promo-red);
+      color: #fff;
+    }
+
+    .badge-offer {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .badge-highlight {
+      background: var(--brand-dark);
+      color: #fff;
+    }
+
+    .badges-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .temp-tag {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #DBEAFE;
+    }
+
+    .temp-tag.frozen {
+      background: #ECFEFF;
+      color: #0E7490;
+      border-color: #CFFAFE;
+    }
+
+    .nutri-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #fff;
+    }
+    .nutri-A { background: #038141; }
+    .nutri-B { background: #85BB2F; }
+    .nutri-C { background: #FECB02; color: #1E293B; }
+    .nutri-D { background: #EE8100; }
+    .nutri-E { background: #E63E11; }
+
+    .card-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 4px;
+    }
+
+    .card-brand {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--brand-primary);
+      min-height: 14px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-title:hover {
+      color: var(--brand-primary);
+    }
+
+    .card-unit {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .card-promo-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      padding: 3px 7px;
+      border-radius: 6px;
+      margin-top: 2px;
+      width: fit-content;
+    }
+
+    .card-price-block {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-current {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      line-height: 1;
+    }
+
+    .price-current.promo {
+      color: var(--promo-red);
+    }
+
+    .price-strike {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    .price-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .pfand-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #0369A1;
+    }
+
+    .add-btn {
+      height: 34px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand-dark);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .add-btn:hover {
+      background: var(--brand-primary);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 34px;
+    }
+
+    .qty-stepper button {
+      width: 28px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-stepper button:hover {
+      background: #DBEAFE;
+    }
+
+    .qty-stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .scroll-sentinel {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       RIGHT PANE — RECEIPT (KASSENBON) STYLE SHOPPING LIST
+    ===================================================================== */
+    .list-pane {
+      background: #E2E8F0;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .list-toolbar {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .list-selector-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .list-select {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-family: 'JetBrains Mono', 'Noto Sans Georgian', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: #EFF6FF;
+    }
+
+    .icon-btn.save-btn {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #fff;
+    }
+
+    .icon-btn.save-btn:hover {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #fff;
+    }
+
+    .icon-btn.print-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .icon-btn.danger:hover {
+      border-color: #FCA5A5;
+      color: var(--promo-red);
+      background: var(--promo-red-bg);
+    }
+
+    .list-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      height: 29px;
+      padding: 0 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: #fff;
+    }
+
+    .mini-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Receipt Paper Wrapper */
+    .receipt-scroll-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .receipt-paper {
+      background: var(--receipt-bg);
+      color: var(--receipt-ink);
+      font-family: 'JetBrains Mono', 'Noto Sans Georgian', monospace;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+      padding: 16px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 100%;
+    }
+
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background-size: 12px 6px;
+      background-repeat: repeat-x;
+    }
+
+    .receipt-head {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #94A3B8;
+      margin-bottom: 10px;
+    }
+
+    .receipt-store-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0F172A;
+    }
+
+    .receipt-meta-line {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 3px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .receipt-col-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #CBD5E1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .receipt-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .receipt-item {
+      padding: 6px 4px;
+      border-bottom: 1px dotted #E2E8F0;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .receipt-item:hover {
+      background: rgba(15, 23, 42, 0.025);
+    }
+
+    .receipt-item.checked {
+      opacity: 0.5;
+    }
+
+    .receipt-item.checked .r-name {
+      text-decoration: line-through;
+    }
+
+    .r-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .r-check-btn {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      border-radius: 4px;
+      border: 1.5px solid #94A3B8;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .receipt-item.checked .r-check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .r-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .r-main-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .r-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0F172A;
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .r-sub {
+      font-size: 10.5px;
+      color: #475569;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .r-promo-line {
+      font-size: 10px;
+      color: var(--promo-red);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .r-price-col {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .r-price-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
+    .r-vat-letter {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+      margin-left: 3px;
+    }
+
+    .r-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .r-qty-btn {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      background: #fff;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .r-qty-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .r-qty-btn.del:hover {
+      border-color: var(--promo-red);
+      color: var(--promo-red);
+    }
+
+    .r-pfand-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #0369A1;
+      padding-left: 24px;
+      margin-top: 3px;
+    }
+
+    /* Receipt Totals & VAT Table */
+    .receipt-totals {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #64748B;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .r-sum-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #334155;
+    }
+
+    .r-sum-row.savings {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .r-sum-row.grand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0F172A;
+      padding: 6px 0;
+      margin: 4px 0;
+      border-top: 2px solid #0F172A;
+      border-bottom: 2px solid #0F172A;
+    }
+
+    .vat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #334155;
+    }
+
+    .vat-table th {
+      text-align: right;
+      font-weight: 700;
+      color: #475569;
+      padding: 3px 2px;
+      border-bottom: 1px dashed #94A3B8;
+    }
+
+    .vat-table th:first-child,
+    .vat-table td:first-child {
+      text-align: left;
+    }
+
+    .vat-table td {
+      text-align: right;
+      padding: 3px 2px;
+    }
+
+    .vat-table tr.vat-total-row td {
+      border-top: 1px dashed #94A3B8;
+      font-weight: 700;
+      color: #0F172A;
+      padding-top: 4px;
+    }
+
+    .receipt-footer-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #CBD5E1;
+      text-align: center;
+      font-size: 10.5px;
+      color: #64748B;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Empty & Loading states */
+    .state-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 44px 18px;
+      color: var(--text-muted);
+      gap: 10px;
+      font-family: 'Noto Sans Georgian', 'Inter', sans-serif;
+    }
+
+    .state-box svg {
+      width: 40px;
+      height: 40px;
+      color: #94A3B8;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #E2E8F0;
+      border-top-color: var(--brand-primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modals / Popups */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.16s ease;
+    }
+
+    .modal-card.medium {
+      max-width: 560px;
+    }
+
+    .modal-card.small {
+      max-width: 420px;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Categories Popup Grid */
+    .cat-popup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-popup-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .cat-popup-item:hover {
+      border-color: var(--brand-primary);
+      background: #EFF6FF;
+      color: var(--brand-primary);
+    }
+
+    .cat-popup-item.active {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #fff;
+    }
+
+    .cat-popup-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .cat-popup-item.active .cat-popup-ico {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: transparent;
+      color: #38BDF8;
+    }
+
+    /* Product Detail Modal */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 18px;
+    }
+
+    .detail-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-main-img {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .detail-thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .detail-thumbs img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .detail-thumbs img.active {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+
+    .detail-seals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .detail-seals img {
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .detail-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+      white-space: pre-line;
+      background: var(--surface-2);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-input {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-input:focus {
+      border-color: var(--brand-primary);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--brand-dark);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary);
+    }
+
+    .btn-danger {
+      height: 40px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--promo-red);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .popup-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .alert-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .alert-icon-wrap.error {
+      background: #FEE2E2;
+      color: var(--promo-red);
+    }
+    .alert-icon-wrap.confirm {
+      background: #FEF3C7;
+      color: var(--amber);
+    }
+
+    /* Toast (only for non-error subtle success feedback) */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Bottom Switcher */
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      :root {
+        --header-h: 60px;
+      }
+
+      .topbar {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .promo-nav-btn span,
+      .cat-trigger-btn span {
+        display: none;
+      }
+
+      .promo-nav-btn,
+      .cat-trigger-btn {
+        padding: 0 11px;
+      }
+
+      .workspace {
+        height: calc(100vh - var(--header-h) - 56px);
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-pane, .list-pane {
+        display: none;
+        border-left: none;
+      }
+
+      .catalog-pane.mobile-active, .list-pane.mobile-active {
+        display: flex;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 10px;
+      }
+
+      .card-img-box {
+        height: 128px;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 56px;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+      }
+
+      .mobile-nav button {
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .mobile-nav button.active {
+        color: var(--brand-dark);
+        background: #F8FAFC;
+      }
+
+      .mobile-nav button.active::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 16%;
+        right: 16%;
+        height: 3px;
+        background: var(--brand-accent);
+        border-radius: 0 0 4px 4px;
+      }
+
+      .mobile-count-pill {
+        background: var(--promo-red);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 99px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <button class="brand-btn" id="brandLogoBtn" title="მონაცემების განახლება">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 3h16v18l-2.5-1.8L15 21l-3-2-3 2-2.5-1.8L4 21V3z"/>
+          <path d="M8 8h8"/>
+          <path d="M8 12h5"/>
+          <path d="M15 12h1"/>
+        </svg>
+      </div>
+      <div class="brand-name">Markt<span>Bon</span></div>
+    </button>
+
+    <div class="search-group">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="მოძებნე პროდუქტი გერმანულად (მაგ: Milch, Brot, Käse, Cola, Apfel)..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" title="გასუფთავება">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button class="promo-nav-btn" id="promoPageBtn" title="მიმდინარე აქციები და ფასდაკლებები">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+        <span>მიმდინარე აქციები</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="cat-trigger-btn" id="openCategoriesBtn" title="კატეგორიების არჩევა">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span id="catTriggerLabel">კატეგორიები</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Pane: Main Assortment OR Promotions Page -->
+    <section class="catalog-pane mobile-active" id="catalogPane">
+      <div class="subbar" id="catalogSubbar">
+        <div class="results-meta" id="resultsMeta">იტვირთება ასორტიმენტი...</div>
+        <div class="sort-controls" id="catalogSortControls">
+          <select id="sortSelect" class="sort-select">
+            <option value="relevance">რელევანტურობით</option>
+            <option value="price_asc">ფასი: დაბლიდან მაღლა</option>
+            <option value="price_desc">ფასი: მაღლიდან დაბლა</option>
+            <option value="discount_desc">ფასდაკლების %</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dedicated Filters Bar for Promotions Page (hidden on main catalog) -->
+      <div class="promo-filters-bar" id="promoFiltersBar" style="display:none;">
+        <div class="chip-row" id="promoDateChips"></div>
+        <div class="chip-row" id="promoCatChips"></div>
+      </div>
+
+      <div class="products-scroll" id="productsScroll">
+        <div id="catalogContent"></div>
+        <div class="scroll-sentinel" id="scrollSentinel"></div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Receipt-Style Shopping List -->
+    <aside class="list-pane" id="listPane">
+      <div class="list-toolbar">
+        <div class="list-selector-row">
+          <select id="listSelect" class="list-select" title="შენახული სიები"></select>
+
+          <!-- 1. Save / Add List Button -->
+          <button class="icon-btn save-btn" id="saveListBtn" title="სიის შენახვა (მიმდინარე თარიღით)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+
+          <!-- 2. Print / Download PDF Receipt Button (between Add and Delete) -->
+          <button class="icon-btn print-btn" id="printReceiptBtn" title="ჩეკის PDF ფაილის გადმოწერა">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+          </button>
+
+          <!-- 3. Delete Opened List Button -->
+          <button class="icon-btn danger" id="deleteListBtn" title="გახსნილი სიის წაშლა">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="list-actions-row">
+          <button class="mini-btn" id="refreshPricesBtn" title="ფასების განახლება ALDI Nord-დან">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            ფასების განახლება
+          </button>
+          <button class="mini-btn" id="addCustomBtn" title="ხელით დაამატე პროდუქტი">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            ხელით დამატება
+          </button>
+          <button class="mini-btn" id="clearCheckedBtn" title="მონიშნული პროდუქტების წაშლა">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            ნაყიდების წაშლა
+          </button>
+        </div>
+      </div>
+
+      <div class="receipt-scroll-wrap">
+        <div class="receipt-paper" id="receiptPaper"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button id="mobCatalogBtn" class="active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      ასორტიმენტი
+    </button>
+    <button id="mobListBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-2.5-1.8L15 21l-3-2-3 2-2.5-1.8L4 21V3z"/></svg>
+      ჩეკი / სია
+      <span class="mobile-count-pill" id="mobCartBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- Categories Popup Modal -->
+  <div class="modal-backdrop" id="categoriesModal">
+    <div class="modal-card medium">
+      <div class="modal-head">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          კატეგორიების არჩევა
+        </h2>
+        <button class="icon-btn" id="closeCategoriesModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="cat-popup-grid" id="categoriesPopupGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="detailModalTitle">პროდუქტის დეტალები</h2>
+        <button class="icon-btn" id="closeDetailModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Custom Product Modal -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h2>პროდუქტის ხელით დამატება</h2>
+        <button class="icon-btn" id="closeCustomModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="customName">პროდუქტის დასახელება *</label>
+          <input id="customName" class="form-input" type="text" placeholder="მაგ: Vollkornbrot, Eier..." />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="customPrice">ფასი (€) *</label>
+            <input id="customPrice" class="form-input" type="number" step="0.01" min="0" placeholder="1.49" />
+          </div>
+          <div class="form-group">
+            <label for="customQty">რაოდენობა</label>
+            <input id="customQty" class="form-input" type="number" min="1" value="1" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="customUnit">წონა / შეფუთვა</label>
+            <input id="customUnit" class="form-input" type="text" placeholder="500 g, 1 L, Stück" />
+          </div>
+          <div class="form-group">
+            <label for="customVat">დღგ (MwSt)</label>
+            <select id="customVat" class="form-input">
+              <option value="A">A — 7% (საკვები)</option>
+              <option value="B">B — 19% (სასმელი / არასაკვები)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customPfand">Pfand (€)</label>
+          <input id="customPfand" class="form-input" type="number" step="0.01" min="0" value="0" />
+        </div>
+        <button class="btn-primary" id="saveCustomBtn">ჩეკში დამატება</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Alert / Error / Confirm Popup Modal -->
+  <div class="modal-backdrop" id="systemPopupModal">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h2 id="sysPopupTitle">შეტყობინება</h2>
+        <button class="icon-btn" id="closeSysPopup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div class="alert-icon-wrap error" id="sysPopupIcon"></div>
+          <div id="sysPopupMessage" style="font-size:13.5px;line-height:1.5;color:#334155;padding-top:2px;"></div>
+        </div>
+        <div class="popup-actions" id="sysPopupActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION
+    // =========================================================================
+    const ALGOLIA = {
+      appId: 'R971XDJHE1',
+      apiKey: '46696836a59e8c3d7a732908a28abd98',
+      indexName: 'an_prd_de_de_products2',
+      get url() {
+        return `https://${this.appId.toLowerCase()}-dsn.algolia.net/1/indexes/*/queries?x-algolia-api-key=${this.apiKey}&x-algolia-application-id=${this.appId}`;
+      }
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
+      authDomain: "santa-182f9.firebaseapp.com",
+      databaseURL: "https://santa-182f9-default-rtdb.firebaseio.com",
+      projectId: "santa-182f9",
+      storageBucket: "santa-182f9.firebasestorage.app",
+      messagingSenderId: "872931434745",
+      appId: "1:872931434745:web:58e02eb7dabfd2135ec228",
+      measurementId: "G-FXQVR97G92"
+    };
+
+    const DB_ROOT = 'aldi_nord_lists';
+    const LOCAL_CACHE_KEY = 'marktbon_lists_cache_v2';
+    const DRAFT_STORAGE_KEY = 'marktbon_draft_v2';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'ყველა კატეგორია', query: '', lvl0: null, icon: 'grid' },
+      { id: 'obst', label: 'ხილი და ბოსტნეული', query: 'Obst & Gemüse', lvl0: 'Obst & Gemüse', icon: 'leaf' },
+      { id: 'milch', label: 'რძის პროდუქტები', query: 'Milchprodukte', lvl0: 'Milchprodukte', icon: 'drop' },
+      { id: 'fleisch', label: 'ხორცი და ძეხვეული', query: 'Fleisch & Wurst', lvl0: 'Fleisch & Wurst', icon: 'flame' },
+      { id: 'fisch', label: 'თევზი და ზღვის პროდუქტები', query: 'Fisch & Meeresfrüchte', lvl0: 'Fisch & Meeresfrüchte', icon: 'wave' },
+      { id: 'backwaren', label: 'პური, საცხობი და საუზმე', query: 'Backwaren, Aufstriche & Cerealien', lvl0: 'Backwaren, Aufstriche & Cerealien', icon: 'wheat' },
+      { id: 'getraenke', label: 'სასმელები, ყავა და ჩაი', query: 'Getränke & Heißgetränke', lvl0: 'Getränke & Heißgetränke', icon: 'cup' },
+      { id: 'vorraete', label: 'მარაგი და ბურღულეული', query: 'Vorräte, Back- & Kochzutaten', lvl0: 'Vorräte, Back- & Kochzutaten', icon: 'box' },
+      { id: 'snacks', label: 'ტკბილეული და სნექები', query: 'Snacks & Süßigkeiten', lvl0: 'Snacks & Süßigkeiten', icon: 'star' },
+      { id: 'eis', label: 'ნაყინი და დესერტები', query: 'Eis, Kuchen & Desserts', lvl0: 'Eis, Kuchen & Desserts', icon: 'snow' },
+      { id: 'fertig', label: 'მზა კერძები', query: 'Fertiggerichte', lvl0: 'Fertiggerichte', icon: 'utensils' },
+      { id: 'alkohol', label: 'ალკოჰოლური სასმელები', query: 'Alkoholische Getränke', lvl0: 'Alkoholische Getränke', icon: 'bottle' },
+      { id: 'bio', label: 'ბიო პროდუქტები', query: 'Bio-Produkte', lvl0: 'Bio-Produkte', icon: 'sprout' },
+      { id: 'vegan', label: 'ვეგანური პროდუქტები', query: 'Vegane Produkte', lvl0: 'Vegane Produkte', icon: 'heart' },
+      { id: 'haushalt', label: 'საოჯახო პროდუქტები', query: 'Haushalt', lvl0: 'Haushalt', icon: 'home' },
+      { id: 'kosmetik', label: 'კოსმეტიკა და მოვლა', query: 'Kosmetik & Pflege', lvl0: 'Kosmetik & Pflege', icon: 'sparkle' },
+      { id: 'tier', label: 'ცხოველთა საკვები', query: 'Tierfutter', lvl0: 'Tierfutter', icon: 'paw' }
+    ];
+
+    const ASSORTMENT_QUEUE = CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'bio' && c.id !== 'vegan');
+
+    // =========================================================================
+    // 2. SVG ICON LIBRARY (ZERO EMOJIS)
+    // =========================================================================
+    function getIconSvg(name, size = 16) {
+      const attrs = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+      const map = {
+        grid: `<svg ${attrs}><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        leaf: `<svg ${attrs}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+        drop: `<svg ${attrs}><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+        flame: `<svg ${attrs}><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+        wave: `<svg ${attrs}><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>`,
+        wheat: `<svg ${attrs}><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>`,
+        cup: `<svg ${attrs}><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+        box: `<svg ${attrs}><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+        star: `<svg ${attrs}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        snow: `<svg ${attrs}><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>`,
+        utensils: `<svg ${attrs}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`,
+        bottle: `<svg ${attrs}><path d="M10 2h4v4l3 4v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l3-4V2Z"/><path d="M9 14h6"/></svg>`,
+        sprout: `<svg ${attrs}><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`,
+        heart: `<svg ${attrs}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        home: `<svg ${attrs}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+        sparkle: `<svg ${attrs}><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`,
+        paw: `<svg ${attrs}><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>`,
+        tag: `<svg ${attrs}><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+        calendar: `<svg ${attrs}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        alert: `<svg ${attrs}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        warn: `<svg ${attrs}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+      };
+      return map[name] || map.grid;
+    }
+
+    // =========================================================================
+    // 3. STATE
+    // =========================================================================
+    const state = {
+      viewMode: 'catalog', // 'catalog' | 'promos'
+      searchQuery: '',
+      activeCategory: 'all',
+      sortBy: 'relevance',
+
+      // Assortment infinite scroll (grouped by category when search is empty & category === 'all')
+      assortmentSections: [],
+      assortmentNextCatIdx: 0,
+      assortmentSeenIds: new Set(),
+      assortmentLoading: false,
+
+      // Flat search / single category infinite scroll
+      flatHits: [],
+      flatVisibleCount: 24,
+      flatPage: 0,
+      flatNbPages: 1,
+      flatLoading: false,
+
+      // Promotions page state
+      promoItems: [],
+      promoLoading: false,
+      promoLoadedOnce: false,
+      promoSelectedDate: 'all',
+      promoSelectedCat: 'all',
+
+      // Global product lookup map for detail modal
+      productMap: new Map(),
+
+      // Shopping lists (Firebase)
+      lists: {},
+      draftList: null, // Unsaved working cart for today
+      activeListId: '__draft__', // '__draft__' or Firebase list ID
+      db: null
+    };
+
+    // =========================================================================
+    // 4. HELPERS (DATES, FORMATTING, VAT CLASSIFICATION, PRODUCT PARSING)
+    // =========================================================================
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtEuro(num) {
+      const val = Number(num) || 0;
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function fmtReceiptPrice(num) {
+      const val = Number(num) || 0;
+      return val.toFixed(2).replace('.', ',');
+    }
+
+    function todayDateLabel() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}.${mm}.${yyyy}`;
+    }
+
+    function currentTimeLabel() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function fmtDayMonth(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      return `${parts[2]}.${parts[1]}`;
+    }
+
+    function unixToIso(sec) {
+      if (!sec || sec > 1860000000) return '';
+      const d = new Date(sec * 1000);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatPromoDateText(fromIso, untilIso) {
+      const f = fmtDayMonth(fromIso);
+      const u = fmtDayMonth(untilIso);
+      if (f && u) return `აქციაში ${f}-დან ${u}-მდე`;
+      if (f) return `აქციაში ${f}-დან`;
+      if (u) return `აქციაში ${u}-მდე`;
+      return '';
+    }
+
+    // German VAT classification: A = 7% (Groceries), B = 19% (Beverages, Alcohol, Non-food, Household, Cosmetics)
+    function determineVatClass(hit) {
+      const lvl0 = (hit.hierarchicalCategories?.lvl0 || []).join(' ').toLowerCase();
+      const mainCat = (hit.mainCategoryID || '').toLowerCase();
+      const cats = (hit.categoryIDs || []).join(' ').toLowerCase();
+      const name = (hit.name || '').toLowerCase();
+      const desc = (hit.shortDescription || '').toLowerCase();
+      const combined = `${lvl0} ${mainCat} ${cats} ${name} ${desc}`;
+
+      // 19% categories
+      const b19Keywords = [
+        'alkohol', 'bier', 'wein', 'sekt', 'vodka', 'whiskey', 'rum', 'brandy', 'likör', 'champagne', 'prosecco', 'glühwein', 'pastis', 'pils', 'spirituose',
+        'energydrink', 'cola', 'fanta', 'sprite', 'eistee', 'saft', 'mineralwasser', 'orangina', 'near water', 'limonade', 'getränke',
+        'haushalt', 'kosmetik', 'pflege', 'waschmittel', 'toilettenpapier', 'scheuermilch', 'duschgel', 'shampoo', 'lotion', 'badeöl',
+        'elektronik', 'smartphone', 'galaxy', 'multistyler', 'topf', 'pfanne', 'kanne', 'gläser', 'tischdecke', 'decke', 'socken', 'hoodie',
+        'hose', 'pullover', 't-shirt', 'pyjama', 'bademantel', 'hausschuhe', 'mütze', 'schal', 'jacke', 'leggings', 'teelichte', 'wärmflasche',
+        'blutdruck', 'inhalator', 'nasenspray', 'augentropfen', 'husten', 'wärmepflaster', 'wärmesohlen', 'gutschein'
+      ];
+
+      // Exceptions that are 7% even if inside Getränke (milk, coffee, tea, cocoa)
+      const a7Exceptions = ['milch', 'kaffee', 'espresso', 'tee', 'kakao', 'buttermilch', 'kefir', 'skyr', 'joghurt', 'sahne', 'butter'];
+      if (a7Exceptions.some(k => name.includes(k)) && !combined.includes('likör') && !combined.includes('scheuermilch') && !combined.includes('körpermilch') && !combined.includes('eistee')) {
+        return 'A';
+      }
+
+      if (hit.isDepositProduct && !name.includes('milch') && !name.includes('skyr')) {
+        return 'B';
+      }
+
+      if (b19Keywords.some(k => combined.includes(k))) {
+        return 'B';
+      }
+      return 'A';
+    }
+
+    function inferPromoCategoryLabel(p) {
+      const lvl0 = p.lvl0 || [];
+      for (const c of CATEGORIES) {
+        if (c.lvl0 && lvl0.some(l => l.trim().toLowerCase() === c.lvl0.toLowerCase())) {
+          return c.label;
+        }
+      }
+      const text = `${p.name} ${p.brandName} ${p.shortDescription} ${p.mainCategoryID}`.toLowerCase();
+      if (/milch|butter|käse|joghurt|quark|sahne|skyr|rama|géramont|leerdammer|bresso|mascarpone|pudding|cremefine/.test(text)) return 'რძის პროდუქტები';
+      if (/obst|gemüse|banane|apfel|birne|trauben|erdbeer|orange|tomate|brokkoli|kartoffel|gurke|kiwi|mango|avocado|spinat|zucchini|chicorée/.test(text)) return 'ხილი და ბოსტნეული';
+      if (/fleisch|wurst|hack|filet|braten|bacon|speck|salami|ente|hähnchen|pute|schwein|rind|hirsch|reh|kaninchen|aufschnitt|salsiccia/.test(text)) return 'ხორცი და ძეხვეული';
+      if (/fisch|lachs|heilbutt|garnelen|thunfisch|tilapia|seelachs|schlemmerfilet/.test(text)) return 'თევზი და ზღვის პროდუქტები';
+      if (/bier|wein|sekt|vodka|whiskey|rum|brandy|likör|champagne|prosecco|glühwein|pastis|pils|krombacher|heineken|absolut|jim beam|rotkäppchen/.test(text)) return 'ალკოჰოლური სასმელები';
+      if (/cola|fanta|sprite|red bull|energy|wasser|saft|eistee|orangina|gerolsteiner|fuze|hella|kaffee|espresso|tee|jacobs|lavazza|messmer/.test(text)) return 'სასმელები, ყავა და ჩაი';
+      if (/schoko|milka|praline|keks|cookie|chip|snack|mentos|balisto|malteser|mars|snickers|pom-bär|crunchips|werther|bonbon|nuss|mandel|eis|kuchen|torte|schnitte/.test(text)) return 'ტკბილეული და სნექები';
+      if (/pasta|spaghetti|fusilli|penne|maccheroni|barilla|knödel|sauce|suppe|knorr|konfitüre|honig|olivenöl|rotkohl|brötchen|zimtschnecke|pizza|ofenfrische/.test(text)) return 'მარაგი, პური და მზა კერძები';
+      if (/adidas|mexx|hoodie|hose|socken|pullover|t-shirt|pyjama|jacke|hausschuhe|decke|handtuch|topf|kanne|gläser|samsung|galaxy|multistyler|waschmittel|toilettenpapier|nasenspray/.test(text)) return 'საოჯახო, ტექნიკა და ტანსაცმელი';
+      return 'სხვა აქციები';
+    }
+
+    function parseProduct(hit) {
+      const cp = hit.currentPrice || {};
+      const price = typeof cp.priceValue === 'number' ? cp.priceValue : 0;
+      const strikePrice = cp.strikePrice?.strikePriceValue || null;
+      const strikeLabel = cp.strikePrice?.strikePriceLabel || '';
+      const labels = cp.priceTagLabels || {};
+
+      let discountPct = null;
+      if (labels.promoText1) {
+        discountPct = labels.promoText1;
+      } else if (strikePrice && strikePrice > price && price > 0) {
+        discountPct = `-${Math.round((1 - price / strikePrice) * 100)} %`;
+      }
+
+      const discountNum = (strikePrice && strikePrice > price && price > 0)
+        ? Math.round((1 - price / strikePrice) * 100)
+        : (discountPct ? Math.abs(parseInt(discountPct.replace(/[^\d]/g, ''), 10) || 0) : 0);
+
+      const hasDiscount = Boolean((strikePrice && strikePrice > price) || discountPct);
+
+      const promoArr = Array.isArray(hit.promotionPrices) ? hit.promotionPrices : [];
+      const promoInfo = promoArr[0] || null;
+      const isAngebote = hit.mainCategoryID === 'Angebote'
+        || (Array.isArray(hit.categoryIDs) && hit.categoryIDs.includes('Angebote'))
+        || promoArr.length > 0;
+
+      let validFromIso = promoInfo?.validFromLocalDate || '';
+      let validUntilIso = promoInfo?.validUntilLocalDate || '';
+
+      // If no promotionPrices dates but short-term currentPrice discount (<= 45 days), derive dates
+      if (!validFromIso && !validUntilIso && hasDiscount && cp.validFrom && cp.validUntil && (cp.validUntil - cp.validFrom) <= 45 * 86400) {
+        validFromIso = unixToIso(cp.validFrom);
+        validUntilIso = unixToIso(cp.validUntil);
+      }
+
+      const promoDateText = formatPromoDateText(validFromIso, validUntilIso);
+      const promoDateKey = (validFromIso || validUntilIso) ? `${validFromIso || '0000'}_${validUntilIso || '9999'}` : 'ongoing';
+      const promoDateGroupTitle = promoDateText || 'მიმდინარე ფასდაკლებები ასორტიმენტში';
+
+      const assets = Array.isArray(hit.assets) ? hit.assets : [];
+      const primaryAsset = assets.find(a => a.type === 'primary') || assets[0];
+      const image = primaryAsset?.url || '';
+      const gallery = assets.filter(a => a.type === 'primary' || a.type === 'gallery').map(a => a.url);
+      const seals = assets.filter(a => a.type === 'seal' || a.type === 'certificate').map(a => a.url);
+
+      const basePriceObj = Array.isArray(cp.basePrice) && cp.basePrice[0] ? cp.basePrice[0] : null;
+      const basePriceText = basePriceObj
+        ? `${fmtEuro(basePriceObj.basePriceValue)} / ${basePriceObj.basePriceScale}`
+        : '';
+
+      const lvl0 = hit.hierarchicalCategories?.lvl0 || [];
+      const lvl1 = hit.hierarchicalCategories?.lvl1 || [];
+      const vatClass = determineVatClass(hit);
+
+      const parsed = {
+        objectID: String(hit.objectID),
+        name: (hit.name || 'უცნობი პროდუქტი').trim(),
+        brandName: (hit.brandName || '').trim(),
+        salesUnit: (hit.salesUnit || '').trim(),
+        price,
+        strikePrice,
+        strikeLabel,
+        discountPct,
+        discountNum,
+        hasDiscount,
+        extraBadge: labels.additionalPromoTileText1 || '',
+        isAngebote,
+        validFromIso,
+        validUntilIso,
+        promoDateText,
+        promoDateKey,
+        promoDateGroupTitle,
+        basePriceText,
+        depositValue: hit.isDepositProduct ? (Number(hit.depositValue) || 0.25) : 0,
+        vatClass,
+        isCooling: Boolean(hit.isCooling),
+        isFreezing: Boolean(hit.isFreezing),
+        nutriScore: hit.nutriScore || '',
+        shortDescription: (hit.shortDescription || '').trim(),
+        longDescription: (hit.longDescription || '').trim(),
+        drainedWeight: hit.isDrainedWeight && hit.drainedWeightValue
+          ? `${hit.drainedWeightValue} ${hit.drainedWeightUnit || 'g'}`
+          : '',
+        image,
+        gallery: [...new Set(gallery)],
+        seals: [...new Set(seals)],
+        lvl0,
+        lvl1
+      };
+
+      state.productMap.set(parsed.objectID, parsed);
+      return parsed;
+    }
+
+    function thumbUrl(url) {
+      if (!url) return '';
+      if (url.includes('scene7.com/is/image/') && !url.includes('?')) {
+        return `${url}?wid=320&fit=constrain`;
+      }
+      return url;
+    }
+
+    // =========================================================================
+    // 5. POPUPS (ERRORS & CONFIRMATIONS) + TOAST
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function showErrorPopup(title, message) {
+      document.getElementById('sysPopupTitle').textContent = title || 'შეცდომა';
+      const iconWrap = document.getElementById('sysPopupIcon');
+      iconWrap.className = 'alert-icon-wrap error';
+      iconWrap.innerHTML = getIconSvg('alert', 22);
+      document.getElementById('sysPopupMessage').textContent = message;
+      document.getElementById('sysPopupActions').innerHTML = `
+        <button class="btn-primary" id="sysPopupOkBtn">გასაგებია</button>`;
+      document.getElementById('sysPopupOkBtn').onclick = () => closeModal('systemPopupModal');
+      openModal('systemPopupModal');
+    }
+
+    function showConfirmPopup(title, message, confirmLabel, onConfirm) {
+      document.getElementById('sysPopupTitle').textContent = title || 'დადასტურება';
+      const iconWrap = document.getElementById('sysPopupIcon');
+      iconWrap.className = 'alert-icon-wrap confirm';
+      iconWrap.innerHTML = getIconSvg('warn', 22);
+      document.getElementById('sysPopupMessage').textContent = message;
+      document.getElementById('sysPopupActions').innerHTML = `
+        <button class="btn-secondary" id="sysPopupCancelBtn">გაუქმება</button>
+        <button class="btn-danger" id="sysPopupConfirmBtn">${escHtml(confirmLabel || 'დადასტურება')}</button>`;
+      document.getElementById('sysPopupCancelBtn').onclick = () => closeModal('systemPopupModal');
+      document.getElementById('sysPopupConfirmBtn').onclick = () => {
+        closeModal('systemPopupModal');
+        onConfirm();
+      };
+      openModal('systemPopupModal');
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>${escHtml(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 6. ALGOLIA API LAYER
+    // =========================================================================
+    async function algoliaMultiQuery(requests) {
+      const resp = await fetch(ALGOLIA.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ requests })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return resp.json();
+    }
+
+    function isCategoryAssortmentMode() {
+      return state.viewMode === 'catalog'
+        && state.searchQuery.trim() === ''
+        && state.activeCategory === 'all';
+    }
+
+    // Mode A: Full Assortment grouped by Categories with Infinite Scroll
+    async function resetAndLoadAssortment() {
+      state.assortmentSections = [];
+      state.assortmentNextCatIdx = 0;
+      state.assortmentSeenIds = new Set();
+      state.assortmentLoading = false;
+      document.getElementById('catalogContent').innerHTML = '';
+      await loadNextAssortmentChunk();
+    }
+
+    async function loadNextAssortmentChunk() {
+      if (!isCategoryAssortmentMode() || state.assortmentLoading) return;
+
+      // First check if last loaded section still has unrendered items
+      const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
+      if (lastSec && lastSec.shownCount < lastSec.items.length) {
+        const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 16);
+        const newlyVisible = lastSec.items.slice(lastSec.shownCount, nextCount);
+        lastSec.shownCount = nextCount;
+        appendCardsToSection(lastSec.cat.id, newlyVisible);
+        updateCatalogMetaAndSentinel();
+        return;
+      }
+
+      // Otherwise fetch the next category from Algolia
+      if (state.assortmentNextCatIdx >= ASSORTMENT_QUEUE.length) {
+        updateCatalogMetaAndSentinel();
+        return;
+      }
+
+      state.assortmentLoading = true;
+      updateCatalogMetaAndSentinel();
+
+      try {
+        while (state.assortmentNextCatIdx < ASSORTMENT_QUEUE.length) {
+          const cat = ASSORTMENT_QUEUE[state.assortmentNextCatIdx++];
+          const data = await algoliaMultiQuery([{
+            indexName: ALGOLIA.indexName,
+            query: cat.query,
+            hitsPerPage: 160
+          }]);
+          if (!isCategoryAssortmentMode()) return;
+
+          const hits = (data?.results?.[0]?.hits || []).map(parseProduct);
+          let filtered = hits.filter(p =>
+            p.lvl0.some(l => l.trim().toLowerCase() === cat.lvl0.toLowerCase())
+          );
+          if (filtered.length === 0) filtered = hits;
+
+          // Deduplicate across already displayed categories
+          const uniqueItems = [];
+          for (const item of filtered) {
+            if (!state.assortmentSeenIds.has(item.objectID)) {
+              state.assortmentSeenIds.add(item.objectID);
+              uniqueItems.push(item);
+            }
+          }
+
+          sortProductsArray(uniqueItems);
+
+          if (uniqueItems.length > 0) {
+            const initialShow = Math.min(16, uniqueItems.length);
+            const section = { cat, items: uniqueItems, shownCount: initialShow };
+            state.assortmentSections.push(section);
+            renderNewAssortmentSection(section);
+            break;
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        showErrorPopup('კატალოგის შეცდომა', 'პროდუქტების ჩატვირთვა ვერ მოხერხდა. შეამოწმე ინტერნეტკავშირი და სცადე ხელახლა.');
+      } finally {
+        state.assortmentLoading = false;
+        updateCatalogMetaAndSentinel();
+      }
+    }
+
+    // Mode B: Search or Single Selected Category with Infinite Scroll
+    let flatRequestId = 0;
+
+    async function resetAndLoadFlatCatalog() {
+      const reqId = ++flatRequestId;
+      state.flatHits = [];
+      state.flatVisibleCount = 24;
+      state.flatPage = 0;
+      state.flatNbPages = 1;
+      state.flatLoading = true;
+      renderFlatCatalog();
+
+      const catObj = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
+      const userQ = state.searchQuery.trim();
+      const algoliaQ = userQ || catObj.query || '';
+
+      try {
+        const data = await algoliaMultiQuery([{
+          indexName: ALGOLIA.indexName,
+          query: algoliaQ,
+          hitsPerPage: 100,
+          page: 0
+        }]);
+        if (reqId !== flatRequestId) return;
+
+        const res = data?.results?.[0] || {};
+        state.flatNbPages = res.nbPages || 1;
+        let items = (res.hits || []).map(parseProduct);
+
+        if (catObj.lvl0) {
+          const strict = items.filter(p =>
+            p.lvl0.some(l => l.trim().toLowerCase() === catObj.lvl0.toLowerCase())
+          );
+          if (strict.length > 0 || !userQ) items = strict;
+        }
+
+        state.flatHits = items;
+      } catch (err) {
+        console.error(err);
+        if (reqId !== flatRequestId) return;
+        showErrorPopup('ძებნის შეცდომა', 'პროდუქტების ძებნა ვერ მოხერხდა. სცადე ხელახლა.');
+      } finally {
+        if (reqId === flatRequestId) {
+          state.flatLoading = false;
+          renderFlatCatalog();
+        }
+      }
+    }
+
+    async function loadMoreFlatItems() {
+      if (state.flatLoading || isCategoryAssortmentMode() || state.viewMode !== 'catalog') return;
+
+      if (state.flatVisibleCount < state.flatHits.length) {
+        state.flatVisibleCount = Math.min(state.flatHits.length, state.flatVisibleCount + 24);
+        renderFlatCatalog();
+        return;
+      }
+
+      if (state.flatPage + 1 >= state.flatNbPages) return;
+
+      const reqId = flatRequestId;
+      state.flatLoading = true;
+      updateCatalogMetaAndSentinel();
+
+      const catObj = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
+      const userQ = state.searchQuery.trim();
+      const algoliaQ = userQ || catObj.query || '';
+
+      try {
+        const nextPage = state.flatPage + 1;
+        const data = await algoliaMultiQuery([{
+          indexName: ALGOLIA.indexName,
+          query: algoliaQ,
+          hitsPerPage: 100,
+          page: nextPage
+        }]);
+        if (reqId !== flatRequestId) return;
+
+        state.flatPage = nextPage;
+        const res = data?.results?.[0] || {};
+        let newItems = (res.hits || []).map(parseProduct);
+
+        if (catObj.lvl0) {
+          const strict = newItems.filter(p =>
+            p.lvl0.some(l => l.trim().toLowerCase() === catObj.lvl0.toLowerCase())
+          );
+          if (strict.length > 0 || !userQ) newItems = strict;
+        }
+
+        const existingIds = new Set(state.flatHits.map(p => p.objectID));
+        newItems.forEach(item => {
+          if (!existingIds.has(item.objectID)) {
+            state.flatHits.push(item);
+          }
+        });
+        state.flatVisibleCount += 24;
+      } catch (err) {
+        console.error(err);
+      } finally {
+        if (reqId === flatRequestId) {
+          state.flatLoading = false;
+          renderFlatCatalog();
+        }
+      }
+    }
+
+    // Mode C: Promotions Page (Discounted items only, grouped by Date & Category)
+    async function loadPromotionsPage(forceReload = false) {
+      if (state.promoLoadedOnce && !forceReload) {
+        renderPromotionsPage();
+        return;
+      }
+
+      state.promoLoading = true;
+      renderPromotionsPage();
+
+      try {
+        const data = await algoliaMultiQuery([
+          { indexName: ALGOLIA.indexName, query: 'Angebote', hitsPerPage: 1000 },
+          { indexName: ALGOLIA.indexName, query: '', hitsPerPage: 1000 }
+        ]);
+
+        const combinedMap = new Map();
+        (data.results || []).forEach(res => {
+          (res.hits || []).forEach(h => {
+            const p = parseProduct(h);
+            // Strictly only discounted products
+            if (p.hasDiscount && !combinedMap.has(p.objectID)) {
+              p.promoCategoryLabel = inferPromoCategoryLabel(p);
+              combinedMap.set(p.objectID, p);
+            }
+          });
+        });
+
+        state.promoItems = Array.from(combinedMap.values());
+        state.promoLoadedOnce = true;
+      } catch (err) {
+        console.error(err);
+        showErrorPopup('აქციების ჩატვირთვის შეცდომა', 'მიმდინარე აქციების წამოღება ვერ მოხერხდა. სცადე ხელახლა.');
+      } finally {
+        state.promoLoading = false;
+        renderPromotionsPage();
+      }
+    }
+
+    function sortProductsArray(arr) {
+      if (state.sortBy === 'price_asc') {
+        arr.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price_desc') {
+        arr.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'discount_desc') {
+        arr.sort((a, b) => b.discountNum - a.discountNum || (b.hasDiscount ? 1 : 0) - (a.hasDiscount ? 1 : 0));
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERING CATALOG & PROMOTIONS
+    // =========================================================================
+    function renderProductCardHtml(p) {
+      const activeList = getActiveList();
+      const cartItems = activeList?.items || {};
+      const key = itemKeyForAldi(p.objectID);
+      const inCart = cartItems[key];
+
+      let leftBadges = '';
+      if (p.discountPct) {
+        leftBadges += `<span class="badge badge-discount">${escHtml(p.discountPct)}</span>`;
+      } else if (p.isAngebote) {
+        leftBadges += `<span class="badge badge-offer">აქცია</span>`;
+      }
+      if (p.extraBadge) {
+        leftBadges += `<span class="badge badge-highlight">${escHtml(p.extraBadge)}</span>`;
+      }
+
+      let rightBadges = '';
+      if (p.isFreezing) {
+        rightBadges += `<span class="temp-tag frozen" title="გაყინული (Tiefkühl)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+        </span>`;
+      } else if (p.isCooling) {
+        rightBadges += `<span class="temp-tag" title="მაცივრის პროდუქტი (Gekühlt)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+        </span>`;
+      }
+      if (p.nutriScore) {
+        rightBadges += `<span class="nutri-badge nutri-${escHtml(p.nutriScore)}" title="Nutri-Score ${escHtml(p.nutriScore)}">NS ${escHtml(p.nutriScore)}</span>`;
+      }
+
+      const actionHtml = inCart
+        ? `<div class="qty-stepper">
+             <button data-dec="${escHtml(key)}" aria-label="შემცირება">
+               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+             </button>
+             <span>${inCart.qty}</span>
+             <button data-inc="${escHtml(key)}" aria-label="გაზრდა">
+               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+             </button>
+           </div>`
+        : `<button class="add-btn" data-add="${escHtml(p.objectID)}">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+             დამატება
+           </button>`;
+
+      return `
+        <article class="product-card ${inCart ? 'in-cart' : ''}" data-card-id="${escHtml(p.objectID)}">
+          <div class="card-img-box" data-detail="${escHtml(p.objectID)}">
+            <div class="badges-top-left">${leftBadges}</div>
+            <div class="badges-top-right">${rightBadges}</div>
+            ${p.image
+              ? `<img src="${escHtml(thumbUrl(p.image))}" alt="${escHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${escHtml(p.image)}'" />`
+              : `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`}
+          </div>
+          <div class="card-body">
+            <div class="card-brand">${escHtml(p.brandName || 'ასორტიმენტი')}</div>
+            <div class="card-title" data-detail="${escHtml(p.objectID)}">${escHtml(p.name)}</div>
+            <div class="card-unit">${escHtml(p.salesUnit)}${p.shortDescription ? ' • ' + escHtml(p.shortDescription.split('\n')[0]) : ''}</div>
+            ${p.promoDateText ? `<div class="card-promo-date">${escHtml(p.promoDateText)}</div>` : ''}
+            <div class="card-price-block">
+              <div class="price-main">
+                <div class="price-row">
+                  <span class="price-current ${p.hasDiscount ? 'promo' : ''}">${fmtEuro(p.price)}</span>
+                  ${p.strikePrice ? `<span class="price-strike">${fmtEuro(p.strikePrice)}</span>` : ''}
+                </div>
+                ${p.basePriceText ? `<div class="price-sub">${escHtml(p.basePriceText)}</div>` : ''}
+                ${p.depositValue > 0 ? `<div class="pfand-note">+ ${fmtEuro(p.depositValue)} Pfand</div>` : ''}
+              </div>
+              ${actionHtml}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderNewAssortmentSection(section) {
+      const container = document.getElementById('catalogContent');
+      const secEl = document.createElement('div');
+      secEl.className = 'section-block';
+      secEl.dataset.secCat = section.cat.id;
+      secEl.innerHTML = `
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-icon">${getIconSvg(section.cat.icon, 16)}</div>
+            <h2 class="section-title">${escHtml(section.cat.label)}</h2>
+          </div>
+          <span class="section-count">${section.items.length} პროდუქტი</span>
+        </div>
+        <div class="product-grid" id="grid_cat_${escHtml(section.cat.id)}">
+          ${section.items.slice(0, section.shownCount).map(renderProductCardHtml).join('')}
+        </div>`;
+      container.appendChild(secEl);
+    }
+
+    function appendCardsToSection(catId, items) {
+      const grid = document.getElementById(`grid_cat_${catId}`);
+      if (!grid || !items.length) return;
+      grid.insertAdjacentHTML('beforeend', items.map(renderProductCardHtml).join(''));
+    }
+
+    function rerenderAssortmentSections() {
+      const container = document.getElementById('catalogContent');
+      container.innerHTML = '';
+      state.assortmentSections.forEach(sec => {
+        sortProductsArray(sec.items);
+        renderNewAssortmentSection(sec);
+      });
+      updateCatalogMetaAndSentinel();
+    }
+
+    function renderFlatCatalog() {
+      const container = document.getElementById('catalogContent');
+      const meta = document.getElementById('resultsMeta');
+
+      if (state.flatLoading && state.flatHits.length === 0) {
+        meta.textContent = 'მიმდინარეობს ძებნა...';
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="spinner"></div>
+            <div>იტვირთება პროდუქტები...</div>
+          </div>`;
+        updateCatalogMetaAndSentinel();
+        return;
+      }
+
+      const items = [...state.flatHits];
+      sortProductsArray(items);
+      const visible = items.slice(0, state.flatVisibleCount);
+
+      const catObj = CATEGORIES.find(c => c.id === state.activeCategory);
+      const catChipHtml = state.activeCategory !== 'all' && catObj
+        ? `<button class="active-cat-chip" id="clearCatChip">${escHtml(catObj.label)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`
+        : '';
+
+      const qLabel = state.searchQuery.trim()
+        ? `ძებნა „<strong>${escHtml(state.searchQuery.trim())}</strong>“ — `
+        : '';
+
+      meta.innerHTML = `${qLabel}ნაპოვნია <strong>${items.length}</strong> პროდუქტი ${catChipHtml}`;
+
+      const clearBtn = document.getElementById('clearCatChip');
+      if (clearBtn) {
+        clearBtn.onclick = () => selectCategory('all');
+      }
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+            <div><strong>პროდუქტი ვერ მოიძებნა</strong></div>
+            <div style="font-size:12.5px;">სცადე სხვა გერმანული სიტყვა (მაგ: Butter, Brot, Käse, Kaffee).</div>
+          </div>`;
+      } else {
+        container.innerHTML = `<div class="product-grid">${visible.map(renderProductCardHtml).join('')}</div>`;
+      }
+
+      updateCatalogMetaAndSentinel();
+    }
+
+    function renderPromotionsPage() {
+      const container = document.getElementById('catalogContent');
+      const meta = document.getElementById('resultsMeta');
+      const promoBar = document.getElementById('promoFiltersBar');
+      const dateChipsEl = document.getElementById('promoDateChips');
+      const catChipsEl = document.getElementById('promoCatChips');
+
+      promoBar.style.display = 'flex';
+
+      meta.innerHTML = `
+        <button class="back-btn" id="backFromPromosBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          ასორტიმენტში დაბრუნება
+        </button>
+        <strong>მიმდინარე აქციები (მხოლოდ ფასდაკლებული)</strong>`;
+
+      document.getElementById('backFromPromosBtn').onclick = () => setViewMode('catalog');
+
+      if (state.promoLoading) {
+        dateChipsEl.innerHTML = '';
+        catChipsEl.innerHTML = '';
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="spinner"></div>
+            <div>იტვირთება ფასდაკლებული პროდუქტები თარიღების მიხედვით...</div>
+          </div>`;
+        document.getElementById('scrollSentinel').innerHTML = '';
+        return;
+      }
+
+      // Filter by search query if typed while on promos page
+      const q = state.searchQuery.trim().toLowerCase();
+      let pool = state.promoItems.filter(p => {
+        if (!q) return true;
+        return `${p.name} ${p.brandName} ${p.shortDescription} ${p.promoCategoryLabel}`.toLowerCase().includes(q);
+      });
+
+      // Collect unique date groups
+      const dateGroupMap = new Map();
+      pool.forEach(p => {
+        if (!dateGroupMap.has(p.promoDateKey)) {
+          dateGroupMap.set(p.promoDateKey, {
+            key: p.promoDateKey,
+            title: p.promoDateGroupTitle,
+            from: p.validFromIso || '9999-99-99',
+            count: 0
+          });
+        }
+        dateGroupMap.get(p.promoDateKey).count++;
+      });
+
+      const dateGroups = Array.from(dateGroupMap.values()).sort((a, b) => a.from.localeCompare(b.from));
+
+      if (state.promoSelectedDate !== 'all' && !dateGroupMap.has(state.promoSelectedDate)) {
+        state.promoSelectedDate = 'all';
+      }
+
+      dateChipsEl.innerHTML = `
+        <button class="filter-chip ${state.promoSelectedDate === 'all' ? 'active' : ''}" data-pdate="all">
+          ${getIconSvg('calendar', 13)} ყველა თარიღი (${pool.length})
+        </button>
+        ${dateGroups.map(dg => `
+          <button class="filter-chip ${state.promoSelectedDate === dg.key ? 'active' : ''}" data-pdate="${escHtml(dg.key)}">
+            ${escHtml(dg.title)} (${dg.count})
+          </button>`).join('')}`;
+
+      // Filter by selected date to build available category chips
+      const afterDatePool = state.promoSelectedDate === 'all'
+        ? pool
+        : pool.filter(p => p.promoDateKey === state.promoSelectedDate);
+
+      const catCountMap = new Map();
+      afterDatePool.forEach(p => {
+        catCountMap.set(p.promoCategoryLabel, (catCountMap.get(p.promoCategoryLabel) || 0) + 1);
+      });
+
+      const promoCats = Array.from(catCountMap.entries()).sort((a, b) => b[1] - a[1]);
+
+      if (state.promoSelectedCat !== 'all' && !catCountMap.has(state.promoSelectedCat)) {
+        state.promoSelectedCat = 'all';
+      }
+
+      catChipsEl.innerHTML = `
+        <button class="filter-chip cat-chip ${state.promoSelectedCat === 'all' ? 'active' : ''}" data-pcat="all">
+          ყველა კატეგორია (${afterDatePool.length})
+        </button>
+        ${promoCats.map(([label, cnt]) => `
+          <button class="filter-chip cat-chip ${state.promoSelectedCat === label ? 'active' : ''}" data-pcat="${escHtml(label)}">
+            ${escHtml(label)} (${cnt})
+          </button>`).join('')}`;
+
+      const finalItems = state.promoSelectedCat === 'all'
+        ? afterDatePool
+        : afterDatePool.filter(p => p.promoCategoryLabel === state.promoSelectedCat);
+
+      if (finalItems.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            ${getIconSvg('tag', 40)}
+            <div><strong>ფასდაკლებული პროდუქტი ვერ მოიძებნა</strong></div>
+          </div>`;
+        document.getElementById('scrollSentinel').innerHTML = '';
+        return;
+      }
+
+      // Group finalItems by Date -> then by Category
+      const groupedByDate = new Map();
+      finalItems.forEach(p => {
+        if (!groupedByDate.has(p.promoDateKey)) {
+          groupedByDate.set(p.promoDateKey, {
+            title: p.promoDateGroupTitle,
+            from: p.validFromIso || '9999-99-99',
+            cats: new Map()
+          });
+        }
+        const g = groupedByDate.get(p.promoDateKey);
+        if (!g.cats.has(p.promoCategoryLabel)) g.cats.set(p.promoCategoryLabel, []);
+        g.cats.get(p.promoCategoryLabel).push(p);
+      });
+
+      const sortedDates = Array.from(groupedByDate.values()).sort((a, b) => a.from.localeCompare(b.from));
+
+      container.innerHTML = sortedDates.map(dg => {
+        let dateTotal = 0;
+        const catBlocksHtml = Array.from(dg.cats.entries()).map(([catName, catItems]) => {
+          dateTotal += catItems.length;
+          const sortedCatItems = [...catItems];
+          if (state.sortBy === 'relevance') {
+            sortedCatItems.sort((a, b) => b.discountNum - a.discountNum);
+          } else {
+            sortProductsArray(sortedCatItems);
+          }
+          return `
+            <div class="promo-subcat-title">${escHtml(catName)} <span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">(${sortedCatItems.length})</span></div>
+            <div class="product-grid">${sortedCatItems.map(renderProductCardHtml).join('')}</div>`;
+        }).join('');
+
+        return `
+          <div class="section-block">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-icon promo">${getIconSvg('calendar', 16)}</div>
+                <h2 class="section-title">${escHtml(dg.title)}</h2>
+              </div>
+              <span class="section-count">${dateTotal} ფასდაკლება</span>
+            </div>
+            ${catBlocksHtml}
+          </div>`;
+      }).join('');
+
+      document.getElementById('scrollSentinel').innerHTML = '';
+    }
+
+    function updateCatalogMetaAndSentinel() {
+      const sentinel = document.getElementById('scrollSentinel');
+      const meta = document.getElementById('resultsMeta');
+
+      if (state.viewMode !== 'catalog') {
+        sentinel.innerHTML = '';
+        return;
+      }
+
+      if (isCategoryAssortmentMode()) {
+        const totalLoaded = state.assortmentSections.reduce((s, sec) => s + sec.shownCount, 0);
+        meta.innerHTML = `სრული ასორტიმენტი კატეგორიების მიხედვით • ნაჩვენებია <strong>${totalLoaded}</strong> პროდუქტი`;
+
+        const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
+        const hasMoreInLast = lastSec && lastSec.shownCount < lastSec.items.length;
+        const hasMoreCats = state.assortmentNextCatIdx < ASSORTMENT_QUEUE.length;
+
+        if (state.assortmentLoading) {
+          sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება შემდეგი პროდუქტები...</span>`;
+        } else if (hasMoreInLast || hasMoreCats) {
+          sentinel.innerHTML = `<span>ჩასქროლე მეტი პროდუქტის ჩასატვირთად</span>`;
+        } else {
+          sentinel.innerHTML = `<span>ყველა კატეგორია ჩატვირთულია</span>`;
+        }
+      } else {
+        const hasMore = state.flatVisibleCount < state.flatHits.length || (state.flatPage + 1 < state.flatNbPages);
+        if (state.flatLoading && state.flatHits.length > 0) {
+          sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება...</span>`;
+        } else if (hasMore) {
+          sentinel.innerHTML = `<span>ჩასქროლე მეტის სანახავად</span>`;
+        } else {
+          sentinel.innerHTML = '';
+        }
+      }
+    }
+
+    // Update just the button/border state on visible product cards without scrolling jump
+    function syncVisibleCardsCartState() {
+      const activeList = getActiveList();
+      const cartItems = activeList?.items || {};
+      document.querySelectorAll('.product-card[data-card-id]').forEach(card => {
+        const oid = card.dataset.cardId;
+        const prod = state.productMap.get(oid);
+        if (!prod) return;
+        const key = itemKeyForAldi(oid);
+        const inCart = cartItems[key];
+        card.classList.toggle('in-cart', Boolean(inCart));
+        const priceBlock = card.querySelector('.card-price-block');
+        if (!priceBlock) return;
+        const oldAction = priceBlock.querySelector('.add-btn, .qty-stepper');
+        if (oldAction) oldAction.remove();
+        const actionHtml = inCart
+          ? `<div class="qty-stepper">
+               <button data-dec="${escHtml(key)}" aria-label="შემცირება">
+                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+               </button>
+               <span>${inCart.qty}</span>
+               <button data-inc="${escHtml(key)}" aria-label="გაზრდა">
+                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+               </button>
+             </div>`
+          : `<button class="add-btn" data-add="${escHtml(oid)}">
+               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+               დამატება
+             </button>`;
+        priceBlock.insertAdjacentHTML('beforeend', actionHtml);
+      });
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const promoBtn = document.getElementById('promoPageBtn');
+      const promoBar = document.getElementById('promoFiltersBar');
+
+      if (mode === 'promos') {
+        promoBtn.classList.add('active');
+        promoBar.style.display = 'flex';
+        document.getElementById('productsScroll').scrollTop = 0;
+        loadPromotionsPage();
+      } else {
+        promoBtn.classList.remove('active');
+        promoBar.style.display = 'none';
+        document.getElementById('productsScroll').scrollTop = 0;
+        if (isCategoryAssortmentMode()) {
+          if (state.assortmentSections.length === 0) {
+            resetAndLoadAssortment();
+          } else {
+            rerenderAssortmentSections();
+          }
+        } else {
+          resetAndLoadFlatCatalog();
+        }
+      }
+    }
+
+    function selectCategory(catId) {
+      state.activeCategory = catId;
+      state.viewMode = 'catalog';
+      document.getElementById('promoPageBtn').classList.remove('active');
+      document.getElementById('promoFiltersBar').style.display = 'none';
+
+      const catObj = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+      const catBtn = document.getElementById('openCategoriesBtn');
+      const catLbl = document.getElementById('catTriggerLabel');
+
+      if (catId === 'all') {
+        catBtn.classList.remove('has-filter');
+        catLbl.textContent = 'კატეგორიები';
+      } else {
+        catBtn.classList.add('has-filter');
+        catLbl.textContent = catObj.label;
+      }
+
+      closeModal('categoriesModal');
+      document.getElementById('productsScroll').scrollTop = 0;
+
+      if (isCategoryAssortmentMode()) {
+        resetAndLoadAssortment();
+      } else {
+        resetAndLoadFlatCatalog();
+      }
+    }
+
+    function renderCategoriesPopup() {
+      const grid = document.getElementById('categoriesPopupGrid');
+      grid.innerHTML = CATEGORIES.map(c => `
+        <button class="cat-popup-item ${state.activeCategory === c.id ? 'active' : ''}" data-pick-cat="${escHtml(c.id)}">
+          <span class="cat-popup-ico">${getIconSvg(c.icon, 16)}</span>
+          <span>${escHtml(c.label)}</span>
+        </button>`).join('');
+    }
+
+    // =========================================================================
+    // 8. FIREBASE REALTIME DATABASE & LISTS LOGIC (DATED LISTS ONLY)
+    // =========================================================================
+    function sanitizeForFirebase(obj) {
+      return JSON.parse(JSON.stringify(obj, (k, v) => (v === undefined ? null : v)));
+    }
+
+    function createBlankDraft() {
+      return {
+        id: '__draft__',
+        name: todayDateLabel(),
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        items: {}
+      };
+    }
+
+    function loadDraftFromLocal() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            parsed.id = '__draft__';
+            parsed.name = todayDateLabel();
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createBlankDraft();
+    }
+
+    function saveDraftToLocal() {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state.draftList));
+      } catch (e) {}
+    }
+
+    function getActiveList() {
+      if (state.activeListId === '__draft__') {
+        return state.draftList;
+      }
+      return state.lists[state.activeListId] || state.draftList;
+    }
+
+    function initFirebase() {
+      state.draftList = loadDraftFromLocal();
+
+      try {
+        const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (cached) {
+          state.lists = JSON.parse(cached) || {};
+        }
+      } catch (e) {}
+
+      renderReceiptPane();
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        state.db = firebase.database();
+
+        state.db.ref(DB_ROOT).on('value', (snap) => {
+          const val = snap.val() || {};
+          state.lists = val;
+          try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(val));
+          } catch (e) {}
+          if (state.activeListId !== '__draft__' && !state.lists[state.activeListId]) {
+            state.activeListId = '__draft__';
+          }
+          renderReceiptPane();
+          syncVisibleCardsCartState();
+        }, (err) => {
+          console.error('Firebase read error:', err);
+          showErrorPopup('Firebase კავშირის შეცდომა', 'მონაცემთა ბაზიდან სიების წაკითხვა ვერ მოხერხდა. შეამოწმე Firebase Realtime Database-ის წესები.');
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        showErrorPopup('Firebase შეცდომა', 'Firebase ბაზასთან დაკავშირება ვერ მოხერხდა.');
+      }
+    }
+
+    function computeDateListName() {
+      const base = todayDateLabel();
+      const existingNames = Object.values(state.lists).map(l => l.name);
+      if (!existingNames.includes(base)) return base;
+      let idx = 2;
+      while (existingNames.includes(`${base} (${idx})`)) idx++;
+      return `${base} (${idx})`;
+    }
+
+    async function handleSaveOrNewList() {
+      // If currently on an already-saved list, create a fresh blank draft for a new list
+      if (state.activeListId !== '__draft__') {
+        state.draftList = createBlankDraft();
+        saveDraftToLocal();
+        state.activeListId = '__draft__';
+        renderReceiptPane();
+        syncVisibleCardsCartState();
+        showToast(`გაიხსნა ახალი ცარიელი სია (${todayDateLabel()})`);
+        return;
+      }
+
+      // Currently on draft -> save directly to Firebase under today's date
+      const itemsObj = state.draftList.items || {};
+      if (Object.keys(itemsObj).length === 0) {
+        showErrorPopup('სია ცარიელია', 'შენახვისთვის ჯერ დაამატე მინიმუმ ერთი პროდუქტი ჩეკში.');
+        return;
+      }
+
+      const id = 'list_' + Date.now();
+      const dateName = computeDateListName();
+      const payload = {
+        id,
+        name: dateName,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        items: itemsObj
+      };
+
+      try {
+        if (!state.db) throw new Error('Firebase unavailable');
+        await state.db.ref(`${DB_ROOT}/${id}`).set(sanitizeForFirebase(payload));
+        state.lists[id] = payload;
+        state.activeListId = id;
+        state.draftList = createBlankDraft();
+        saveDraftToLocal();
+        renderReceiptPane();
+        syncVisibleCardsCartState();
+        showToast(`სია შეინახა: ${dateName}`);
+      } catch (err) {
+        console.error(err);
+        showErrorPopup('შენახვის შეცდომა', 'სიის შენახვა Firebase-ზე ვერ მოხერხდა. შეამოწმე ინტერნეტი ან ბაზის უფლებები.');
+      }
+    }
+
+    async function persistActiveListItems(itemsObj) {
+      if (state.activeListId === '__draft__') {
+        state.draftList.items = itemsObj;
+        state.draftList.updatedAt = Date.now();
+        saveDraftToLocal();
+        renderReceiptPane();
+        syncVisibleCardsCartState();
+        return;
+      }
+
+      const list = state.lists[state.activeListId];
+      if (!list) return;
+      list.items = itemsObj;
+      list.updatedAt = Date.now();
+      renderReceiptPane();
+      syncVisibleCardsCartState();
+
+      if (state.db) {
+        try {
+          await state.db.ref(`${DB_ROOT}/${list.id}`).update(sanitizeForFirebase({
+            items: itemsObj,
+            updatedAt: list.updatedAt
+          }));
+        } catch (err) {
+          console.error(err);
+          showErrorPopup('სინქრონიზაციის შეცდომა', 'ცვლილების შენახვა Firebase-ზე ვერ მოხერხდა.');
+        }
+      }
+    }
+
+    function handleDeleteOpenedList() {
+      const list = getActiveList();
+      if (!list) return;
+
+      if (state.activeListId === '__draft__') {
+        if (Object.keys(list.items || {}).length === 0) {
+          showErrorPopup('სია ცარიელია', 'წასაშლელი არაფერია — მიმდინარე სია უკვე ცარიელია.');
+          return;
+        }
+        showConfirmPopup(
+          'სიის გასუფთავება',
+          'ნამდვილად გინდა მიმდინარე (შეუნახავი) სიის წაშლა?',
+          'წაშლა',
+          () => {
+            state.draftList = createBlankDraft();
+            saveDraftToLocal();
+            renderReceiptPane();
+            syncVisibleCardsCartState();
+            showToast('მიმდინარე სია გასუფთავდა');
+          }
+        );
+        return;
+      }
+
+      const targetId = list.id;
+      const targetName = list.name;
+      showConfirmPopup(
+        'სიის წაშლა',
+        `ნამდვილად გინდა წაშალო შენახული სია (${targetName})?`,
+        'წაშლა',
+        async () => {
+          try {
+            if (state.db) {
+              await state.db.ref(`${DB_ROOT}/${targetId}`).remove();
+            }
+            delete state.lists[targetId];
+            state.activeListId = '__draft__';
+            renderReceiptPane();
+            syncVisibleCardsCartState();
+            showToast(`სია (${targetName}) წაიშალა`);
+          } catch (err) {
+            console.error(err);
+            showErrorPopup('წაშლის შეცდომა', 'სიის წაშლა Firebase-დან ვერ მოხერხდა.');
+          }
+        }
+      );
+    }
+
+    async function refreshActiveListPrices(silent = false) {
+      const list = getActiveList();
+      if (!list) return;
+      const itemsObj = list.items || {};
+      const aldiItems = Object.entries(itemsObj).filter(([, item]) => item && item.source === 'aldi' && item.objectID);
+
+      if (aldiItems.length === 0) {
+        if (!silent) showErrorPopup('განახლება ვერ მოხერხდა', 'გახსნილ სიაში კატალოგის პროდუქტები არ არის.');
+        return;
+      }
+
+      try {
+        const requests = aldiItems.map(([, item]) => ({
+          indexName: ALGOLIA.indexName,
+          query: item.objectID,
+          hitsPerPage: 5
+        }));
+
+        const results = [];
+        for (let i = 0; i < requests.length; i += 30) {
+          const data = await algoliaMultiQuery(requests.slice(i, i + 30));
+          results.push(...(data.results || []));
+        }
+
+        let updatedCount = 0;
+        let priceChangedCount = 0;
+        const updatedItems = { ...itemsObj };
+
+        aldiItems.forEach(([key, oldItem], idx) => {
+          const hits = results[idx]?.hits || [];
+          const exact = hits.find(h => String(h.objectID) === String(oldItem.objectID));
+          if (!exact) return;
+
+          const fresh = parseProduct(exact);
+          updatedCount++;
+          if (Number(fresh.price) !== Number(oldItem.price)) priceChangedCount++;
+
+          updatedItems[key] = {
+            ...oldItem,
+            name: fresh.name,
+            brandName: fresh.brandName,
+            salesUnit: fresh.salesUnit,
+            price: fresh.price,
+            strikePrice: fresh.strikePrice || null,
+            discountPct: fresh.discountPct || null,
+            hasDiscount: fresh.hasDiscount,
+            promoDateText: fresh.promoDateText || '',
+            depositValue: fresh.depositValue || 0,
+            vatClass: fresh.vatClass,
+            image: fresh.image || oldItem.image || '',
+            lastSyncedAt: Date.now()
+          };
+        });
+
+        await persistActiveListItems(updatedItems);
+        if (!silent) {
+          showToast(
+            priceChangedCount > 0
+              ? `განახლდა ${updatedCount} პროდუქტი • ${priceChangedCount} ფასი შეიცვალა`
+              : `განახლდა ${updatedCount} პროდუქტი • ყველა ფასი აქტუალურია`
+          );
+        }
+      } catch (err) {
+        console.error(err);
+        if (!silent) showErrorPopup('განახლების შეცდომა', 'ფასების განახლება ვერ მოხერხდა.');
+      }
+    }
+
+    // =========================================================================
+    // 9. CART MUTATIONS & RECEIPT CALCULATIONS (MwSt A 7% / B 19% + PFAND)
+    // =========================================================================
+    function itemKeyForAldi(objectID) {
+      return 'aldi_' + String(objectID).replace(/[.#$\[\]\/]/g, '_');
+    }
+
+    function addProductToList(prod) {
+      const list = getActiveList();
+      if (!list) return;
+      const items = { ...(list.items || {}) };
+      const key = itemKeyForAldi(prod.objectID);
+
+      if (items[key]) {
+        items[key] = { ...items[key], qty: (items[key].qty || 1) + 1 };
+      } else {
+        items[key] = {
+          key,
+          source: 'aldi',
+          objectID: prod.objectID,
+          name: prod.name,
+          brandName: prod.brandName || '',
+          salesUnit: prod.salesUnit || '',
+          price: prod.price,
+          strikePrice: prod.strikePrice || null,
+          discountPct: prod.discountPct || null,
+          hasDiscount: prod.hasDiscount,
+          promoDateText: prod.promoDateText || '',
+          depositValue: prod.depositValue || 0,
+          vatClass: prod.vatClass || 'A',
+          image: prod.image || '',
+          qty: 1,
+          checked: false,
+          addedAt: Date.now()
+        };
+      }
+      persistActiveListItems(items);
+    }
+
+    function updateItemQty(key, delta) {
+      const list = getActiveList();
+      if (!list || !list.items || !list.items[key]) return;
+      const items = { ...list.items };
+      const nextQty = (items[key].qty || 1) + delta;
+      if (nextQty <= 0) {
+        delete items[key];
+      } else {
+        items[key] = { ...items[key], qty: nextQty };
+      }
+      persistActiveListItems(items);
+    }
+
+    function removeItemDirect(key) {
+      const list = getActiveList();
+      if (!list || !list.items || !list.items[key]) return;
+      const items = { ...list.items };
+      delete items[key];
+      persistActiveListItems(items);
+    }
+
+    function toggleItemChecked(key) {
+      const list = getActiveList();
+      if (!list || !list.items || !list.items[key]) return;
+      const items = { ...list.items };
+      items[key] = { ...items[key], checked: !items[key].checked };
+      persistActiveListItems(items);
+    }
+
+    function clearCheckedItems() {
+      const list = getActiveList();
+      if (!list || !list.items) return;
+      const items = { ...list.items };
+      let removed = 0;
+      Object.keys(items).forEach(k => {
+        if (items[k]?.checked) {
+          delete items[k];
+          removed++;
+        }
+      });
+      if (removed === 0) {
+        showErrorPopup('მონიშნული არ არის', 'ნაყიდად მონიშნული პროდუქტები სიაში არ არის.');
+        return;
+      }
+      persistActiveListItems(items);
+      showToast(`წაიშალა ${removed} ნაყიდი პროდუქტი`);
+    }
+
+    function addCustomItem() {
+      const name = document.getElementById('customName').value.trim();
+      const priceVal = parseFloat(document.getElementById('customPrice').value);
+      const qty = Math.max(1, parseInt(document.getElementById('customQty').value, 10) || 1);
+      const unit = document.getElementById('customUnit').value.trim();
+      const vatClass = document.getElementById('customVat').value || 'A';
+      const pfand = Math.max(0, parseFloat(document.getElementById('customPfand').value) || 0);
+
+      if (!name) {
+        showErrorPopup('არასწორი მონაცემი', 'გთხოვ ჩაწერო პროდუქტის დასახელება.');
+        return;
+      }
+      if (isNaN(priceVal) || priceVal < 0) {
+        showErrorPopup('არასწორი ფასი', 'გთხოვ ჩაწერო სწორი ფასი (მაგ: 1.49).');
+        return;
+      }
+
+      const list = getActiveList();
+      if (!list) return;
+      const key = 'custom_' + Date.now();
+      const items = { ...(list.items || {}) };
+      items[key] = {
+        key,
+        source: 'custom',
+        objectID: null,
+        name,
+        brandName: '',
+        salesUnit: unit,
+        price: priceVal,
+        strikePrice: null,
+        discountPct: null,
+        hasDiscount: false,
+        promoDateText: '',
+        depositValue: pfand,
+        vatClass,
+        image: '',
+        qty,
+        checked: false,
+        addedAt: Date.now()
+      };
+
+      persistActiveListItems(items);
+      closeModal('customModal');
+      document.getElementById('customName').value = '';
+      document.getElementById('customPrice').value = '';
+      document.getElementById('customQty').value = '1';
+      document.getElementById('customUnit').value = '';
+      document.getElementById('customPfand').value = '0';
+      showToast(`„${name}“ დაემატა ჩეკში`);
+    }
+
+    function calculateReceiptTotals(itemsArr) {
+      let totalQty = 0;
+      let productsSubtotal = 0;
+      let pfandTotal = 0;
+      let savingsTotal = 0;
+      let bruttoA = 0; // 7% MwSt
+      let bruttoB = 0; // 19% MwSt
+
+      itemsArr.forEach(it => {
+        const q = Number(it.qty) || 1;
+        const p = Number(it.price) || 0;
+        const pf = Number(it.depositValue) || 0;
+        const lineSum = p * q;
+        const linePfand = pf * q;
+
+        totalQty += q;
+        productsSubtotal += lineSum;
+        pfandTotal += linePfand;
+
+        if (it.strikePrice && it.strikePrice > p) {
+          savingsTotal += (it.strikePrice - p) * q;
+        }
+
+        const vat = it.vatClass === 'B' ? 'B' : 'A';
+        if (vat === 'A') bruttoA += lineSum;
+        else bruttoB += lineSum;
+
+        // Einwegpfand in Germany is 19% MwSt (Class B)
+        if (linePfand > 0) {
+          bruttoB += linePfand;
+        }
+      });
+
+      const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      bruttoA = round2(bruttoA);
+      bruttoB = round2(bruttoB);
+      const grandTotal = round2(bruttoA + bruttoB);
+
+      const nettoA = round2(bruttoA / 1.07);
+      const mwstA = round2(bruttoA - nettoA);
+
+      const nettoB = round2(bruttoB / 1.19);
+      const mwstB = round2(bruttoB - nettoB);
+
+      const totalNetto = round2(nettoA + nettoB);
+      const totalMwst = round2(mwstA + mwstB);
+
+      return {
+        totalQty,
+        productsSubtotal: round2(productsSubtotal),
+        pfandTotal: round2(pfandTotal),
+        savingsTotal: round2(savingsTotal),
+        grandTotal,
+        bruttoA, nettoA, mwstA,
+        bruttoB, nettoB, mwstB,
+        totalNetto, totalMwst
+      };
+    }
+
+    function renderReceiptPane() {
+      const sel = document.getElementById('listSelect');
+      const savedIds = Object.keys(state.lists);
+      savedIds.sort((a, b) => (state.lists[b].createdAt || 0) - (state.lists[a].createdAt || 0));
+
+      const draftCount = Object.values(state.draftList?.items || {}).reduce((acc, it) => acc + (it?.qty || 0), 0);
+      let optionsHtml = `<option value="__draft__" ${state.activeListId === '__draft__' ? 'selected' : ''}>მიმდინარე: ${escHtml(todayDateLabel())} (${draftCount})</option>`;
+
+      savedIds.forEach(id => {
+        const l = state.lists[id];
+        const count = Object.values(l.items || {}).reduce((acc, it) => acc + (it?.qty || 0), 0);
+        optionsHtml += `<option value="${escHtml(id)}" ${id === state.activeListId ? 'selected' : ''}>${escHtml(l.name)} (${count})</option>`;
+      });
+      sel.innerHTML = optionsHtml;
+
+      const list = getActiveList();
+      const paper = document.getElementById('receiptPaper');
+      if (!list) return;
+
+      const itemsArr = Object.values(list.items || {}).filter(Boolean);
+      itemsArr.sort((a, b) => {
+        if (Boolean(a.checked) !== Boolean(b.checked)) return a.checked ? 1 : -1;
+        return (a.addedAt || 0) - (b.addedAt || 0);
+      });
+
+      const calc = calculateReceiptTotals(itemsArr);
+      document.getElementById('mobCartBadge').textContent = calc.totalQty;
+
+      // Update save button tooltip depending on draft vs saved
+      const saveBtn = document.getElementById('saveListBtn');
+      saveBtn.title = state.activeListId === '__draft__'
+        ? `სიის შენახვა (${todayDateLabel()})`
+        : 'ახალი სიის შექმნა';
+
+      const dateDisplay = list.name || todayDateLabel();
+
+      if (itemsArr.length === 0) {
+        paper.innerHTML = `
+          <div class="receipt-head">
+            <div class="receipt-store-title">MARKTBON KASSENBON</div>
+            <div class="receipt-meta-line">
+              <span>DATUM: ${escHtml(dateDisplay)}</span>
+              <span>EUR</span>
+            </div>
+          </div>
+          <div class="state-box" style="margin:auto 0;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-2.5-1.8L15 21l-3-2-3 2-2.5-1.8L4 21V3z"/><path d="M8 8h8M8 12h6M8 16h4"/></svg>
+            <div><strong>ჩეკი ცარიელია</strong></div>
+            <div style="font-size:12px;">დაამატე პროდუქტები მარცხნივ და ისინი ჩეკის სახით ჩამოიწერება.</div>
+          </div>`;
+        return;
+      }
+
+      const itemsHtml = itemsArr.map(it => {
+        const q = Number(it.qty) || 1;
+        const p = Number(it.price) || 0;
+        const lineSum = p * q;
+        const vat = it.vatClass === 'B' ? 'B' : 'A';
+        const fullTitle = (it.brandName ? `${it.brandName} ` : '') + it.name;
+
+        const qtySubLine = q > 1
+          ? `<span>${q} x ${fmtReceiptPrice(p)} EUR</span>`
+          : `<span>${escHtml(it.salesUnit || '1 Stück')}</span>`;
+
+        const promoLine = (it.strikePrice && it.strikePrice > p)
+          ? `<div class="r-promo-line">AKTION ${escHtml(it.discountPct || '')} (statt ${fmtReceiptPrice(it.strikePrice)} | -${fmtReceiptPrice((it.strikePrice - p) * q)})</div>`
+          : (it.discountPct ? `<div class="r-promo-line">AKTION ${escHtml(it.discountPct)}</div>` : '');
+
+        const pfandLine = it.depositValue > 0
+          ? `<div class="r-pfand-line">
+               <span>PFAND ${q > 1 ? `${q} x ${fmtReceiptPrice(it.depositValue)}` : '0,25 EUR'}</span>
+               <span>${fmtReceiptPrice(it.depositValue * q)} B</span>
+             </div>`
+          : '';
+
+        return `
+          <div class="receipt-item ${it.checked ? 'checked' : ''}">
+            <div class="r-top-row">
+              <button class="r-check-btn" data-check="${escHtml(it.key)}" title="მონიშნე როგორც ნაყიდი">
+                ${it.checked ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+              </button>
+              ${it.image
+                ? `<img class="r-thumb" src="${escHtml(thumbUrl(it.image))}" alt="" data-list-detail="${escHtml(it.objectID || '')}" onerror="this.style.display='none'" />`
+                : ''}
+              <div class="r-main-info">
+                <div class="r-name" data-list-detail="${escHtml(it.objectID || '')}">${escHtml(fullTitle)}</div>
+                <div class="r-sub">${qtySubLine}</div>
+                ${promoLine}
+              </div>
+              <div class="r-price-col">
+                <div class="r-price-val">${fmtReceiptPrice(lineSum)}<span class="r-vat-letter">${vat}</span></div>
+                <div class="r-qty-controls">
+                  <button class="r-qty-btn" data-dec="${escHtml(it.key)}" title="შემცირება">−</button>
+                  <button class="r-qty-btn" data-inc="${escHtml(it.key)}" title="გაზრდა">+</button>
+                  <button class="r-qty-btn del" data-rem="${escHtml(it.key)}" title="პროდუქტის წაშლა">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            ${pfandLine}
+          </div>`;
+      }).join('');
+
+      let vatRowsHtml = '';
+      if (calc.bruttoA > 0) {
+        vatRowsHtml += `
+          <tr>
+            <td>A  7,00%</td>
+            <td>${fmtReceiptPrice(calc.nettoA)}</td>
+            <td>${fmtReceiptPrice(calc.mwstA)}</td>
+            <td>${fmtReceiptPrice(calc.bruttoA)}</td>
+          </tr>`;
+      }
+      if (calc.bruttoB > 0) {
+        vatRowsHtml += `
+          <tr>
+            <td>B 19,00%</td>
+            <td>${fmtReceiptPrice(calc.nettoB)}</td>
+            <td>${fmtReceiptPrice(calc.mwstB)}</td>
+            <td>${fmtReceiptPrice(calc.bruttoB)}</td>
+          </tr>`;
+      }
+
+      paper.innerHTML = `
+        <div class="receipt-head">
+          <div class="receipt-store-title">MARKTBON KASSENBON</div>
+          <div class="receipt-meta-line">
+            <span>DATUM: ${escHtml(dateDisplay)}</span>
+            <span>ALDI NORD PREISE</span>
+          </div>
+        </div>
+
+        <div class="receipt-col-head">
+          <span>ARTIKEL</span>
+          <span>EUR / MWST</span>
+        </div>
+
+        <div class="receipt-items-list">${itemsHtml}</div>
+
+        <div class="receipt-totals">
+          <div class="r-sum-row">
+            <span>ZWISCHENSUMME (${calc.totalQty} Posten)</span>
+            <span>${fmtReceiptPrice(calc.productsSubtotal)} EUR</span>
+          </div>
+          ${calc.pfandTotal > 0 ? `
+            <div class="r-sum-row" style="color:#0369A1;">
+              <span>PFAND (19% B)</span>
+              <span>+${fmtReceiptPrice(calc.pfandTotal)} EUR</span>
+            </div>` : ''}
+          ${calc.savingsTotal > 0 ? `
+            <div class="r-sum-row savings">
+              <span>AKTIONSRABATT / ERSPARNIS</span>
+              <span>-${fmtReceiptPrice(calc.savingsTotal)} EUR</span>
+            </div>` : ''}
+          <div class="r-sum-row grand">
+            <span>SUMME EUR</span>
+            <span>${fmtReceiptPrice(calc.grandTotal)}</span>
+          </div>
+
+          <table class="vat-table">
+            <thead>
+              <tr>
+                <th>MWST%</th>
+                <th>NETTO</th>
+                <th>MWST</th>
+                <th>BRUTTO</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${vatRowsHtml}
+              <tr class="vat-total-row">
+                <td>GESAMT</td>
+                <td>${fmtReceiptPrice(calc.totalNetto)}</td>
+                <td>${fmtReceiptPrice(calc.totalMwst)}</td>
+                <td>${fmtReceiptPrice(calc.grandTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="receipt-footer-note">
+          <span>A = 7% MwSt | B = 19% MwSt</span>
+          <span>${escHtml(dateDisplay)} • ${state.activeListId === '__draft__' ? 'შეუნახავი ჩეკი' : 'შენახულია ბაზაში'}</span>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 10. AUTOMATIC GERMAN RECEIPT (KASSENBON) PDF GENERATOR
+    // =========================================================================
+    function downloadReceiptPdf() {
+      const list = getActiveList();
+      const itemsArr = Object.values(list?.items || {}).filter(Boolean);
+
+      if (itemsArr.length === 0) {
+        showErrorPopup('ბეჭდვა შეუძლებელია', 'ჩეკი ცარიელია. PDF-ის გადმოსაწერად დაამატე პროდუქტები სიაში.');
+        return;
+      }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showErrorPopup('PDF ბიბლიოთეკის შეცდომა', 'PDF გენერატორი ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და გადატვირთე.');
+        return;
+      }
+
+      try {
+        itemsArr.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+        const calc = calculateReceiptTotals(itemsArr);
+        const dateStr = list.name || todayDateLabel();
+        const timeStr = currentTimeLabel();
+
+        // Build receipt text rows
+        const rows = [];
+        const addCenter = (text, bold = false, size = 12) => rows.push({ type: 'center', text, bold, size });
+        const addDash = (char = '-') => rows.push({ type: 'dash', char });
+        const addLR = (left, right, bold = false, size = 11.5, color = '#111827') => rows.push({ type: 'lr', left, right, bold, size, color });
+        const addSpace = (h = 8) => rows.push({ type: 'space', h });
+
+        addCenter('MARKTBON', true, 18);
+        addCenter('EINKAUFSZETTEL / KASSENBON', true, 11);
+        addCenter('ALDI NORD SORTIMENT & ANGEBOTE', false, 10);
+        addCenter(`DATUM: ${dateStr}   UHR: ${timeStr}`, false, 10.5);
+        addSpace(4);
+        addDash('=');
+        addLR('ARTIKEL', 'EUR  ST', true, 10.5, '#475569');
+        addDash('-');
+
+        itemsArr.forEach(it => {
+          const q = Number(it.qty) || 1;
+          const p = Number(it.price) || 0;
+          const lineSum = p * q;
+          const vat = it.vatClass === 'B' ? 'B' : 'A';
+          const label = ((it.brandName ? `${it.brandName} ` : '') + it.name).trim();
+          const truncated = label.length > 29 ? label.slice(0, 28) + '.' : label;
+
+          addLR(truncated, `${fmtReceiptPrice(lineSum)}  ${vat}`, true, 11.5);
+          if (q > 1) {
+            addLR(`  ${q} x ${fmtReceiptPrice(p)} EUR`, it.salesUnit ? it.salesUnit.slice(0, 16) : '', false, 10, '#475569');
+          } else if (it.salesUnit) {
+            addLR(`  ${it.salesUnit.slice(0, 32)}`, '', false, 9.8, '#475569');
+          }
+
+          if (it.strikePrice && it.strikePrice > p) {
+            const saved = (it.strikePrice - p) * q;
+            addLR(`  AKTION ${it.discountPct || ''} (statt ${fmtReceiptPrice(it.strikePrice)})`, `-${fmtReceiptPrice(saved)}   `, false, 9.8, '#B91C1C');
+          }
+
+          if (it.depositValue > 0) {
+            const pfSum = it.depositValue * q;
+            addLR(`  PFAND ${q > 1 ? `${q} x ${fmtReceiptPrice(it.depositValue)}` : '0,25 EUR'}`, `${fmtReceiptPrice(pfSum)}  B`, false, 10.5, '#0369A1');
+          }
+        });
+
+        addDash('-');
+        addLR(`ZWISCHENSUMME (${calc.totalQty} Posten)`, `${fmtReceiptPrice(calc.productsSubtotal)} EUR`, false, 11);
+        if (calc.pfandTotal > 0) {
+          addLR('DAVON PFAND (19% B)', `${fmtReceiptPrice(calc.pfandTotal)} EUR`, false, 11, '#0369A1');
+        }
+        if (calc.savingsTotal > 0) {
+          addLR('AKTIONSRABATT / ERSPARNIS', `-${fmtReceiptPrice(calc.savingsTotal)} EUR`, true, 11, '#15803D');
+        }
+        addDash('=');
+        addLR('ZU ZAHLEN EUR', fmtReceiptPrice(calc.grandTotal), true, 16);
+        addDash('=');
+        addSpace(6);
+
+        // VAT Table Header & Rows
+        rows.push({ type: 'vatHead' });
+        addDash('-');
+        if (calc.bruttoA > 0) {
+          rows.push({ type: 'vatRow', cls: 'A  7,00%', net: fmtReceiptPrice(calc.nettoA), mwst: fmtReceiptPrice(calc.mwstA), brut: fmtReceiptPrice(calc.bruttoA) });
+        }
+        if (calc.bruttoB > 0) {
+          rows.push({ type: 'vatRow', cls: 'B 19,00%', net: fmtReceiptPrice(calc.nettoB), mwst: fmtReceiptPrice(calc.mwstB), brut: fmtReceiptPrice(calc.bruttoB) });
+        }
+        addDash('-');
+        rows.push({ type: 'vatRow', cls: 'GESAMT', net: fmtReceiptPrice(calc.totalNetto), mwst: fmtReceiptPrice(calc.totalMwst), brut: fmtReceiptPrice(calc.grandTotal), bold: true });
+        addSpace(8);
+        addDash('-');
+        addCenter(`POSTEN: ${calc.totalQty}   DATUM: ${dateStr}`, false, 10);
+        addCenter('A = 7% MWST   |   B = 19% MWST', false, 9.5);
+        addCenter('VIELEN DANK FUER IHREN EINKAUF!', true, 10.5);
+        rows.push({ type: 'barcode' });
+
+        // Measure total canvas height
+        const widthPx = 380;
+        const padX = 22;
+        const padTop = 26;
+        const padBottom = 26;
+        let totalH = padTop + padBottom;
+
+        rows.forEach(r => {
+          if (r.type === 'space') totalH += r.h;
+          else if (r.type === 'dash') totalH += 14;
+          else if (r.type === 'center') totalH += r.size + 8;
+          else if (r.type === 'lr') totalH += r.size + 7;
+          else if (r.type === 'vatHead' || r.type === 'vatRow') totalH += 17;
+          else if (r.type === 'barcode') totalH += 56;
+        });
+
+        const scale = 3; // High-DPI crisp text
+        const canvas = document.createElement('canvas');
+        canvas.width = widthPx * scale;
+        canvas.height = totalH * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        // Receipt paper background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, widthPx, totalH);
+
+        const monoFont = (size, bold = false) => `${bold ? '700' : '500'} ${size}px "JetBrains Mono", "Noto Sans Georgian", "Courier New", monospace`;
+
+        let y = padTop;
+        rows.forEach(r => {
+          if (r.type === 'space') {
+            y += r.h;
+          } else if (r.type === 'dash') {
+            ctx.font = monoFont(11, false);
+            ctx.fillStyle = '#64748B';
+            ctx.textAlign = 'left';
+            const line = r.char.repeat(44);
+            ctx.fillText(line, padX, y + 10);
+            y += 14;
+          } else if (r.type === 'center') {
+            ctx.font = monoFont(r.size, r.bold);
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'center';
+            ctx.fillText(r.text, widthPx / 2, y + r.size);
+            y += r.size + 8;
+          } else if (r.type === 'lr') {
+            ctx.font = monoFont(r.size, r.bold);
+            ctx.fillStyle = r.color || '#111827';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.left, padX, y + r.size);
+            ctx.textAlign = 'right';
+            ctx.fillText(r.right, widthPx - padX, y + r.size);
+            y += r.size + 7;
+          } else if (r.type === 'vatHead') {
+            ctx.font = monoFont(10.5, true);
+            ctx.fillStyle = '#334155';
+            ctx.textAlign = 'left';
+            ctx.fillText('MWST%', padX, y + 11);
+            ctx.textAlign = 'right';
+            ctx.fillText('NETTO', widthPx - padX - 135, y + 11);
+            ctx.fillText('MWST', widthPx - padX - 68, y + 11);
+            ctx.fillText('BRUTTO', widthPx - padX, y + 11);
+            y += 17;
+          } else if (r.type === 'vatRow') {
+            ctx.font = monoFont(10.5, Boolean(r.bold));
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.cls, padX, y + 11);
+            ctx.textAlign = 'right';
+            ctx.fillText(r.net, widthPx - padX - 135, y + 11);
+            ctx.fillText(r.mwst, widthPx - padX - 68, y + 11);
+            ctx.fillText(r.brut, widthPx - padX, y + 11);
+            y += 17;
+          } else if (r.type === 'barcode') {
+            const bcY = y + 10;
+            const bcH = 34;
+            let bx = padX + 34;
+            const seed = (dateStr + String(calc.grandTotal)).replace(/\D/g, '') || '20261219';
+            ctx.fillStyle = '#0F172A';
+            for (let i = 0; i < 62; i++) {
+              const code = seed.charCodeAt(i % seed.length) + i * 7;
+              const barW = (code % 3 === 0) ? 3 : 1.5;
+              if (code % 2 === 0 || i < 3 || i > 58) {
+                ctx.fillRect(bx, bcY, barW, bcH);
+              }
+              bx += barW + 2;
+              if (bx > widthPx - padX - 34) break;
+            }
+            y += 56;
+          }
+        });
+
+        const imgData = canvas.toDataURL('image/png');
+        const pdfWidthMm = 80;
+        const pdfHeightMm = Math.max(90, (totalH / widthPx) * pdfWidthMm);
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: [pdfWidthMm, pdfHeightMm]
+        });
+
+        doc.addImage(imgData, 'PNG', 0, 0, pdfWidthMm, pdfHeightMm);
+        const safeDate = dateStr.replace(/[^0-9._-]/g, '_');
+        doc.save(`Kassenbon_${safeDate}.pdf`);
+        showToast(`PDF ჩეკი გადმოიწერა: Kassenbon_${safeDate}.pdf`);
+      } catch (err) {
+        console.error('PDF generation failed:', err);
+        showErrorPopup('PDF-ის შეცდომა', 'ჩეკის PDF ფაილის გენერაცია ვერ მოხერხდა.');
+      }
+    }
+
+    // =========================================================================
+    // 11. PRODUCT DETAIL MODAL
+    // =========================================================================
+    async function openProductDetail(objectID) {
+      if (!objectID) return;
+      let prod = state.productMap.get(String(objectID));
+
+      if (!prod) {
+        try {
+          const data = await algoliaMultiQuery([{
+            indexName: ALGOLIA.indexName,
+            query: String(objectID),
+            hitsPerPage: 5
+          }]);
+          const exact = (data?.results?.[0]?.hits || []).find(h => String(h.objectID) === String(objectID));
+          if (exact) prod = parseProduct(exact);
+        } catch (e) {}
+      }
+
+      if (!prod) {
+        showErrorPopup('პროდუქტი ვერ მოიძებნა', 'პროდუქტის დეტალების ჩატვირთვა ვერ მოხერხდა.');
+        return;
+      }
+
+      document.getElementById('detailModalTitle').textContent = prod.brandName
+        ? `${prod.brandName} — ${prod.name}`
+        : prod.name;
+
+      const body = document.getElementById('detailModalBody');
+      const thumbsHtml = prod.gallery.length > 1
+        ? `<div class="detail-thumbs">${prod.gallery.map((u, idx) => `<img src="${escHtml(thumbUrl(u))}" data-full="${escHtml(u)}" class="${idx === 0 ? 'active' : ''}" />`).join('')}</div>`
+        : '';
+
+      const sealsHtml = prod.seals.length > 0
+        ? `<div class="detail-seals">${prod.seals.map(u => `<img src="${escHtml(u)}" alt="" />`).join('')}</div>`
+        : '';
+
+      const infoRows = [
+        prod.salesUnit ? `<strong>შეფუთვა / წონა:</strong> ${escHtml(prod.salesUnit)}` : '',
+        prod.drainedWeight ? `<strong>წმინდა წონა (ATG):</strong> ${escHtml(prod.drainedWeight)}` : '',
+        prod.basePriceText ? `<strong>ერთეულის ფასი:</strong> ${escHtml(prod.basePriceText)}` : '',
+        `<strong>დღგ (MwSt):</strong> ${prod.vatClass === 'B' ? '19% (B)' : '7% (A)'}`,
+        prod.depositValue > 0 ? `<strong>Pfand (დეპოზიტი):</strong> +${fmtEuro(prod.depositValue)}` : '',
+        prod.isCooling ? `<strong>შენახვა:</strong> მაცივრის პროდუქტი (Gekühlt)` : '',
+        prod.isFreezing ? `<strong>შენახვა:</strong> გაყინული პროდუქტი (Tiefkühl)` : '',
+        prod.lvl1.length > 0 ? `<strong>კატეგორია:</strong> ${escHtml(prod.lvl1[prod.lvl1.length - 1])}` : ''
+      ].filter(Boolean).join('<br>');
+
+      body.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-gallery">
+            <img id="detailMainImg" class="detail-main-img" src="${escHtml(prod.image)}" alt="${escHtml(prod.name)}" />
+            ${thumbsHtml}
+            ${sealsHtml}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${prod.discountPct ? `<span class="badge badge-discount">${escHtml(prod.discountPct)}</span>` : ''}
+              ${prod.promoDateText ? `<span class="badge badge-offer">${escHtml(prod.promoDateText)}</span>` : ''}
+              ${prod.extraBadge ? `<span class="badge badge-highlight">${escHtml(prod.extraBadge)}</span>` : ''}
+              ${prod.nutriScore ? `<span class="nutri-badge nutri-${escHtml(prod.nutriScore)}">Nutri-Score ${escHtml(prod.nutriScore)}</span>` : ''}
+            </div>
+
+            <div style="display:flex;align-items:baseline;gap:10px;">
+              <span style="font-size:28px;font-weight:800;color:${prod.hasDiscount ? 'var(--promo-red)' : 'var(--brand-dark)'};">${fmtEuro(prod.price)}</span>
+              ${prod.strikePrice ? `<span style="font-size:15px;color:var(--text-muted);text-decoration:line-through;">${fmtEuro(prod.strikePrice)} ${escHtml(prod.strikeLabel)}</span>` : ''}
+            </div>
+
+            <div style="font-size:13px;line-height:1.65;color:#334155;">${infoRows}</div>
+
+            ${prod.shortDescription ? `<div style="font-size:13px;color:#0F172A;font-weight:500;">${escHtml(prod.shortDescription)}</div>` : ''}
+
+            <div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">
+              <button class="btn-primary" id="modalAddBtn" style="flex:1;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                ჩეკში დამატება
+              </button>
+              <a class="mini-btn" style="height:40px;text-decoration:none;padding:0 14px;" target="_blank" rel="noopener" href="https://www.aldi-nord.de/suchergebnisse.html?query=${encodeURIComponent(prod.objectID)}">
+                საიტზე ნახვა
+              </a>
+            </div>
+          </div>
+        </div>
+        ${prod.longDescription ? `<div class="detail-desc">${escHtml(prod.longDescription)}</div>` : ''}`;
+
+      body.querySelectorAll('.detail-thumbs img').forEach(img => {
+        img.addEventListener('click', () => {
+          document.getElementById('detailMainImg').src = img.dataset.full;
+          body.querySelectorAll('.detail-thumbs img').forEach(i => i.classList.remove('active'));
+          img.classList.add('active');
+        });
+      });
+
+      document.getElementById('modalAddBtn').addEventListener('click', () => {
+        addProductToList(prod);
+        showToast(`„${prod.name}“ დაემატა ჩეკში`);
+      });
+
+      openModal('detailModal');
+    }
+
+    // =========================================================================
+    // 12. INFINITE SCROLL OBSERVER & EVENTS
+    // =========================================================================
+    const scrollObserver = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      if (state.viewMode !== 'catalog') return;
+
+      if (isCategoryAssortmentMode()) {
+        loadNextAssortmentChunk();
+      } else {
+        loadMoreFlatItems();
+      }
+    }, {
+      root: document.getElementById('productsScroll'),
+      rootMargin: '420px'
+    });
+
+    scrollObserver.observe(document.getElementById('scrollSentinel'));
+
+    // Logo Click -> Live data refresh without browser reload
+    document.getElementById('brandLogoBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('brandLogoBtn');
+      btn.classList.add('refreshing');
+      try {
+        if (state.viewMode === 'promos') {
+          await loadPromotionsPage(true);
+        } else if (isCategoryAssortmentMode()) {
+          await resetAndLoadAssortment();
+        } else {
+          await resetAndLoadFlatCatalog();
+        }
+        await refreshActiveListPrices(true);
+        showToast('ინფორმაცია განახლდა');
+      } finally {
+        setTimeout(() => btn.classList.remove('refreshing'), 400);
+      }
+    });
+
+    // Search Input
+    let searchTimer = null;
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+
+    searchInput.addEventListener('input', () => {
+      state.searchQuery = searchInput.value;
+      searchClear.classList.toggle('visible', state.searchQuery.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (state.viewMode === 'promos') {
+          renderPromotionsPage();
+        } else if (isCategoryAssortmentMode()) {
+          resetAndLoadAssortment();
+        } else {
+          resetAndLoadFlatCatalog();
+        }
+      }, 320);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        clearTimeout(searchTimer);
+        if (state.viewMode === 'promos') renderPromotionsPage();
+        else if (isCategoryAssortmentMode()) resetAndLoadAssortment();
+        else resetAndLoadFlatCatalog();
+      }
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      searchClear.classList.remove('visible');
+      if (state.viewMode === 'promos') {
+        renderPromotionsPage();
+      } else if (isCategoryAssortmentMode()) {
+        resetAndLoadAssortment();
+      } else {
+        resetAndLoadFlatCatalog();
+      }
+      searchInput.focus();
+    });
+
+    // Promotions Page Button
+    document.getElementById('promoPageBtn').addEventListener('click', () => {
+      setViewMode(state.viewMode === 'promos' ? 'catalog' : 'promos');
+    });
+
+    // Promo Page Filters
+    document.getElementById('promoDateChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pdate]');
+      if (!btn) return;
+      state.promoSelectedDate = btn.dataset.pdate;
+      renderPromotionsPage();
+    });
+
+    document.getElementById('promoCatChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pcat]');
+      if (!btn) return;
+      state.promoSelectedCat = btn.dataset.pcat;
+      renderPromotionsPage();
+    });
+
+    // Categories Popup
+    document.getElementById('openCategoriesBtn').addEventListener('click', () => {
+      renderCategoriesPopup();
+      openModal('categoriesModal');
+    });
+
+    document.getElementById('categoriesPopupGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-cat]');
+      if (!btn) return;
+      selectCategory(btn.dataset.pickCat);
+    });
+
+    // Sort Select
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      if (state.viewMode === 'promos') {
+        renderPromotionsPage();
+      } else if (isCategoryAssortmentMode()) {
+        rerenderAssortmentSections();
+      } else {
+        renderFlatCatalog();
+      }
+    });
+
+    // Catalog Grid Delegated Clicks
+    document.getElementById('catalogContent').addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const prod = state.productMap.get(addBtn.dataset.add);
+        if (prod) addProductToList(prod);
+        return;
+      }
+      const incBtn = e.target.closest('[data-inc]');
+      if (incBtn) {
+        updateItemQty(incBtn.dataset.inc, 1);
+        return;
+      }
+      const decBtn = e.target.closest('[data-dec]');
+      if (decBtn) {
+        updateItemQty(decBtn.dataset.dec, -1);
+        return;
+      }
+      const detailEl = e.target.closest('[data-detail]');
+      if (detailEl) {
+        openProductDetail(detailEl.dataset.detail);
+      }
+    });
+
+    // Receipt Delegated Clicks
+    document.getElementById('receiptPaper').addEventListener('click', (e) => {
+      const checkBtn = e.target.closest('[data-check]');
+      if (checkBtn) {
+        toggleItemChecked(checkBtn.dataset.check);
+        return;
+      }
+      const incBtn = e.target.closest('[data-inc]');
+      if (incBtn) {
+        updateItemQty(incBtn.dataset.inc, 1);
+        return;
+      }
+      const decBtn = e.target.closest('[data-dec]');
+      if (decBtn) {
+        updateItemQty(decBtn.dataset.dec, -1);
+        return;
+      }
+      const remBtn = e.target.closest('[data-rem]');
+      if (remBtn) {
+        removeItemDirect(remBtn.dataset.rem);
+        return;
+      }
+      const detailEl = e.target.closest('[data-list-detail]');
+      if (detailEl && detailEl.dataset.listDetail) {
+        openProductDetail(detailEl.dataset.listDetail);
+      }
+    });
+
+    // Toolbar Controls
+    document.getElementById('listSelect').addEventListener('change', (e) => {
+      state.activeListId = e.target.value;
+      renderReceiptPane();
+      syncVisibleCardsCartState();
+    });
+
+    document.getElementById('saveListBtn').addEventListener('click', handleSaveOrNewList);
+    document.getElementById('printReceiptBtn').addEventListener('click', downloadReceiptPdf);
+    document.getElementById('deleteListBtn').addEventListener('click', handleDeleteOpenedList);
+    document.getElementById('refreshPricesBtn').addEventListener('click', () => refreshActiveListPrices(false));
+    document.getElementById('clearCheckedBtn').addEventListener('click', clearCheckedItems);
+
+    document.getElementById('addCustomBtn').addEventListener('click', () => {
+      openModal('customModal');
+      setTimeout(() => document.getElementById('customName').focus(), 50);
+    });
+    document.getElementById('saveCustomBtn').addEventListener('click', addCustomItem);
+
+    // Close Modal Buttons & Backdrop Click
+    document.getElementById('closeCategoriesModal').addEventListener('click', () => closeModal('categoriesModal'));
+    document.getElementById('closeDetailModal').addEventListener('click', () => closeModal('detailModal'));
+    document.getElementById('closeCustomModal').addEventListener('click', () => closeModal('customModal'));
+    document.getElementById('closeSysPopup').addEventListener('click', () => closeModal('systemPopupModal'));
+
+    ['categoriesModal', 'detailModal', 'customModal', 'systemPopupModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Mobile Bottom Navigation
+    const mobCatalogBtn = document.getElementById('mobCatalogBtn');
+    const mobListBtn = document.getElementById('mobListBtn');
+    const catalogPane = document.getElementById('catalogPane');
+    const listPane = document.getElementById('listPane');
+
+    mobCatalogBtn.addEventListener('click', () => {
+      mobCatalogBtn.classList.add('active');
+      mobListBtn.classList.remove('active');
+      catalogPane.classList.add('mobile-active');
+      listPane.classList.remove('mobile-active');
+    });
+
+    mobListBtn.addEventListener('click', () => {
+      mobListBtn.classList.add('active');
+      mobCatalogBtn.classList.remove('active');
+      listPane.classList.add('mobile-active');
+      catalogPane.classList.remove('mobile-active');
+    });
+
+    // Boot Application
+    initFirebase();
+    resetAndLoadAssortment();
+  </script>
+</body>
+</html>
