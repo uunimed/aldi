@@ -2806,11 +2806,17 @@ function parsePennySilvesterHtml(html) {
     if (!title) return;
 
     const appPriceText = a.querySelector('.bubble:not(.bubble--secondary) .bubble__price-value')?.textContent?.trim() || '';
-    const mainPriceText = a.querySelector('.bubble--secondary .bubble__price-value, .bubble .bubble__price-value')?.textContent?.trim() || '';
-    const price = parseGermanPrice(appPriceText || mainPriceText);
-    const strikePrice = (appPriceText && mainPriceText && parseGermanPrice(mainPriceText) > price)
-      ? parseGermanPrice(mainPriceText)
-      : null;
+    const mainPriceText =
+      a.querySelector('.bubble--secondary .bubble__price-value, .bubble .bubble__price-value, .bubble [aria-hidden="true"]')?.textContent?.trim() || '';
+    const srPriceText = a.querySelector('.bubble .l-visually-hidden')?.textContent?.trim() || '';
+
+    const appPrice = parseAnyPrice(appPriceText);
+    const mainPrice = parseAnyPrice(mainPriceText || srPriceText);
+    const price = appPrice > 0 ? appPrice : mainPrice;
+
+    if (price <= 0) return;
+
+    const strikePrice = (appPrice > 0 && mainPrice > appPrice) ? mainPrice : null;
 
     const img = a.querySelector('img.offer-tile__image')?.getAttribute('src') || '';
     const unit = a.querySelector('.offer-tile__unit-price')?.textContent?.trim() || '';
@@ -3803,7 +3809,7 @@ penny: {
               if (!catalog || !Array.isArray(catalog.itemListElement)) return;
 
               const catalogName = String(catalog.name || 'Angebote').trim();
-              const catalogId = String(catalog['@id'] || '');
+const catalogId = String(catalog['@id'] || '');
               const isNextWeek = /naechsten-montag|2026-52/i.test(catalogId);
 
               catalog.itemListElement.forEach((entry, eIdx) => {
@@ -3813,7 +3819,9 @@ penny: {
                 const slug = url.split('/').filter(Boolean).pop() || `${sIdx}_${eIdx}`;
                 const id = `${isNextWeek ? 'next_' : 'curr_'}${slug}`;
 
-                const price = parseGermanPrice(offer.price);
+                const price = parseAnyPrice(offer.price);
+                if (price <= 0) return;
+
                 const validFrom = String(offer.validFrom || '').trim();
                 const validThrough = String(offer.validThrough || '').trim();
                 const appOnly = /app/i.test(String(offer.description || ''));
@@ -3890,7 +3898,7 @@ penny: {
           this._cacheAt = now;
           return list;
         },
-        
+
         async search(query, page = 0, hitsPerPage = 60) {
           const all = await this._loadAllOffers();
           const q = (query || '').trim().toLowerCase();
@@ -4002,6 +4010,22 @@ function showErrorPopup(title, message, type = 'error') {
             : `<span class="store-status-pill soon">${getIconSvg('clock', 11)} მალე დაემატება</span>`}
         </button>`).join('');
     }
+
+function parseAnyPrice(val) {
+  if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+  if (!val) return 0;
+  const s = String(val).replace(/\s+/g, ' ').trim();
+  const m = s.match(/(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})|\d+(?:[.,]\d{1,2})?)/);
+  if (!m) return 0;
+  let numStr = m[1];
+  if (numStr.includes(',') && numStr.includes('.')) {
+    numStr = numStr.replace(/\./g, '').replace(',', '.');
+  } else if (numStr.includes(',')) {
+    numStr = numStr.replace(',', '.');
+  }
+  const n = parseFloat(numStr);
+  return Number.isFinite(n) ? n : 0;
+}
 
     function showLandingScreen(step = 'choice') {
       state.appMode = 'landing';
