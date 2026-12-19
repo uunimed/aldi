@@ -2521,8 +2521,17 @@
       }
     };
 
+const NORMA_ALGOLIA = {
+      appId: '38YPRJ5JA3',
+      apiKey: 'b5fdd2eef28d0df4adcf06809424f570',
+      indexName: 'prod_NORMA-ONLINE',
+      get url() {
+        return `https://${this.appId.toLowerCase()}-dsn.algolia.net/1/indexes/*/queries?x-algolia-api-key=${this.apiKey}&x-algolia-application-id=${this.appId}`;
+      }
+    };
+
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbynEsm9XhXp8IURqmZ9Tw-FoWrjLZZO9m8WI3k7OlJcglCumbI66DQGiJyLNCZu2twhfw/exec';
+const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbyyIb3vkw20lDtBp0qWMUtv9Ngfk179to7TRNYXmyunrxzFA5NZly-rMmbA2wmDh3eR9g/exec';
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
       authDomain: "santa-182f9.firebaseapp.com",
@@ -2555,12 +2564,13 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbynEsm9XhXp8IUR
     const STORES = [
       { id: 'aldi_nord', name: 'ALDI Nord', bannerBg: '#00205B', bannerText: '#FFFFFF', dotColor: '#00B0F0', active: true, siteSearchBase: 'https://www.aldi-nord.de/suchergebnisse.html?query=' },
       { id: 'dm', name: 'dm', bannerBg: '#1E2A78', bannerText: '#FFFFFF', dotColor: '#E6007E', active: true, siteSearchBase: 'https://www.dm.de/search?query=' },
-      { id: 'lidl', name: 'Lidl', bannerBg: '#0050AA', bannerText: '#FFF000', dotColor: '#FFF000', active: false, siteSearchBase: 'https://www.lidl.de/q/search?q=' },
+      { id: 'lidl', name: 'Lidl', bannerBg: '#0050AA', bannerText: '#FFF000', dotColor: '#FFF000', active: true, siteSearchBase: 'https://www.lidl.de/q/search?q=' },
       { id: 'rewe', name: 'REWE', bannerBg: '#CC071E', bannerText: '#FFFFFF', dotColor: '#FCA5A5', active: false, siteSearchBase: 'https://shop.rewe.de/productList?search=' },
       { id: 'edeka', name: 'EDEKA', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: false, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },
-      { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: false, siteSearchBase: 'https://filiale.kaufland.de/' },
+      { id: 'kaufland', name: 'Kaufland', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
       { id: 'penny', name: 'PENNY', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: false, siteSearchBase: 'https://www.penny.de/' },
-      { id: 'rossmann', name: 'ROSSMANN', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: false, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' }
+      { id: 'rossmann', name: 'ROSSMANN', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
+      { id: 'norma', name: 'NORMA', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' }
     ];
 
     function getStoreById(storeId) {
@@ -3176,8 +3186,493 @@ const KA_TO_DE_DICT = {
           }
           return found;
         }
+      },
+
+lidl: {
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'Milch';
+          const lidlUrl = `https://www.lidl.de/q/search?q=${encodeURIComponent(q)}&page=${page + 1}`;
+          if (!DM_CUSTOM_PROXY) {
+            throw new Error('Lidl-ისთვის საჭიროა DM_CUSTOM_PROXY (Apps Script)');
+          }
+
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(lidlUrl)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`Lidl HTTP ${resp.status}`);
+          const html = await resp.text();
+
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const tiles = Array.from(doc.querySelectorAll('[data-grid-data]'));
+
+          const items = tiles.slice(0, hitsPerPage).map((el, idx) => {
+            let d = {};
+            try {
+              d = JSON.parse(el.getAttribute('data-grid-data') || '{}');
+            } catch (e) {
+              return null;
+            }
+
+            const id = String(d.productId || d.erpNumber || idx);
+            const priceObj = d.price || {};
+            const price = Number(priceObj.price ?? d.zones?.DE1?.currentPrice?.price ?? 0);
+            const oldPrice = Number(priceObj.oldPrice ?? priceObj.discount?.deletedPrice ?? 0);
+            const hasDiscount = oldPrice > price && price > 0;
+            const discountNum = hasDiscount
+              ? (Number(priceObj.discount?.percentageDiscount) || Math.round((1 - price / oldPrice) * 100))
+              : 0;
+
+            const gallery = Array.isArray(d.imageList) && d.imageList.length
+              ? d.imageList
+              : (d.image ? [d.image] : []);
+
+            const basePriceText = priceObj.basePrice?.text
+              ? String(priceObj.basePrice.text).trim()
+              : '';
+            const salesUnit = priceObj.packaging?.text
+              ? String(priceObj.packaging.text).trim()
+              : '';
+
+            const vatClass = String(priceObj.tax || '') === '7' ? 'A' : 'B';
+            const catText = String(d.category || '');
+
+            const parsed = {
+              storeId: 'lidl',
+              storeName: 'Lidl',
+              objectID: id,
+              mapKey: makeProdMapKey('lidl', id),
+              productUrl: d.canonicalUrl ? `https://www.lidl.de${d.canonicalUrl}` : lidlUrl,
+              name: String(d.title || d.fullTitle || 'უცნობი პროდუქტი').trim(),
+              brandName: String(d.brand?.name || 'Lidl').trim(),
+              salesUnit,
+              price,
+              strikePrice: hasDiscount ? oldPrice : null,
+              strikeLabel: '',
+              discountPct: hasDiscount ? `-${discountNum} %` : null,
+              discountNum,
+              hasDiscount,
+              extraBadge: d.stockAvailability?.onlineAvailable ? '' : 'ფილეალი/მალე',
+              isAngebote: hasDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'მიმდინარე ფასდაკლებები Lidl-ში',
+              basePriceText,
+              depositValue: 0,
+              vatClass,
+              isCooling: false,
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: d.ratings?.count ? `შეფასება: ${d.ratings.average} / 5 (${d.ratings.count})` : '',
+              longDescription: '',
+              drainedWeight: '',
+              image: d.image || gallery[0] || '',
+              gallery: [...new Set(gallery)],
+              seals: (d.seals || []).map(s => s.image).filter(Boolean),
+              lvl0: catText ? [catText] : [],
+              lvl1: catText ? [catText] : []
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            return parsed;
+          }).filter(Boolean);
+
+          return { items, nbPages: items.length > 0 ? 3 : 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = cat.query || 'Milch';
+          const res = await this.search(q, 0, 40);
+          return res.items;
+        },
+
+        async fetchPromos() {
+          const res = await this.search('Angebote', 0, 40);
+          return res.items.filter(p => p.hasDiscount).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('Milch', 0, 40);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
+      rossmann: {
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'Milch';
+          const rossUrl = `https://www.rossmann.de/de/search?text=${encodeURIComponent(q)}&pageIndex=${page}`;
+          if (!DM_CUSTOM_PROXY) {
+            throw new Error('ROSSMANN-ისთვის საჭიროა DM_CUSTOM_PROXY (Apps Script)');
+          }
+
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(rossUrl)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`ROSSMANN HTTP ${resp.status}`);
+          const html = await resp.text();
+
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const cards = Array.from(doc.querySelectorAll('[data-testid="search-products"] > [data-item-id]'));
+
+          const items = cards.slice(0, hitsPerPage).map((el, idx) => {
+            const id = String(el.getAttribute('data-item-id') || el.getAttribute('data-item-ean') || idx);
+            const ean = String(el.getAttribute('data-item-ean') || '').trim();
+            const name = String(el.getAttribute('data-item-name') || 'უცნობი პროდუქტი').trim();
+            const brandName = String(el.getAttribute('data-item-brand') || 'ROSSMANN').trim();
+
+            const srPriceText = el.querySelector('.sr-only')?.textContent || '';
+            const priceMatch = srPriceText.match(/(\d+[.,]\d{2})/);
+            const price = priceMatch ? parseGermanPrice(priceMatch[1]) : 0;
+
+            const linkEl = el.querySelector('a[href*="/p/"]');
+            const href = linkEl ? linkEl.getAttribute('href') : '';
+            const productUrl = href
+              ? (href.startsWith('http') ? href : `https://www.rossmann.de${href}`)
+              : `${rossUrl}`;
+
+            const imgEl = el.querySelector('picture img[src], img[src]');
+            const image = imgEl ? (imgEl.getAttribute('src') || '') : '';
+
+            const unitEl = el.querySelector('[data-testid="product-image"] ~ div + div + div + div span');
+            const salesUnit = unitEl ? unitEl.textContent.trim() : '';
+
+            const basePriceEl = Array.from(el.querySelectorAll('div')).find(d => /\(\s*1\s*[lL]\s*=/.test(d.textContent || ''));
+            const basePriceText = basePriceEl ? basePriceEl.textContent.trim() : '';
+
+            const ratingCountText = el.querySelector('[role="img"] span.text-grey-medium')?.textContent || '';
+            const ratingMatch = ratingCountText.match(/(\d+)/);
+            const shortDescription = ratingMatch ? `შეფასებები: ${ratingMatch[1]}` : '';
+
+            const hasNeuBadge = Array.from(el.querySelectorAll('li')).some(li => li.textContent.trim() === 'Neu');
+            const isStoreOnly = Array.from(el.querySelectorAll('li')).some(li => /Filiale/i.test(li.textContent));
+
+            const parsed = {
+              storeId: 'rossmann',
+              storeName: 'ROSSMANN',
+              objectID: id,
+              ean,
+              mapKey: makeProdMapKey('rossmann', id),
+              productUrl,
+              name,
+              brandName,
+              salesUnit,
+              price,
+              strikePrice: null,
+              strikeLabel: '',
+              discountPct: null,
+              discountNum: 0,
+              hasDiscount: false,
+              extraBadge: hasNeuBadge ? 'Neu' : (isStoreOnly ? 'Filiale' : ''),
+              isAngebote: false,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'მიმდინარე აქციები ROSSMANN-ში',
+              basePriceText,
+              depositValue: 0,
+              vatClass: 'B',
+              isCooling: false,
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription,
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: ['Lebensmittel'],
+              lvl1: ['Lebensmittel']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            return parsed;
+          });
+
+          const hasPage2 = Boolean(doc.querySelector('[data-testid="search-page-2"]'));
+          return { items, nbPages: hasPage2 ? 2 : 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = cat.dmQuery || cat.query || 'Milch';
+          const res = await this.search(q, 0, 40);
+          return res.items;
+        },
+
+        async fetchPromos() {
+          const res = await this.search('Angebote', 0, 40);
+          return res.items.filter(p => p.hasDiscount).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('Milch', 0, 40);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
+      kaufland: {
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'milch';
+          const klUrl = `https://filiale.kaufland.de/suche.specialOffersTwoZeroSearch.html?q=${encodeURIComponent(q)}`;
+          if (!DM_CUSTOM_PROXY) {
+            throw new Error('Kaufland-ისთვის საჭიროა DM_CUSTOM_PROXY (Apps Script)');
+          }
+
+          const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(klUrl)}`;
+          const resp = await fetch(proxyUrl);
+          if (!resp.ok) throw new Error(`Kaufland HTTP ${resp.status}`);
+          const html = await resp.text();
+
+          // SSR offerData JSON ამოღება
+          const match = html.match(/window\.SSR\['[^']+'\]\s*=\s*(\{[\s\S]*?\});\s*<\/script>/);
+          let offerData = [];
+
+          if (match && match[1]) {
+            try {
+              const parsedSsr = JSON.parse(match[1]);
+              offerData = parsedSsr?.props?.offerData || [];
+            } catch (e) {
+              offerData = [];
+            }
+          }
+
+          // Fallback: თუ SSR regex ვერ დაემთხვა, DOM-იდან წამოიღოს
+          if (!Array.isArray(offerData) || offerData.length === 0) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const tiles = Array.from(doc.querySelectorAll('.k-product-tile'));
+            offerData = tiles.map((el, idx) => {
+              const title = el.querySelector('.k-product-tile__title')?.textContent?.trim() || 'უცნობი პროდუქტი';
+              const subtitle = el.querySelector('.k-product-tile__subtitle')?.textContent?.trim() || '';
+              const priceText = el.querySelector('.k-price-tag__price')?.textContent?.trim() || '0';
+              const oldPriceText = el.querySelector('.k-price-tag__old-price-line-through')?.textContent?.trim() || '';
+              const img = el.querySelector('img.k-product-tile__main-image')?.getAttribute('src') || '';
+              const href = el.getAttribute('href') || '';
+              const artMatch = href.match(/kloffer-articleID=([^&]+)/);
+              return {
+                offerId: artMatch ? artMatch[1] : String(idx),
+                klNr: artMatch ? artMatch[1] : String(idx),
+                title,
+                subtitle,
+                price: parseGermanPrice(priceText),
+                formattedOldPrice: oldPriceText,
+                unit: el.querySelector('.k-product-tile__unit-price')?.textContent?.trim() || '',
+                basePrice: el.querySelector('.k-product-tile__base-price')?.textContent?.trim() || '',
+                listImage: img,
+                detailImages: img ? [img] : [],
+                productUrl: href ? (href.startsWith('http') ? href : `https://filiale.kaufland.de${href}`) : klUrl
+              };
+            });
+          }
+
+          const items = offerData.slice(0, hitsPerPage).map((raw, idx) => {
+            const id = String(raw.klNr || raw.offerId || idx);
+            const price = Number(raw.price ?? parseGermanPrice(raw.formattedPrice) ?? 0);
+            const oldPrice = Number(parseGermanPrice(raw.formattedOldPrice) || 0);
+            const hasDiscount = oldPrice > price && price > 0;
+            const discountNum = Number(raw.discount) || (hasDiscount ? Math.round((1 - price / oldPrice) * 100) : 0);
+
+            const brandName = String(raw.title || 'Kaufland').trim();
+            const sub = String(raw.subtitle || '').trim();
+            const name = sub ? `${sub}` : brandName;
+
+            const gallery = Array.isArray(raw.detailImages) && raw.detailImages.length
+              ? raw.detailImages
+              : (raw.listImage ? [raw.listImage] : []);
+
+            const promoDateText = (raw.dateFrom || raw.dateTo)
+              ? formatPromoDateText(raw.dateFrom || '', raw.dateTo || '')
+              : '';
+
+            const isScheuermilch = /scheuermilch/i.test(`${brandName} ${sub}`);
+            const vatClass = isScheuermilch ? 'B' : 'A';
+
+            const parsed = {
+              storeId: 'kaufland',
+              storeName: 'Kaufland',
+              objectID: id,
+              mapKey: makeProdMapKey('kaufland', id),
+              productUrl: raw.productUrl || `https://filiale.kaufland.de/angebote/uebersicht.html?kloffer-articleID=${encodeURIComponent(id)}`,
+              name,
+              brandName,
+              salesUnit: String(raw.unit || '').trim(),
+              price,
+              strikePrice: hasDiscount ? oldPrice : null,
+              strikeLabel: '',
+              discountPct: discountNum > 0 ? `-${discountNum}%` : null,
+              discountNum,
+              hasDiscount: discountNum > 0 || hasDiscount,
+              extraBadge: raw.loyaltyFormattedPrice ? `XTRA ${raw.loyaltyFormattedPrice}` : '',
+              isAngebote: true,
+              validFromIso: raw.dateFrom || '',
+              validUntilIso: raw.dateTo || '',
+              promoDateText,
+              promoDateKey: (raw.dateFrom || raw.dateTo) ? `${raw.dateFrom || '0000'}_${raw.dateTo || '9999'}` : 'ongoing',
+              promoDateGroupTitle: promoDateText || 'მიმდინარე აქციები Kaufland-ში',
+              basePriceText: String(raw.basePrice || raw.formattedBasePrice || '').trim(),
+              depositValue: 0,
+              vatClass,
+              isCooling: /gekühlt/i.test(raw.detailDescription || ''),
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: String(raw.detailDescription || '').trim(),
+              longDescription: String(raw.detailAdditional || '').trim(),
+              drainedWeight: '',
+              image: raw.listImage || gallery[0] || '',
+              gallery: [...new Set(gallery)],
+              seals: Array.isArray(raw.infoLogos) ? raw.infoLogos : [],
+              lvl0: ['Angebote'],
+              lvl1: ['Angebote']
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            return parsed;
+          });
+
+          return { items, nbPages: 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = cat.query || 'milch';
+          const res = await this.search(q, 0, 40);
+          return res.items;
+        },
+
+        async fetchPromos() {
+          const res = await this.search('milch', 0, 60);
+          return res.items.map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('milch', 0, 60);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
+      },
+
+      norma: {
+        async search(query, page = 0, hitsPerPage = 40) {
+          const q = (query || '').trim() || 'milch';
+          const params = new URLSearchParams({
+            filters: 'regions:GER',
+            hitsPerPage: String(hitsPerPage),
+            page: String(page),
+            query: q
+          }).toString();
+
+          const resp = await fetch(NORMA_ALGOLIA.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({
+              requests: [{ indexName: NORMA_ALGOLIA.indexName, params }]
+            })
+          });
+          if (!resp.ok) throw new Error(`NORMA HTTP ${resp.status}`);
+          const data = await resp.json();
+          const res = data?.results?.[0] || {};
+
+          const items = (res.hits || []).map((hit, idx) => {
+            const id = String(hit.objectID || hit.articleNumber || idx);
+            const price = parseGermanPrice(hit.price);
+            const discountText = String(hit.txtEinklinker || hit.txtBilliger || '').trim();
+            const discMatch = discountText.match(/(\d+)\s*%/);
+            const discountNum = discMatch ? Number(discMatch[1]) : 0;
+            const hasDiscount = discountNum > 0 || Boolean(hit.sOfferDate);
+
+            const cleanDesc = String(hit.description || '').replace(/\s+/g, ' ').trim();
+            const isCooling = /kühl|kühlregal/i.test(`${hit.subTopic || ''} ${hit.txtAuslobung || ''}`);
+            const isSeifeOrReiniger = /seife|reiniger|scheuermilch|waschmittel/i.test(`${hit.name || ''} ${cleanDesc}`);
+
+            const parsed = {
+              storeId: 'norma',
+              storeName: 'NORMA',
+              objectID: id,
+              mapKey: makeProdMapKey('norma', id),
+              productUrl: hit.productUrl || `https://www.norma-online.de/de/suchergebnis?query=${encodeURIComponent(q)}`,
+              name: String(hit.name || 'უცნობი პროდუქტი').trim(),
+              brandName: String(hit.brand || 'NORMA').trim(),
+              salesUnit: String(hit.txtInhaltLang || hit.txtInhalt || '').trim(),
+              price,
+              strikePrice: null,
+              strikeLabel: '',
+              discountPct: discountNum > 0 ? `-${discountNum}%` : (hasDiscount ? 'აქცია' : null),
+              discountNum,
+              hasDiscount,
+              extraBadge: hit.txtAuslobung && /ständig/i.test(hit.txtAuslobung) ? '' : String(hit.txtTermin || '').trim(),
+              isAngebote: hasDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: hit.sOfferDate ? `აქცია: ${hit.sOfferDate}` : '',
+              promoDateKey: hit.sOfferDate || 'ongoing',
+              promoDateGroupTitle: hit.sOfferDate ? `აქცია ${hit.sOfferDate}` : 'მიმდინარე აქციები NORMA-ში',
+              basePriceText: String(hit.txtGrundpreis || '').trim(),
+              depositValue: 0,
+              vatClass: isSeifeOrReiniger ? 'B' : 'A',
+              isCooling,
+              isFreezing: false,
+              nutriScore: '',
+              shortDescription: cleanDesc,
+              longDescription: '',
+              drainedWeight: '',
+              image: hit.image || '',
+              gallery: hit.image ? [hit.image] : [],
+              seals: [],
+              lvl0: hit.categoryPath ? [hit.categoryPath] : [],
+              lvl1: hit.subTopic ? [hit.subTopic] : []
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            return parsed;
+          });
+
+          return { items, nbPages: res.nbPages || 1 };
+        },
+
+        async fetchCategory(cat) {
+          const q = cat.query || 'milch';
+          const res = await this.search(q, 0, 40);
+          return res.items;
+        },
+
+        async fetchPromos() {
+          const res = await this.search('', 0, 80);
+          return res.items.filter(p => p.hasDiscount).map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          const res = await this.search('', 0, 80);
+          res.items.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
+          return found;
+        }
       }
-    };
+     };
 
     // =========================================================================
     // 5. POPUPS (ERRORS & CONFIRMATIONS) + TOAST
@@ -3400,7 +3895,7 @@ function enterCompareMode() {
       await loadNextAssortmentChunk();
     }
 
-    async function loadNextAssortmentChunk() {
+async function loadNextAssortmentChunk() {
       if (!isCategoryAssortmentMode() || state.assortmentLoading) return;
       const myVersion = assortmentLoadVersion;
       const adapter = STORE_ADAPTERS[state.currentStoreId];
@@ -3424,15 +3919,25 @@ function enterCompareMode() {
       state.assortmentLoading = true;
       updateCatalogMetaAndSentinel();
 
+      let emptyStreak = 0;
+      const maxEmptyStreak = 4;
+
       try {
-        while (state.assortmentNextCatIdx < state.assortmentQueue.length) {
+        while (state.assortmentNextCatIdx < state.assortmentQueue.length && emptyStreak < maxEmptyStreak) {
           const cat = state.assortmentQueue[state.assortmentNextCatIdx++];
-          const filtered = await adapter.fetchCategory(cat);
+          let filtered = [];
+          try {
+            filtered = await adapter.fetchCategory(cat);
+          } catch (catErr) {
+            console.warn('Category fetch skipped:', cat.id, catErr);
+            emptyStreak++;
+            continue;
+          }
           if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
 
           const uniqueItems = [];
-          for (const item of filtered) {
-            if (!state.assortmentSeenIds.has(item.mapKey)) {
+          for (const item of (filtered || [])) {
+            if (item && !state.assortmentSeenIds.has(item.mapKey)) {
               state.assortmentSeenIds.add(item.mapKey);
               uniqueItems.push(item);
             }
@@ -3446,6 +3951,8 @@ function enterCompareMode() {
             state.assortmentSections.push(section);
             renderNewAssortmentSection(section);
             break;
+          } else {
+            emptyStreak++;
           }
         }
       } catch (err) {
