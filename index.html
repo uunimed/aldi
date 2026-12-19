@@ -3571,9 +3571,10 @@ lidl: {
         }
       },
 
-      norma: {
+norma: {
         async search(query, page = 0, hitsPerPage = 40) {
-          const q = (query || '').trim() || 'milch';
+          const rawQ = (query || '').trim();
+          const q = rawQ || 'Milch';
           const params = new URLSearchParams({
             filters: 'regions:GER',
             hitsPerPage: String(hitsPerPage),
@@ -3583,7 +3584,11 @@ lidl: {
 
           const resp = await fetch(NORMA_ALGOLIA.url, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-algolia-application-id': NORMA_ALGOLIA.appId,
+              'x-algolia-api-key': NORMA_ALGOLIA.apiKey
+            },
             body: JSON.stringify({
               requests: [{ indexName: NORMA_ALGOLIA.indexName, params }]
             })
@@ -3650,13 +3655,29 @@ lidl: {
         },
 
         async fetchCategory(cat) {
-          const q = cat.query || 'milch';
+          const fallbackMap = {
+            obst: 'Obst',
+            milch: 'Milch',
+            fleisch: 'Fleisch',
+            fisch: 'Fisch',
+            backwaren: 'Brot',
+            getraenke: 'Kaffee',
+            vorraete: 'Nudeln',
+            snacks: 'Schokolade',
+            eis: 'Eis',
+            fertig: 'Pizza',
+            alkohol: 'Wein',
+            haushalt: 'Reiniger',
+            kosmetik: 'Seife',
+            tier: 'Tierfutter'
+          };
+          const q = fallbackMap[cat.id] || (cat.query || '').split(/[&,]/)[0].trim() || 'Milch';
           const res = await this.search(q, 0, 40);
           return res.items;
         },
 
         async fetchPromos() {
-          const res = await this.search('', 0, 80);
+          const res = await this.search('Angebote', 0, 80);
           return res.items.filter(p => p.hasDiscount).map(p => {
             p.promoCategoryLabel = inferPromoCategoryLabel(p);
             return p;
@@ -3665,7 +3686,7 @@ lidl: {
 
         async fetchByIds(ids) {
           const found = new Map();
-          const res = await this.search('', 0, 80);
+          const res = await this.search('Milch', 0, 80);
           res.items.forEach(p => {
             if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
           });
