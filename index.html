@@ -3572,7 +3572,7 @@
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxEfgnq_XRaphe3Pcn1299nGD-b3-X8ySaj4DKlOYWdC0aWtCjwVNVZgoLL6ofemdZT9A/exec';
+    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbwqI8q83JDoZAHKyC5d3r_x2vhklHI_X_i54yHg7ljmohfIOdXkl4uYXVvKYrkm_pdLJQ/exec';
 
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
@@ -3610,10 +3610,10 @@
       { id: 'dm', name: 'dm', categoryProfile: 'drugstore', bannerBg: '#1E2A78', bannerText: '#FFFFFF', dotColor: '#E6007E', active: true, siteSearchBase: 'https://www.dm.de/search?query=' },
       { id: 'lidl', name: 'Lidl', categoryProfile: 'offers_supermarket', bannerBg: '#0050AA', bannerText: '#FFF000', dotColor: '#FFF000', active: true, siteSearchBase: 'https://www.lidl.de/q/search?q=' },
       { id: 'rewe', name: 'REWE', categoryProfile: 'offers_supermarket', bannerBg: '#CC071E', bannerText: '#FFFFFF', dotColor: '#FCA5A5', active: true, siteSearchBase: 'https://shop.rewe.de/productList?search=' },
-      { id: 'edeka', name: 'EDEKA', categoryProfile: 'edeka', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },
+      { id: 'edeka', name: 'EDEKA', categoryProfile: 'offers_supermarket', bannerBg: '#005AA9', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.edeka24.de/index.php?cl=search&searchparam=' },
       { id: 'kaufland', name: 'Kaufland', categoryProfile: 'offers_supermarket', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
       { id: 'penny', name: 'PENNY', categoryProfile: 'offers_supermarket', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
-      { id: 'rossmann', name: 'ROSSMANN', categoryProfile: 'rossmann', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search?text=' },
+      { id: 'rossmann', name: 'ROSSMANN', categoryProfile: 'drugstore_offers', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search?text=' },
       { id: 'norma', name: 'NORMA', categoryProfile: 'norma', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma24.de/de/suche?q=' },
       { id: 'netto', name: 'Netto', categoryProfile: 'supermarket', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/suche?SearchTerm=' },
       { id: 'action', name: 'Action', categoryProfile: 'action', bannerBg: '#001489', bannerText: '#FFFFFF', dotColor: '#62B5E5', active: true, siteSearchBase: 'https://www.action.com/de-de/search/?q=' },
@@ -3753,6 +3753,11 @@
     CATEGORY_PROFILES.offers_supermarket = [
       ...CATEGORY_PROFILES.supermarket,
       { id: 'other_offers', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', lvl0: null, icon: 'tag', food: false, isCatchAll: true }
+    ];
+
+    CATEGORY_PROFILES.drugstore_offers = [
+      ...CATEGORY_PROFILES.drugstore,
+      { id: 'other_drugstore', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', lvl0: null, icon: 'tag', food: false, isCatchAll: true }
     ];
 
     function getCategoriesForCurrentContext() {
@@ -4435,17 +4440,16 @@
       _queryCache: new Map(),
 
       STORE_CONFIG: {
-        lidl: { matchRe: /\blidl\b/i, querySeed: 'Lidl' },
-        rewe: { matchRe: /\brewe\b/i, querySeed: 'REWE' },
-        edeka: { matchRe: /\bedeka\b|\be[\s-]?center\b|\bmarktkauf\b|\bnp[\s-]?markt\b/i, querySeed: 'EDEKA' },
-        rossmann: { matchRe: /\brossmann\b/i, querySeed: 'Rossmann' },
-        netto: { matchRe: /\bnetto\b/i, querySeed: 'Netto' },
-        kaufland: { matchRe: /\bkaufland\b/i, querySeed: 'Kaufland' },
-        penny: { matchRe: /\bpenny\b/i, querySeed: 'Penny' }
+        lidl: { matchRe: /lidl/i, slug: 'lidl' },
+        rewe: { matchRe: /rewe/i, slug: 'rewe' },
+        edeka: { matchRe: /edeka|e[\s-]?center|marktkauf|np[\s-]?markt/i, slug: 'edeka' },
+        rossmann: { matchRe: /rossmann/i, slug: 'rossmann' },
+        netto: { matchRe: /netto/i, slug: 'netto-marken-discount' },
+        kaufland: { matchRe: /kaufland/i, slug: 'kaufland' },
+        penny: { matchRe: /penny/i, slug: 'penny' }
       },
 
       async _fetchJson(targetUrl) {
-        // 1. Direct browser fetch (Marktguru web API supports CORS with x-apikey/x-clientkey)
         try {
           const resp = await fetch(targetUrl, {
             method: 'GET',
@@ -4463,7 +4467,6 @@
           }
         } catch (e) {}
 
-        // 2. Fallback via Google Apps Script proxy (doGet injects Marktguru headers)
         if (DM_CUSTOM_PROXY) {
           const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=json&url=${encodeURIComponent(targetUrl)}`;
           const resp = await fetch(proxyUrl);
@@ -4477,28 +4480,31 @@
             }
           }
         }
-
         throw new Error('Marktguru API unavailable');
       },
 
-      _normalizeOffer(raw, targetStoreId, idx) {
+      _normalizeOffer(raw, targetStoreId, idx, skipAdvertiserCheck = false) {
         if (!raw || typeof raw !== 'object') return null;
         const cfg = this.STORE_CONFIG[targetStoreId];
         if (!cfg) return null;
 
-        const advs = Array.isArray(raw.advertisers) ? raw.advertisers : [];
-        const advNames = advs.map(a => String(a?.name || a?.uniqueName || '')).join(' ');
-        if (advs.length > 0 && !cfg.matchRe.test(advNames)) return null;
+        if (!skipAdvertiserCheck) {
+          const advs = Array.isArray(raw.advertisers)
+            ? raw.advertisers
+            : (raw.advertiser ? [raw.advertiser] : []);
+          const advNames = advs.map(a => String(a?.name || a?.uniqueName || '')).join(' ');
+          if (advs.length > 0 && !cfg.matchRe.test(advNames)) return null;
+        }
 
         const price = Number(raw.price ?? parseAnyPrice(raw.priceFormatted) ?? 0);
         if (!(price > 0) || price > 2500) return null;
 
-        const oldVal = Number(raw.oldPrice ?? raw.referencePrice ?? 0);
+        const oldVal = Number(raw.oldPrice ?? raw.regularPrice ?? 0);
         const strikePrice = (oldVal > price && price > 0) ? oldVal : null;
         const discountNum = strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0;
 
-        const prodName = String(raw.product?.name || raw.title || '').replace(/\s+/g, ' ').trim();
-        const brandName = String(raw.brand?.name || '').replace(/\s+/g, ' ').trim();
+        const prodName = String(raw.product?.name || raw.title || raw.name || '').replace(/\s+/g, ' ').trim();
+        const brandName = String(raw.brand?.name || (typeof raw.brand === 'string' ? raw.brand : '') || '').replace(/\s+/g, ' ').trim();
         const desc = String(raw.description || '').replace(/\s+/g, ' ').trim();
 
         let name = prodName;
@@ -4575,7 +4581,35 @@
         return parsed;
       },
 
-      async searchStore(storeId, query, limit = 60) {
+      async _fetchRetailerPageFallback(storeId) {
+        const cfg = this.STORE_CONFIG[storeId];
+        if (!cfg || !cfg.slug) return [];
+        try {
+          const url = `https://www.marktguru.de/r/${cfg.slug}`;
+          const html = await fetchTextWithProxies(url, t => t.includes('marktguru') || t.includes('application/ld+json'));
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const items = [];
+          const seen = new Set();
+          extractJsonLdProducts(doc).forEach((jp, idx) => {
+            const offer = Array.isArray(jp.offers) ? jp.offers[0] : (jp.offers || {});
+            const p = this._normalizeOffer({
+              id: `ssr_${storeId}_${idx}`,
+              title: jp.name,
+              brand: jp.brand?.name || jp.brand || '',
+              description: jp.description || '',
+              price: offer.price,
+              imageUrl: Array.isArray(jp.image) ? jp.image[0] : (jp.image || ''),
+              externalUrl: offer.url || jp.url || url
+            }, storeId, idx, true);
+            if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); items.push(p); }
+          });
+          return items;
+        } catch (e) {
+          return [];
+        }
+      },
+
+      async searchStore(storeId, query, limit = 250) {
         const cfg = this.STORE_CONFIG[storeId];
         const q = (query || '').trim();
         if (!cfg || !q) return this.loadStoreOffers(storeId);
@@ -4585,13 +4619,14 @@
         const cached = this._queryCache.get(cacheKey);
         if (cached && (now - cached.at) < 10 * 60 * 1000) return cached.items;
 
-        const url = `https://api.marktguru.de/api/v1/offers/search?as=web&limit=${limit}&offset=0&q=${encodeURIComponent(q)}&zipCode=${this.ZIP_CODE}`;
+        const safeLimit = Math.max(limit, 250);
+        const url = `https://api.marktguru.de/api/v1/offers/search?as=web&limit=${safeLimit}&offset=0&q=${encodeURIComponent(q)}&zipCode=${this.ZIP_CODE}`;
         const data = await this._fetchJson(url);
         const rawList = Array.isArray(data?.results) ? data.results : (Array.isArray(data?.offers) ? data.offers : []);
 
         const byKey = new Map();
         rawList.forEach((raw, idx) => {
-          const p = this._normalizeOffer(raw, storeId, idx);
+          const p = this._normalizeOffer(raw, storeId, idx, false);
           if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p);
         });
 
@@ -4611,12 +4646,13 @@
         }
 
         const seeds = storeId === 'rossmann'
-          ? ['Shampoo', 'Duschgel', 'Zahnpasta', 'Waschmittel', 'Creme', 'Milch', 'Windeln', 'Katzenfutter']
-          : ['Milch', 'Käse', 'Butter', 'Wurst', 'Kaffee', 'Schokolade', 'Brot', 'Apfel', 'Tomaten', 'Nudeln', 'Bier', 'Cola', 'Waschmittel', 'Shampoo'];
+          ? ['Rossmann', 'Nivea', 'Isana', 'Shampoo', 'Duschgel', 'Zahnpasta', 'Deo', 'Waschmittel', 'Persil', 'Creme', 'Parfüm', 'Pampers', 'Oral-B', 'Garnier', 'Katzenfutter', 'Vitamin']
+          : ['Milch', 'Käse', 'Butter', 'Wurst', 'Fleisch', 'Kaffee', 'Schokolade', 'Brot', 'Apfel', 'Tomaten', 'Nudeln', 'Bier', 'Wein', 'Cola', 'Waschmittel', 'Shampoo'];
 
-        const settled = await Promise.allSettled(
-          seeds.map(term => this.searchStore(storeId, term, 40))
-        );
+        const settled = await Promise.allSettled([
+          ...seeds.map(term => this.searchStore(storeId, term, 250)),
+          this._fetchRetailerPageFallback(storeId)
+        ]);
 
         const byKey = new Map();
         settled.forEach(s => {
@@ -5391,340 +5427,63 @@
       },
 
       rossmann: {
-        HYBRIS_BASE: 'https://api.c8u9m451yb-dirkrossm1-p1-public.model-t.cc.commerce.ondemand.com/rsmncommercewebservices/v2/rossmann',
+        async search(query, page = 0, hitsPerPage = 60) {
+          const q = (query || '').trim();
+          const ql = q.toLowerCase();
 
-        _normalizeHybrisProduct(raw, idx, fallbackUrl, categoryLabel = '') {
-          if (!raw || typeof raw !== 'object') return null;
-          const name = String(raw.name || '').replace(/\s+/g, ' ').trim();
-          if (!name) return null;
+          const [mgSearchRes, mgAllRes] = await Promise.allSettled([
+            q ? MARKTGURU_BRIDGE.searchStore('rossmann', q, 250) : Promise.resolve([]),
+            MARKTGURU_BRIDGE.loadStoreOffers('rossmann')
+          ]);
 
-          const price = Number(raw.price?.value ?? parseAnyPrice(raw.price?.formattedValue) ?? 0);
-          if (!(price > 0)) return null;
+          const seen = new Set();
+          const merged = [];
+          const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
-          const oldVal = Number(raw.strikethroughPrice?.value ?? raw.oldPrice?.value ?? raw.uvp?.value ?? 0);
-          const strikePrice = (oldVal > price && price > 0) ? oldVal : null;
-          const discountNum = strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0;
+          if (mgSearchRes.status === 'fulfilled') (mgSearchRes.value || []).forEach(add);
+          if (mgAllRes.status === 'fulfilled') {
+            (mgAllRes.value || [])
+              .filter(p => !ql || `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(ql))
+              .forEach(add);
+          }
 
-          const id = String(raw.code || raw.dan || raw.ean || `rm_occ_${idx}`).trim();
-          const brandName = String(raw.manufacturer || raw.brand?.name || raw.brandName || 'ROSSMANN').trim();
-          const fullName = (brandName && brandName.toLowerCase() !== 'rossmann' && !name.toLowerCase().includes(brandName.toLowerCase()))
-            ? `${brandName} ${name}`
-            : name;
-
-          const imgs = Array.isArray(raw.images) ? raw.images : [];
-          const pickImg = imgs.find(i => i?.format === 'product' || i?.format === 'zoom') || imgs[0] || null;
-          const rawImg = String(pickImg?.url || '');
-          const image = rawImg.startsWith('http') ? rawImg : (rawImg.startsWith('/') ? `https://www.rossmann.de${rawImg}` : '');
-
-          const rawUrl = String(raw.url || '');
-          const productUrl = rawUrl
-            ? (rawUrl.startsWith('http') ? rawUrl : `https://www.rossmann.de${rawUrl.startsWith('/de/') ? '' : '/de'}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`)
-            : fallbackUrl;
-
-          const salesUnit = String(raw.packagingSize || raw.netQuantity || raw.content || '').trim();
-          const basePriceText = String(raw.basePrice?.formattedValue || raw.unitPrice || '').trim();
-          const isFood = /lebensmittel|milch|hafer|mandel|soja|kokos|reis|tee|kaffee|riegel|müsli|nudeln|nüsse|schoko|honig|bio|enerbio|alnatura|oatly|alpro/i.test(`${fullName} ${productUrl} ${categoryLabel}`);
-
-          const parsed = {
-            storeId: 'rossmann',
-            storeName: 'ROSSMANN',
-            objectID: id,
-            mapKey: makeProdMapKey('rossmann', id),
-            productUrl,
-            name: fullName,
-            brandName,
-            salesUnit,
-            price,
-            strikePrice,
-            strikeLabel: strikePrice ? 'Vorher' : '',
-            discountPct: discountNum > 0 ? `-${discountNum} %` : null,
-            discountNum,
-            hasDiscount: Boolean(strikePrice),
-            extraBadge: '',
-            isAngebote: Boolean(strikePrice),
-            validFromIso: '',
-            validUntilIso: '',
-            promoDateText: '',
-            promoDateKey: 'ongoing',
-            promoDateGroupTitle: 'მიმდინარე აქციები ROSSMANN-ში',
-            basePriceText,
-            depositValue: /einweg/i.test(fullName) ? 0.25 : 0,
-            vatClass: isFood ? 'A' : 'B',
-            isCooling: false,
-            isFreezing: false,
-            nutriScore: '',
-            shortDescription: raw.numberOfReviews > 0 ? `შეფასება: ${Number(raw.averageRating || 0).toFixed(1)} / 5 (${raw.numberOfReviews})` : '',
-            longDescription: '',
-            drainedWeight: '',
-            image,
-            gallery: image ? [image] : [],
-            seals: [],
-            lvl0: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')],
-            lvl1: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')]
+          const start = page * hitsPerPage;
+          return {
+            items: merged.slice(start, start + hitsPerPage),
+            nbPages: Math.max(1, Math.ceil(merged.length / hitsPerPage))
           };
-
-          state.productMap.set(parsed.mapKey, parsed);
-          return parsed;
-        },
-
-        async _fetchHybrisSearch(q, page = 0, hitsPerPage = 24, categoryLabel = '') {
-          const url = `${this.HYBRIS_BASE}/products/search?query=${encodeURIComponent(q)}&currentPage=${page}&pageSize=${hitsPerPage}&fields=FULL`;
-          let json = null;
-          try {
-            const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
-            if (resp.ok) json = await resp.json();
-          } catch (e) {}
-          if (!json) {
-            const raw = await fetchTextWithProxies(url, t => t.trim().startsWith('{') && t.includes('"products"'));
-            json = JSON.parse(raw);
-          }
-          const list = Array.isArray(json?.products) ? json.products : [];
-          const items = list.map((rp, idx) => this._normalizeHybrisProduct(rp, idx, `https://www.rossmann.de/de/search?text=${encodeURIComponent(q)}`, categoryLabel)).filter(Boolean);
-          const nbPages = Number(json?.pagination?.totalPages) || 1;
-          return { items, nbPages };
-        },
-
-        _extractNextProducts(html) {
-          const productsById = new Map();
-          let totalItems = 0, pageSize = 24;
-          const chunks = Array.from(html.matchAll(/self\.__next_f\.push\(\[1,\s*"([\s\S]*?)"\]\)/g));
-          for (const m of chunks) {
-            let decoded = '';
-            try { decoded = JSON.parse(`"${m[1]}"`); } catch (_) { continue; }
-            if (!totalItems) {
-              const pm = decoded.match(/"pagination":\{"pageIndex":\d+,"pageSize":(\d+),"totalItems":(\d+)/);
-              if (pm) { pageSize = Number(pm[1]) || 24; totalItems = Number(pm[2]) || 0; }
-            }
-            if (decoded.indexOf('"product":{') === -1) continue;
-            let pos = 0;
-            while ((pos = decoded.indexOf('"product":{', pos)) !== -1) {
-              const start = pos + '"product":'.length;
-              let depth = 0, inStr = false, esc = false, end = -1;
-              for (let i = start; i < decoded.length; i++) {
-                const ch = decoded[i];
-                if (esc) { esc = false; continue; }
-                if (ch === '\\') { esc = true; continue; }
-                if (ch === '"') { inStr = !inStr; continue; }
-                if (inStr) continue;
-                if (ch === '{') depth++;
-                else if (ch === '}') { depth--; if (depth === 0) { end = i + 1; break; } }
-              }
-              if (end === -1) break;
-              try {
-                const obj = JSON.parse(decoded.slice(start, end));
-                if (obj && obj.name && (obj.dan || obj.ean || obj.id)) {
-                  const key = String(obj.dan || obj.ean || obj.id);
-                  if (!productsById.has(key)) productsById.set(key, obj);
-                }
-              } catch (_) {}
-              pos = end;
-            }
-          }
-          return { products: Array.from(productsById.values()), nbPages: totalItems > 0 ? Math.max(1, Math.ceil(totalItems / pageSize)) : 1 };
-        },
-
-        _normalizeRscProduct(raw, idx, fallbackUrl, categoryLabel = '') {
-          if (!raw || typeof raw !== 'object' || raw.isPriceHidden) return null;
-          const name = String(raw.name || raw.title || '').replace(/\s+/g, ' ').trim();
-          if (!name) return null;
-
-          const priceObj = (raw.price && typeof raw.price === 'object') ? raw.price : {};
-          const price = Number(priceObj.retail?.amount ?? priceObj.amount ?? priceObj.value ?? parseAnyPrice(priceObj.retail?.formattedValue || raw.price));
-          if (!(price > 0)) return null;
-
-          const strikeRaw = priceObj.strikethrough && typeof priceObj.strikethrough === 'object'
-            ? (priceObj.strikethrough.amount ?? priceObj.strikethrough.value)
-            : (typeof priceObj.strikethrough === 'number' ? priceObj.strikethrough : 0);
-          const strikeVal = Number(strikeRaw) || 0;
-          const strikePrice = (strikeVal > price && price > 0) ? strikeVal : null;
-
-          const promoLabel = String(priceObj.promotionLabel || '');
-          const isPromo = Boolean(strikePrice) || (promoLabel && promoLabel !== 'NO_PROMOTION' && promoLabel !== '$undefined');
-          const discountNum = strikePrice ? Math.round((1 - price / strikePrice) * 100) : (isPromo ? 10 : 0);
-
-          const id = String(raw.dan || raw.id || raw.ean || `rm_${idx}`).trim();
-          const ean = String(raw.ean || '').trim();
-          const brandName = String(raw.brandName || raw.brand || 'ROSSMANN').trim();
-          const salesUnit = (raw.size && typeof raw.size === 'object' && raw.size.sizeText && raw.size.sizeText !== '$undefined') ? String(raw.size.sizeText).trim() : '';
-          const basePriceText = (priceObj.basePriceText && priceObj.basePriceText !== '$undefined') ? String(priceObj.basePriceText).replace(/\s+/g, ' ').trim() : '';
-
-          const disruptors = Array.isArray(raw.disruptors) ? raw.disruptors : [];
-          const badgeTexts = disruptors.map(d => String(d?.text || '').trim()).filter(Boolean);
-          const extraBadge = badgeTexts[0] || (raw.availability?.salesChannel === 'ONLINE' ? 'Nur Online' : '');
-
-          const rawImg = String(raw.image?.url || (typeof raw.image === 'string' ? raw.image : '') || '');
-          const image = rawImg.startsWith('//') ? `https:${rawImg}` : (rawImg.startsWith('/') ? `https://www.rossmann.de${rawImg}` : rawImg);
-
-          const rawUrl = String(raw.productUrl || raw.url || '');
-          const productUrl = rawUrl
-            ? (rawUrl.startsWith('http') ? rawUrl : `https://www.rossmann.de${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`)
-            : fallbackUrl;
-
-          const fullName = (brandName && brandName.toLowerCase() !== 'rossmann' && !name.toLowerCase().includes(brandName.toLowerCase()))
-            ? `${brandName} ${name}`
-            : name;
-
-          const isFood = /\/de\/lebensmittel/i.test(productUrl) || /milch|hafer|mandel|soja|kokos|reis|tee|kaffee|riegel|müsli|nudeln|nüsse|schoko|honig|bio|enerbio|alnatura|oatly|alpro/i.test(`${fullName} ${categoryLabel}`);
-          const isSoftOrAlc = /wein|sekt|bier|cola|limonade|wasser|saft|energy/i.test(fullName);
-
-          const parsed = {
-            storeId: 'rossmann',
-            storeName: 'ROSSMANN',
-            objectID: id,
-            ean,
-            mapKey: makeProdMapKey('rossmann', id),
-            productUrl,
-            name: fullName,
-            brandName,
-            salesUnit,
-            price,
-            strikePrice,
-            strikeLabel: strikePrice ? 'Vorher' : '',
-            discountPct: discountNum > 0 ? `-${discountNum} %` : (isPromo ? 'Aktion' : null),
-            discountNum,
-            hasDiscount: isPromo,
-            extraBadge,
-            isAngebote: isPromo,
-            validFromIso: '',
-            validUntilIso: '',
-            promoDateText: '',
-            promoDateKey: 'ongoing',
-            promoDateGroupTitle: 'მიმდინარე აქციები ROSSMANN-ში',
-            basePriceText,
-            depositValue: /einweg/i.test(fullName) ? 0.25 : 0,
-            vatClass: (isFood && !isSoftOrAlc) ? 'A' : 'B',
-            isCooling: false,
-            isFreezing: false,
-            nutriScore: '',
-            shortDescription: raw.rating?.count > 0 ? `შეფასება: ${Number(raw.rating.average).toFixed(1)} / 5 (${raw.rating.count})` : '',
-            longDescription: '',
-            drainedWeight: '',
-            image,
-            gallery: image ? [image] : [],
-            seals: [],
-            lvl0: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')],
-            lvl1: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')]
-          };
-
-          state.productMap.set(parsed.mapKey, parsed);
-          return parsed;
-        },
-
-        _parseHtml(html, rossUrl, hitsPerPage = 40, categoryLabel = '') {
-          const rsc = this._extractNextProducts(html);
-          if (rsc.products.length > 0) {
-            const seen = new Set();
-            const items = [];
-            rsc.products.slice(0, hitsPerPage).forEach((raw, idx) => {
-              const p = this._normalizeRscProduct(raw, idx, rossUrl, categoryLabel);
-              if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); items.push(p); }
-            });
-            if (items.length > 0) return { items, nbPages: rsc.nbPages };
-          }
-          return { items: [], nbPages: 1 };
-        },
-
-        async _fetchSearchWsJson(q, page = 0, hitsPerPage = 24) {
-          const wsUrl = `https://www.rossmann.de/search.ws/v3/search/products/by-text?text=${encodeURIComponent(q)}&showRetailMedia=true&pageIndex=${page}&pageSize=${hitsPerPage}&view=drg`;
-          const raw = await fetchTextWithProxies(wsUrl, t => t.trim().startsWith('{') && (t.includes('"products"') || t.includes('"items"')));
-          const json = JSON.parse(raw);
-          const list = Array.isArray(json.products) ? json.products : (Array.isArray(json.items) ? json.items : []);
-          const items = list.map((rp, idx) => this._normalizeRscProduct(rp, idx, `https://www.rossmann.de/de/search?text=${encodeURIComponent(q)}`)).filter(Boolean);
-          const total = Number(json.pagination?.totalItems ?? json.totalItems ?? items.length);
-          const pSize = Number(json.pagination?.pageSize ?? hitsPerPage) || 24;
-          return { items, nbPages: Math.max(1, Math.ceil(total / pSize)) };
-        },
-
-        async _fetchPageHtml(url, hitsPerPage = 40, categoryLabel = '') {
-          const html = await fetchTextWithProxies(url, t => t.includes('__next_f') && t.includes('"product":{'));
-          return this._parseHtml(html, url, hitsPerPage, categoryLabel);
-        },
-
-        async search(query, page = 0, hitsPerPage = 24) {
-          const q = (query || '').trim() || 'Shampoo';
-
-          // 1. Official Rossmann SAP Commerce (Hybris) OCC v2 REST API (bypasses frontend Fastly bot challenge)
-          try {
-            const occRes = await this._fetchHybrisSearch(q, page, hitsPerPage);
-            if (occRes.items.length > 0) return occRes;
-          } catch (e) {}
-
-          // 2. Rossmann search.ws/v3 JSON endpoint
-          try {
-            const wsRes = await this._fetchSearchWsJson(q, page, hitsPerPage);
-            if (wsRes.items.length > 0) return wsRes;
-          } catch (e) {}
-
-          // 3. Rossmann Next.js SSR HTML (when proxy passes Fastly)
-          try {
-            const ssrUrl = `https://www.rossmann.de/de/search?text=${encodeURIComponent(q)}&pageIndex=${page}&pageSize=${hitsPerPage}`;
-            const ssrRes = await this._fetchPageHtml(ssrUrl, hitsPerPage);
-            if (ssrRes.items.length > 0) return ssrRes;
-          } catch (e) {}
-
-          // 4. Marktguru Live Rossmann Offers (guaranteed real photos + prices!)
-          if (page === 0) {
-            const mgItems = await MARKTGURU_BRIDGE.searchStore('rossmann', q, hitsPerPage).catch(() => []);
-            if (mgItems.length > 0) return { items: mgItems, nbPages: 1 };
-          }
-
-          return { items: [], nbPages: 1 };
         },
 
         async fetchCategory(cat) {
-          const q = cat.searchTerm || cat.query || 'Shampoo';
+          const all = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann').catch(() => []);
+          const matched = strictFilterCategoryItems(all, cat);
+          if (matched.length >= 4 || cat.isCatchAll) return matched;
 
-          // 1. Try Rossmann Hybris OCC v2 API first (fast & structured)
-          try {
-            const occRes = await this._fetchHybrisSearch(q, 0, 30, cat.label);
-            if (occRes.items.length > 0) return strictFilterCategoryItems(occRes.items, cat);
-          } catch (e) {}
-
-          // 2. Try Rossmann category HTML
-          if (cat.rossUrl) {
-            try {
-              const res = await this._fetchPageHtml(cat.rossUrl, 30, cat.label);
-              if (res.items.length > 0) return res.items;
-            } catch (e) {}
-          }
-
-          // 3. Marktguru Rossmann offers (real photos)
-          const mgItems = await MARKTGURU_BRIDGE.searchStore('rossmann', q, 40).catch(() => []);
-          if (mgItems.length > 0) return strictFilterCategoryItems(mgItems, cat);
-
-          const mgAll = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann').catch(() => []);
-          return strictFilterCategoryItems(mgAll, cat);
+          const q = cat.searchTerm || cat.query || '';
+          if (!q) return matched;
+          const extra = await MARKTGURU_BRIDGE.searchStore('rossmann', q, 250).catch(() => []);
+          const seen = new Set(matched.map(p => p.mapKey));
+          const out = [...matched];
+          strictFilterCategoryItems(extra, cat).forEach(p => {
+            if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); out.push(p); }
+          });
+          return out;
         },
 
         async fetchPromos() {
-          const seen = new Set();
-          const promos = [];
-          const add = (p) => {
-            if (!p || seen.has(p.mapKey)) return;
-            seen.add(p.mapKey);
+          const all = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann');
+          return all.map(p => {
             p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            promos.push(p);
-          };
-
-          const [mgRes, ssrRes] = await Promise.allSettled([
-            MARKTGURU_BRIDGE.loadStoreOffers('rossmann'),
-            this._fetchPageHtml('https://www.rossmann.de/de/angebote/m/angebote', 48, 'Angebote').then(r => r.items)
-          ]);
-
-          if (ssrRes.status === 'fulfilled') (ssrRes.value || []).forEach(p => { p.hasDiscount = true; p.isAngebote = true; add(p); });
-          if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
-          return promos;
+            return p;
+          });
         },
 
         async fetchByIds(ids) {
           const found = new Map();
-          for (const id of ids) {
-            try {
-              const res = await this.search(String(id), 0, 10);
-              const exact = (res.items || []).find(p => String(p.objectID) === String(id) || String(p.ean) === String(id));
-              if (exact) found.set(String(id), exact);
-            } catch (e) {}
-          }
+          const all = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann').catch(() => []);
+          all.forEach(p => {
+            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
+          });
           return found;
         }
       },
@@ -6518,13 +6277,19 @@
           return '';
         },
 
-        async _fetchSearchHtml(query) {
+        async _fetchSearchHtml(query, page = 0) {
           const q = (query || '').trim() || 'milch';
+          const pageNum = Math.max(1, Number(page) + 1);
           const urls = [
-            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}`,
-            `https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=${encodeURIComponent(q)}`
+            `https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-Browse?SearchTerm=${encodeURIComponent(q)}&SearchScope=product&PageSize=48&PageNumber=${pageNum}`,
+            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}&SearchScope=product&PageNumber=${pageNum}`,
+            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}`
           ];
-          const validator = (t) => t.includes('tc-store-product-tile') || t.includes('product-list__item') || t.includes('product__title') || t.includes('tc-product-name');
+          const validator = (t) =>
+            t.includes('product-list__item') ||
+            t.includes('tc-store-product-tile') ||
+            t.includes('tc-product-name') ||
+            t.includes('product__title');
           let lastErr = null;
           for (const url of urls) {
             try { return await fetchTextWithProxies(url, validator); }
@@ -6685,22 +6450,25 @@
           return items;
         },
 
-        async search(query, page = 0, hitsPerPage = 40) {
+        async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim() || 'Milch';
           const [onlineRes, mgRes] = await Promise.allSettled([
-            this._fetchSearchHtml(q).then(html => this._parseHtml(html, q, false)),
-            page === 0 ? MARKTGURU_BRIDGE.searchStore('netto', q, hitsPerPage) : Promise.resolve([])
+            this._fetchSearchHtml(q, page).then(html => this._parseHtml(html, q, false)),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('netto', q, 250) : Promise.resolve([])
           ]);
 
           const seen = new Set();
           const merged = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
-          // Prioritize Netto items that have real product photos
+          const onlineItems = onlineRes.status === 'fulfilled' ? (onlineRes.value || []) : [];
           if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
-          if (onlineRes.status === 'fulfilled') (onlineRes.value || []).forEach(add);
+          onlineItems.forEach(add);
 
-          return { items: merged.slice(0, hitsPerPage), nbPages: 1 };
+          return {
+            items: merged.slice(0, hitsPerPage),
+            nbPages: onlineItems.length >= 20 ? 8 : 1
+          };
         },
 
         async fetchCategory(cat) {
@@ -6828,6 +6596,23 @@
           return parsed;
         },
 
+        async _resolveLocalMarketId() {
+          if (this._resolvedMarketId) return this._resolvedMarketId;
+          try {
+            const url = 'https://www.edeka.de/api/marketsearch/markets?searchstring=09111&size=10';
+            const raw = await fetchTextWithProxies(url, t => t.trim().startsWith('{') && t.includes('"markets"'));
+            const json = JSON.parse(raw);
+            const markets = Array.isArray(json.markets) ? json.markets : [];
+            const picked = markets.find(m => m && m.id && /edeka|e-?center|marktkauf/i.test(m.name || '')) || markets[0];
+            if (picked && picked.id) {
+              this._resolvedMarketId = String(picked.id);
+              return this._resolvedMarketId;
+            }
+          } catch (e) {}
+          this._resolvedMarketId = '10000327';
+          return this._resolvedMarketId;
+        },
+
         async _loadOfficialOffers() {
           const now = Date.now();
           if (this._offersCache && this._offersCache.length > 0 && (now - this._offersCacheAt) < 10 * 60 * 1000) {
@@ -6837,20 +6622,25 @@
           const byKey = new Map();
           const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
 
-          // 1. Official EDEKA JSON Offers API (marketId=1 national offers)
-          try {
-            const apiUrl = 'https://www.edeka.de/eh/service/eh/offers?limit=250&marketId=1';
-            const raw = await fetchTextWithProxies(apiUrl, t => t.trim().startsWith('{') && (t.includes('"docs"') || t.includes('"offers"')));
-            const json = JSON.parse(raw);
-            const arr = Array.isArray(json.docs) ? json.docs : (Array.isArray(json.offers) ? json.offers : []);
-            arr.forEach((it, idx) => add(this._normalizeOfficialOffer(it, idx)));
-          } catch (e) {}
+          const marketId = await this._resolveLocalMarketId();
+          const offerUrls = [
+            `https://www.edeka.de/eh/service/eh/offers?limit=500&marketId=${encodeURIComponent(marketId)}`,
+            'https://www.edeka.de/eh/service/eh/offers?limit=250&marketId=1'
+          ];
 
-          // 2. Marktguru Live EDEKA Offers (with real photos & local Chemnitz availability)
-          try {
-            const mgItems = await MARKTGURU_BRIDGE.loadStoreOffers('edeka');
-            mgItems.forEach(add);
-          } catch (e) {}
+          const settled = await Promise.allSettled([
+            ...offerUrls.map(async (apiUrl) => {
+              const raw = await fetchTextWithProxies(apiUrl, t => t.trim().startsWith('{') && (t.includes('"docs"') || t.includes('"offers"')));
+              const json = JSON.parse(raw);
+              const arr = Array.isArray(json.docs) ? json.docs : (Array.isArray(json.offers) ? json.offers : []);
+              return arr.map((it, idx) => this._normalizeOfficialOffer(it, idx)).filter(Boolean);
+            }),
+            MARKTGURU_BRIDGE.loadStoreOffers('edeka')
+          ]);
+
+          settled.forEach(s => {
+            if (s.status === 'fulfilled') (s.value || []).forEach(add);
+          });
 
           const list = Array.from(byKey.values());
           if (list.length > 0) {
