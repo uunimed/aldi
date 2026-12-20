@@ -3572,7 +3572,7 @@
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbwqI8q83JDoZAHKyC5d3r_x2vhklHI_X_i54yHg7ljmohfIOdXkl4uYXVvKYrkm_pdLJQ/exec';
+    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbz0iI8paBoSBbGaCxpv-MSQgX4RI7xKps54WqvAUvaTr9_qX-XNJAW_Fy4XO0ipKRzpXA/exec';
 
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
@@ -3615,7 +3615,7 @@
       { id: 'penny', name: 'PENNY', categoryProfile: 'offers_supermarket', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
       { id: 'rossmann', name: 'ROSSMANN', categoryProfile: 'drugstore_offers', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search?text=' },
       { id: 'norma', name: 'NORMA', categoryProfile: 'norma', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma24.de/de/suche?q=' },
-      { id: 'netto', name: 'Netto', categoryProfile: 'supermarket', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/suche?SearchTerm=' },
+      { id: 'netto', name: 'Netto', categoryProfile: 'offers_supermarket', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/suche?SearchTerm=' },
       { id: 'action', name: 'Action', categoryProfile: 'action', bannerBg: '#001489', bannerText: '#FFFFFF', dotColor: '#62B5E5', active: true, siteSearchBase: 'https://www.action.com/de-de/search/?q=' },
       { id: 'mixmarkt', name: 'Mix Markt', categoryProfile: 'mixmarkt', bannerBg: '#019BE1', bannerText: '#FEDC00', dotColor: '#FEDC00', active: true, siteSearchBase: 'https://www.mixmarkt-express.eu/index.php?route=product/search&language=de-de&search=' }
     ];
@@ -3636,77 +3636,52 @@
 
     const CATEGORY_PROFILES = {
       supermarket: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'obst', label: 'ხილი და ბოსტნეული', query: 'Obst & Gemüse', searchTerm: 'Kartoffeln', lvl0: 'Obst & Gemüse', icon: 'leaf', food: true, includeRe: /obst|gemüse|apfel|äpfel|banane|birne|traube|erdbeer|himbeer|heidelbeer|blaubeer|orange|mandarine|clementine|zitrone|kiwi|mango|avocado|ananas|melone|tomate|kartoffel|zwiebel|knoblauch|gurke|paprika|karotte|möhre|brokkoli|blumenkohl|spinat|salat|rucola|zucchini|aubergine|champignon|pilze|lauch|porree|kohl|sellerie|radieschen|ingwer|kräuter|petersilie|basilikum/i },
-        { id: 'milch', label: 'რძის პროდუქტები', query: 'Milchprodukte', searchTerm: 'Milch', lvl0: 'Milchprodukte', icon: 'drop', food: true, includeRe: /milch|vollmilch|h-milch|haferdrink|mandeldrink|sojadrink|pflanzendrink|butter|käse|gouda|emmentaler|mozzarella|frischkäse|feta|camembert|joghurt|quark|sahne|schmand|skyr|kefir|buttermilch|mascarpone|pudding|margarine|rama|cremefine/i },
-        { id: 'fleisch', label: 'ხორცი და ძეხვეული', query: 'Fleisch & Wurst', searchTerm: 'Wurst', lvl0: 'Fleisch & Wurst', icon: 'flame', food: true, includeRe: /fleisch|wurst|hackfleisch|filet|braten|steak|schnitzel|bacon|speck|schinken|salami|hähnchen|huhn|pute|geflügel|ente|schwein|rind|kalb|lamm|aufschnitt|leberwurst|bratwurst|bockwurst|wiener|frikadelle|mett|salsiccia/i },
-        { id: 'fisch', label: 'თევზი და ზღვის პროდუქტები', query: 'Fisch & Meeresfrüchte', searchTerm: 'Lachs', lvl0: 'Fisch & Meeresfrüchte', icon: 'wave', food: true, includeRe: /fisch|lachs|forelle|hering|makrele|heilbutt|garnelen|shrimps|thunfisch|kabeljau|seelachs|schlemmerfilet|fischstäbchen|matjes|krabben|muscheln|calamari/i },
-        { id: 'backwaren', label: 'პური, საცხობი და საუზმე', query: 'Backwaren, Aufstriche & Cerealien', searchTerm: 'Brot', lvl0: 'Backwaren, Aufstriche & Cerealien', icon: 'wheat', food: true, includeRe: /brot|brötchen|toast|baguette|ciabatta|croissant|brezel|gebäck|müsli|haferflocken|cornflakes|cerealien|konfitüre|marmelade|fruchtaufstrich|honig|aufstrich|nutella|nuss-nougat|knäckebrot|zwieback/i },
-        { id: 'getraenke', label: 'სასმელები, ყავა და ჩაი', query: 'Getränke & Heißgetränke', searchTerm: 'Kaffee', lvl0: 'Getränke & Heißgetränke', icon: 'cup', food: true, includeRe: /kaffee|espresso|cappuccino|caffè|tee|kakao|wasser|mineralwasser|saft|nektar|smoothie|cola|fanta|sprite|limonade|schorle|eistee|energy|red bull|sirup|getränk/i },
-        { id: 'vorraete', label: 'მარაგი და ბურღულეული', query: 'Vorräte, Back- & Kochzutaten', searchTerm: 'Nudeln', lvl0: 'Vorräte, Back- & Kochzutaten', icon: 'box', food: true, includeRe: /nudeln|pasta|spaghetti|penne|fusilli|reis|mehl|zucker|salz|gewürz|pfeffer|öl|olivenöl|rapsöl|sonnenblumenöl|essig|soße|sauce|pesto|ketchup|senf|mayonnaise|suppe|brühe|konserve|bohnen|linsen|erbsen|mais|passata|backpulver|hefe|knödel/i },
-        { id: 'snacks', label: 'ტკბილეული და სნექები', query: 'Snacks & Süßigkeiten', searchTerm: 'Schokolade', lvl0: 'Snacks & Süßigkeiten', icon: 'star', food: true, includeRe: /schoko|praline|keks|cookie|waffel|riegel|chips|flips|salzstangen|cracker|nüsse|mandel|cashew|erdnuss|bonbon|gummibär|haribo|fruchtgummi|lakritz|kaugummi|popcorn|snack|milka|lindt|ferrero|mars|snickers|twix|hanuta|kinder/i },
-        { id: 'eis', label: 'ნაყინი და დესერტები', query: 'Eis, Kuchen & Desserts', searchTerm: 'Eis', lvl0: 'Eis, Kuchen & Desserts', icon: 'snow', food: true, includeRe: /eis|eiscreme|sorbet|kuchen|torte|muffin|brownie|donut|dessert|mousse|tiramisu|creme|pudding|schnitte/i },
-        { id: 'fertig', label: 'მზა კერძები', query: 'Fertiggerichte', searchTerm: 'Pizza', lvl0: 'Fertiggerichte', icon: 'utensils', food: true, includeRe: /pizza|lasagne|fertiggericht|eintopf|pasta-gericht|tortellini|ravioli|gnocchi|flammkuchen|baguette|frühlingsrolle|burger|pommes|nuggets|suppe/i },
-        { id: 'alkohol', label: 'ალკოჰოლური სასმელები', query: 'Alkoholische Getränke', searchTerm: 'Wein', lvl0: 'Alkoholische Getränke', icon: 'bottle', food: true, includeRe: /bier|pils|weizen|radler|wein|rotwein|weißwein|rosé|sekt|prosecco|champagne|glühwein|vodka|wodka|whisky|whiskey|rum|gin|likör|aperitif|aperol|brandy|cognac|schnaps|spirituose/i },
-        { id: 'bio', label: 'ბიო პროდუქტები', query: 'Bio-Produkte', searchTerm: 'Bio', lvl0: 'Bio-Produkte', icon: 'sprout', food: true, includeRe: /bio|ökologisch|demeter|naturland/i },
-        { id: 'vegan', label: 'ვეგანური პროდუქტები', query: 'Vegane Produkte', searchTerm: 'Vegan', lvl0: 'Vegane Produkte', icon: 'heart', food: true, includeRe: /vegan|pflanzlich|tofu|haferdrink|soja|mandeldrink|veggie/i },
-        { id: 'haushalt', label: 'საოჯახო პროდუქტები', query: 'Haushalt', searchTerm: 'Waschmittel', lvl0: 'Haushalt', icon: 'home', food: false, includeRe: /waschmittel|weichspüler|reiniger|spülmittel|tabs|toilettenpapier|küchentücher|taschentücher|müllbeutel|alufolie|backpapier|frischhaltefolie|schwamm|lappen|kerze|teelicht|batterie|haushalt/i },
-        { id: 'kosmetik', label: 'კოსმეტიკა და მოვლა', query: 'Kosmetik & Pflege', searchTerm: 'Shampoo', lvl0: 'Kosmetik & Pflege', icon: 'sparkle', food: false, includeRe: /shampoo|duschgel|seife|creme|lotion|deo|zahnpasta|zahnbürste|mundspülung|rasier|pflege|serum|maske|handcreme|lippen|bade|kosmetik|parfüm/i },
-        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Tierfutter', searchTerm: 'Tierfutter', lvl0: 'Tierfutter', icon: 'paw', food: false, includeRe: /katze|hund|tierfutter|hundefutter|katzenfutter|leckerli|katzenstreu|vogelfutter/i }
-      ],
-
-      rossmann: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'ernaehrung', label: 'ბიო საკვები და სასმელები', query: 'Milch', searchTerm: 'Milch', lvl0: null, rossUrl: 'https://www.rossmann.de/de/lebensmittel/c/olcat1_4', icon: 'sprout', food: true },
-        { id: 'pflege', label: 'სახისა და ტანის მოვლა', query: 'Duschgel', searchTerm: 'Duschgel', lvl0: null, rossUrl: 'https://www.rossmann.de/de/pflege-und-duft/koerperpflege/c/olcat2_1', icon: 'sparkle', food: false },
-        { id: 'haare', label: 'თმის მოვლა', query: 'Shampoo', searchTerm: 'Shampoo', lvl0: null, rossUrl: 'https://www.rossmann.de/de/pflege-und-duft/haarpflege/c/olcat2_4133009', icon: 'drop', food: false },
-        { id: 'hygiene', label: 'ჰიგიენა და პირის ღრუ', query: 'Zahnpasta', searchTerm: 'Zahnpasta', lvl0: null, rossUrl: 'https://www.rossmann.de/de/gesundheit/zahnpflege/c/olcat2_4272783', icon: 'heart', food: false },
-        { id: 'kosmetik', label: 'მაკიაჟი და პარფიუმერია', query: 'Mascara', searchTerm: 'Mascara', lvl0: null, rossUrl: 'https://www.rossmann.de/de/make-up/c/olcat1_1', icon: 'star', food: false },
-        { id: 'gesundheit', label: 'ვიტამინები და ჯანმრთელობა', query: 'Vitamin', searchTerm: 'Vitamin', lvl0: null, rossUrl: 'https://www.rossmann.de/de/gesundheit/c/olcat1_5', icon: 'leaf', food: false },
-        { id: 'haushalt', label: 'საოჯახო და სარეცხი', query: 'Waschmittel', searchTerm: 'Waschmittel', lvl0: null, rossUrl: 'https://www.rossmann.de/de/haushalt/c/olcat1_3', icon: 'home', food: false },
-        { id: 'baby', label: 'ბავშვი და სათამაშოები', query: 'Windeln', searchTerm: 'Windeln', lvl0: null, rossUrl: 'https://www.rossmann.de/de/baby-und-spielzeug/c/olcat1_2', icon: 'box', food: false },
-        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Katzenfutter', searchTerm: 'Katzenfutter', lvl0: null, rossUrl: 'https://www.rossmann.de/de/tier/c/olcat1_k_5190857', icon: 'paw', food: false }
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'grid', food: false },
+        { id: 'obst', label: 'ხილი და ბოსტნეული', query: 'Obst & Gemüse', searchTerm: 'Kartoffeln', searchTerms: ['Kartoffeln', 'Tomaten', 'Apfel', 'Banane', 'Salat', 'Paprika'], lvl0: 'Obst & Gemüse', icon: 'leaf', food: true, includeRe: /obst|gemüse|apfel|äpfel|banane|birne|traube|erdbeer|himbeer|heidelbeer|blaubeer|orange|mandarine|clementine|zitrone|kiwi|mango|avocado|ananas|melone|tomate|kartoffel|zwiebel|knoblauch|gurke|paprika|karotte|möhre|brokkoli|blumenkohl|spinat|salat|rucola|zucchini|aubergine|champignon|pilze|lauch|porree|kohl|sellerie|radieschen|ingwer|kräuter|petersilie|basilikum/i },
+        { id: 'milch', label: 'რძის პროდუქტები', query: 'Milchprodukte', searchTerm: 'Milch', searchTerms: ['Milch', 'Käse', 'Butter', 'Joghurt', 'Quark', 'Sahne'], lvl0: 'Milchprodukte', icon: 'drop', food: true, includeRe: /milch|vollmilch|h-milch|haferdrink|mandeldrink|sojadrink|pflanzendrink|butter|käse|gouda|emmentaler|mozzarella|frischkäse|feta|camembert|joghurt|quark|sahne|schmand|skyr|kefir|buttermilch|mascarpone|pudding|margarine|rama|cremefine/i },
+        { id: 'fleisch', label: 'ხორცი და ძეხვეული', query: 'Fleisch & Wurst', searchTerm: 'Wurst', searchTerms: ['Wurst', 'Schinken', 'Salami', 'Fleisch', 'Hähnchen', 'Hackfleisch'], lvl0: 'Fleisch & Wurst', icon: 'flame', food: true, includeRe: /fleisch|wurst|hackfleisch|filet|braten|steak|schnitzel|bacon|speck|schinken|salami|hähnchen|huhn|pute|geflügel|ente|schwein|rind|kalb|lamm|aufschnitt|leberwurst|bratwurst|bockwurst|wiener|frikadelle|mett|salsiccia/i },
+        { id: 'fisch', label: 'თევზი და ზღვის პროდუქტები', query: 'Fisch & Meeresfrüchte', searchTerm: 'Lachs', searchTerms: ['Lachs', 'Fisch', 'Thunfisch', 'Garnelen', 'Hering'], lvl0: 'Fisch & Meeresfrüchte', icon: 'wave', food: true, includeRe: /fisch|lachs|forelle|hering|makrele|heilbutt|garnelen|shrimps|thunfisch|kabeljau|seelachs|schlemmerfilet|fischstäbchen|matjes|krabben|muscheln|calamari/i },
+        { id: 'backwaren', label: 'პური, საცხობი და საუზმე', query: 'Backwaren, Aufstriche & Cerealien', searchTerm: 'Brot', searchTerms: ['Brot', 'Toast', 'Brötchen', 'Müsli', 'Honig', 'Marmelade'], lvl0: 'Backwaren, Aufstriche & Cerealien', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/', icon: 'wheat', food: true, includeRe: /brot|brötchen|toast|baguette|ciabatta|croissant|brezel|gebäck|müsli|haferflocken|cornflakes|cerealien|konfitüre|marmelade|fruchtaufstrich|honig|aufstrich|nutella|nuss-nougat|knäckebrot|zwieback/i },
+        { id: 'getraenke', label: 'სასმელები, ყავა და ჩაი', query: 'Getränke & Heißgetränke', searchTerm: 'Kaffee', searchTerms: ['Kaffee', 'Tee', 'Cola', 'Wasser', 'Saft', 'Energy'], lvl0: 'Getränke & Heißgetränke', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Kaffee-Tee/', icon: 'cup', food: true, includeRe: /kaffee|espresso|cappuccino|caffè|tee|kakao|wasser|mineralwasser|saft|nektar|smoothie|cola|fanta|sprite|limonade|schorle|eistee|energy|red bull|sirup|getränk/i },
+        { id: 'vorraete', label: 'მარაგი და ბურღულეული', query: 'Vorräte, Back- & Kochzutaten', searchTerm: 'Nudeln', searchTerms: ['Nudeln', 'Reis', 'Öl', 'Sauce', 'Mehl', 'Suppe'], lvl0: 'Vorräte, Back- & Kochzutaten', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Beilagen/', icon: 'box', food: true, includeRe: /nudeln|pasta|spaghetti|penne|fusilli|reis|mehl|zucker|salz|gewürz|pfeffer|öl|olivenöl|rapsöl|sonnenblumenöl|essig|soße|sauce|pesto|ketchup|senf|mayonnaise|suppe|brühe|konserve|bohnen|linsen|erbsen|mais|passata|backpulver|hefe|knödel/i },
+        { id: 'snacks', label: 'ტკბილეული და სნექები', query: 'Snacks & Süßigkeiten', searchTerm: 'Schokolade', searchTerms: ['Schokolade', 'Kekse', 'Chips', 'Haribo', 'Nüsse', 'Riegel'], lvl0: 'Snacks & Süßigkeiten', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Suess-Salzig/', icon: 'star', food: true, includeRe: /schoko|praline|keks|cookie|waffel|riegel|chips|flips|salzstangen|cracker|nüsse|mandel|cashew|erdnuss|bonbon|gummibär|haribo|fruchtgummi|lakritz|kaugummi|popcorn|snack|milka|lindt|ferrero|mars|snickers|twix|hanuta|kinder/i },
+        { id: 'eis', label: 'ნაყინი და დესერტები', query: 'Eis, Kuchen & Desserts', searchTerm: 'Eis', searchTerms: ['Eis', 'Kuchen', 'Torte', 'Pudding', 'Dessert'], lvl0: 'Eis, Kuchen & Desserts', icon: 'snow', food: true, includeRe: /eis|eiscreme|sorbet|kuchen|torte|muffin|brownie|donut|dessert|mousse|tiramisu|creme|pudding|schnitte/i },
+        { id: 'fertig', label: 'მზა კერძები', query: 'Fertiggerichte', searchTerm: 'Pizza', searchTerms: ['Pizza', 'Lasagne', 'Eintopf', 'Tortellini', 'Pommes'], lvl0: 'Fertiggerichte', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Fertiggerichte/', icon: 'utensils', food: true, includeRe: /pizza|lasagne|fertiggericht|eintopf|pasta-gericht|tortellini|ravioli|gnocchi|flammkuchen|baguette|frühlingsrolle|burger|pommes|nuggets|suppe/i },
+        { id: 'alkohol', label: 'ალკოჰოლური სასმელები', query: 'Alkoholische Getränke', searchTerm: 'Wein', searchTerms: ['Wein', 'Bier', 'Sekt', 'Prosecco', 'Whisky', 'Vodka'], lvl0: 'Alkoholische Getränke', edekaUrl: 'https://www.edeka24.de/Wein-Spirituosen/', icon: 'bottle', food: true, includeRe: /bier|pils|weizen|radler|wein|rotwein|weißwein|rosé|sekt|prosecco|champagne|glühwein|vodka|wodka|whisky|whiskey|rum|gin|likör|aperitif|aperol|brandy|cognac|schnaps|spirituose/i },
+        { id: 'bio', label: 'ბიო პროდუქტები', query: 'Bio-Produkte', searchTerm: 'Bio', searchTerms: ['Bio'], lvl0: 'Bio-Produkte', icon: 'sprout', food: true, includeRe: /bio|ökologisch|demeter|naturland/i },
+        { id: 'vegan', label: 'ვეგანური პროდუქტები', query: 'Vegane Produkte', searchTerm: 'Vegan', searchTerms: ['Vegan'], lvl0: 'Vegane Produkte', icon: 'heart', food: true, includeRe: /vegan|pflanzlich|tofu|haferdrink|soja|mandeldrink|veggie/i },
+        { id: 'haushalt', label: 'საოჯახო პროდუქტები', query: 'Haushalt', searchTerm: 'Waschmittel', searchTerms: ['Waschmittel', 'Reiniger', 'Toilettenpapier', 'Spülmittel', 'Weichspüler'], lvl0: 'Haushalt', edekaUrl: 'https://www.edeka24.de/Haushalt/', icon: 'home', food: false, includeRe: /waschmittel|weichspüler|reiniger|spülmittel|tabs|toilettenpapier|küchentücher|taschentücher|müllbeutel|alufolie|backpapier|frischhaltefolie|schwamm|lappen|kerze|teelicht|batterie|haushalt/i },
+        { id: 'kosmetik', label: 'კოსმეტიკა და მოვლა', query: 'Kosmetik & Pflege', searchTerm: 'Shampoo', searchTerms: ['Shampoo', 'Duschgel', 'Zahnpasta', 'Creme', 'Deo'], lvl0: 'Kosmetik & Pflege', edekaUrl: 'https://www.edeka24.de/Drogerie/', icon: 'sparkle', food: false, includeRe: /shampoo|duschgel|seife|creme|lotion|deo|zahnpasta|zahnbürste|mundspülung|rasier|pflege|serum|maske|handcreme|lippen|bade|kosmetik|parfüm/i },
+        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Tierfutter', searchTerm: 'Tierfutter', searchTerms: ['Katzenfutter', 'Hundefutter', 'Tierfutter'], lvl0: 'Tierfutter', edekaUrl: 'https://www.edeka24.de/Tierbedarf/', icon: 'paw', food: false, includeRe: /katze|hund|tierfutter|hundefutter|katzenfutter|leckerli|katzenstreu|vogelfutter/i }
       ],
 
       drugstore: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'pflege', label: 'სახისა და ტანის მოვლა', query: 'Duschgel', searchTerm: 'Duschgel', lvl0: null, icon: 'sparkle', food: false, includeRe: /creme|lotion|duschgel|dusche|serum|pflege|balsam|öl|peeling|maske|sonnen|body|handcreme|fußcreme|bade/i },
-        { id: 'haare', label: 'თმის მოვლა', query: 'Shampoo', searchTerm: 'Shampoo', lvl0: null, icon: 'drop', food: false, includeRe: /shampoo|spülung|haar|kur|conditioner|haarspray|styling|coloration|tönung|trockenshampoo/i },
-        { id: 'hygiene', label: 'ჰიგიენა და პირის ღრუ', query: 'Zahnpasta', searchTerm: 'Zahnpasta', lvl0: null, icon: 'heart', food: false, includeRe: /zahnpasta|zahncreme|zahnbürste|mundspülung|zahnseide|deo|deodorant|seife|waschgel|rasier|klingen|binden|tampon|taschentuch/i },
-        { id: 'kosmetik', label: 'მაკიაჟი და პარფიუმერია', query: 'Mascara', searchTerm: 'Mascara', lvl0: null, icon: 'star', food: false, includeRe: /mascara|wimpern|lippen|lipstick|gloss|make-up|foundation|puder|rouge|lidschatten|eyeliner|nagellack|parfüm|eau de|duft/i },
-        { id: 'ernaehrung', label: 'ბიო საკვები და სასმელები', query: 'Haferdrink', searchTerm: 'Haferdrink', lvl0: null, icon: 'sprout', food: true, includeRe: /bio|hafer|milch|drink|tee|kaffee|saft|riegel|müsli|nudeln|reis|nüsse|mandel|schokolade|keks|chips|aufstrich|marmelade|konfitüre|honig|öl|suppe|soße|mehl|zucker/i },
-        { id: 'gesundheit', label: 'ვიტამინები და ჯანმრთელობა', query: 'Vitamin', searchTerm: 'Vitamin', lvl0: null, icon: 'leaf', food: false, includeRe: /vitamin|magnesium|zink|eisen|omega|kapsel|tablette|brausetablette|pflaster|nasenspray|husten|tee|protein|elektrolyt/i },
-        { id: 'haushalt', label: 'საოჯახო და სარეცხი', query: 'Waschmittel', searchTerm: 'Waschmittel', lvl0: null, icon: 'home', food: false, includeRe: /waschmittel|weichspüler|reiniger|spülmittel|tabs|toilettenpapier|küchentücher|müllbeutel|entkalker|wc|flecken|duftkerze/i },
-        { id: 'baby', label: 'ბავშვის მოვლა', query: 'Windeln', searchTerm: 'Windeln', lvl0: null, icon: 'box', food: false, includeRe: /windel|baby|feuchttücher|brei|quetschie|schnuller|fläschchen|pampers|babylove|hipp/i },
-        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Katzenfutter', searchTerm: 'Katzenfutter', lvl0: null, icon: 'paw', food: false, includeRe: /katze|hund|futter|leckerli|streu|tier/i }
-      ],
-
-      lidl: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'kaffee_getraenke', label: 'ყავა, ჩაი და სასმელები', query: 'Kaffee', searchTerm: 'Kaffee', lvl0: null, icon: 'cup', food: true, includeRe: /kaffee|espresso|tee|kakao|saft|wasser|cola|energy|getränk|sirup/i },
-        { id: 'alkohol', label: 'ღვინო და ალკოჰოლი', query: 'Wein', searchTerm: 'Wein', lvl0: null, icon: 'bottle', food: true, includeRe: /wein|rotwein|weißwein|rosé|sekt|prosecco|champagne|bier|whisky|rum|gin|vodka|likör/i },
-        { id: 'vorraete', label: 'საკვები და მარაგი', query: 'Olivenöl', searchTerm: 'Olivenöl', lvl0: null, icon: 'box', food: true, includeRe: /nudeln|pasta|reis|öl|olivenöl|soße|pesto|honig|marmelade|konfitüre|müsli|nüsse|schokolade|snack|keks|milch|käse/i },
-        { id: 'kueche', label: 'სამზარეულო და ტექნიკა', query: 'Pfanne', searchTerm: 'Pfanne', lvl0: null, icon: 'utensils', food: false, includeRe: /pfanne|topf|messer|mixer|toaster|wasserkocher|kaffeemaschine|airfryer|heißluft|küche|geschirr|glas|dose|backform/i },
-        { id: 'haushalt', label: 'სახლი და საოჯახო', query: 'Staubsauger', searchTerm: 'Staubsauger', lvl0: null, icon: 'home', food: false, includeRe: /staubsauger|bügel|wäsche|wasch|reiniger|mopp|box|regal|korb|handtuch|bettwäsche|kissen|decke|haushalt/i },
-        { id: 'kleidung', label: 'ტანსაცმელი და ფეხსაცმელი', query: 'Jacke', searchTerm: 'Jacke', lvl0: null, icon: 'star', food: false, includeRe: /shirt|hoodie|pullover|jacke|hose|jeans|socken|schuhe|sneaker|stiefel|pyjama|leggings|kleid|mütze|schal/i },
-        { id: 'werkzeug', label: 'ხელსაწყოები და DIY', query: 'Parkside', searchTerm: 'Parkside', lvl0: null, icon: 'flame', food: false, includeRe: /parkside|akku|bohr|schrauber|säge|werkzeug|schleifer|set|koffer|lampe|led/i },
-        { id: 'tier', label: 'ცხოველებისთვის', query: 'Katzenfutter', searchTerm: 'Katzenfutter', lvl0: null, icon: 'paw', food: false, includeRe: /hund|katze|tier|futter|kratzbaum|leine|bett/i }
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'grid', food: false },
+        { id: 'pflege', label: 'სახისა და ტანის მოვლა', query: 'Duschgel', searchTerm: 'Duschgel', searchTerms: ['Duschgel', 'Gesichtscreme', 'Bodylotion', 'Handcreme', 'Serum', 'Sonnencreme'], lvl0: null, icon: 'sparkle', food: false, includeRe: /creme|lotion|duschgel|dusche|serum|pflege|balsam|öl|peeling|maske|sonnen|body|handcreme|fußcreme|bade/i },
+        { id: 'haare', label: 'თმის მოვლა', query: 'Shampoo', searchTerm: 'Shampoo', searchTerms: ['Shampoo', 'Spülung', 'Haarkur', 'Haarspray', 'Coloration'], lvl0: null, icon: 'drop', food: false, includeRe: /shampoo|spülung|haar|kur|conditioner|haarspray|styling|coloration|tönung|trockenshampoo/i },
+        { id: 'hygiene', label: 'ჰიგიენა და პირის ღრუ', query: 'Zahnpasta', searchTerm: 'Zahnpasta', searchTerms: ['Zahnpasta', 'Deo', 'Seife', 'Zahnbürste', 'Mundspülung', 'Rasierer'], lvl0: null, icon: 'heart', food: false, includeRe: /zahnpasta|zahncreme|zahnbürste|mundspülung|zahnseide|deo|deodorant|seife|waschgel|rasier|klingen|binden|tampon|taschentuch/i },
+        { id: 'kosmetik', label: 'მაკიაჟი და პარფიუმერია', query: 'Mascara', searchTerm: 'Mascara', searchTerms: ['Mascara', 'Lippenstift', 'Parfüm', 'Make-up', 'Nagellack'], lvl0: null, icon: 'star', food: false, includeRe: /mascara|wimpern|lippen|lipstick|gloss|make-up|foundation|puder|rouge|lidschatten|eyeliner|nagellack|parfüm|eau de|duft/i },
+        { id: 'ernaehrung', label: 'ბიო საკვები და სასმელები', query: 'Haferdrink', searchTerm: 'dmBio', searchTerms: ['dmBio', 'Haferdrink', 'Tee', 'Riegel', 'Müsli', 'Nüsse'], lvl0: null, icon: 'sprout', food: true, includeRe: /bio|hafer|milch|drink|tee|kaffee|saft|riegel|müsli|nudeln|reis|nüsse|mandel|schokolade|keks|chips|aufstrich|marmelade|konfitüre|honig|öl|suppe|soße|mehl|zucker/i },
+        { id: 'gesundheit', label: 'ვიტამინები და ჯანმრთელობა', query: 'Vitamin', searchTerm: 'Vitamin', searchTerms: ['Vitamin', 'Magnesium', 'Protein', 'Pflaster', 'Omega'], lvl0: null, icon: 'leaf', food: false, includeRe: /vitamin|magnesium|zink|eisen|omega|kapsel|tablette|brausetablette|pflaster|nasenspray|husten|tee|protein|elektrolyt/i },
+        { id: 'haushalt', label: 'საოჯახო და სარეცხი', query: 'Waschmittel', searchTerm: 'Waschmittel', searchTerms: ['Waschmittel', 'Reiniger', 'Spülmittel', 'Toilettenpapier', 'Weichspüler'], lvl0: null, icon: 'home', food: false, includeRe: /waschmittel|weichspüler|reiniger|spülmittel|tabs|toilettenpapier|küchentücher|müllbeutel|entkalker|wc|flecken|duftkerze/i },
+        { id: 'baby', label: 'ბავშვის მოვლა', query: 'Windeln', searchTerm: 'Windeln', searchTerms: ['Windeln', 'Babynahrung', 'Feuchttücher', 'Milchnahrung'], lvl0: null, icon: 'box', food: false, includeRe: /windel|baby|feuchttücher|brei|quetschie|schnuller|fläschchen|pampers|babylove|hipp|aptamil/i },
+        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Katzenfutter', searchTerm: 'Katzenfutter', searchTerms: ['Katzenfutter', 'Hundefutter', 'Katzenstreu'], lvl0: null, icon: 'paw', food: false, includeRe: /katze|hund|futter|leckerli|streu|tier/i }
       ],
 
       action: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'haushalt', label: 'სახლი და დალაგება', query: 'Reiniger', searchTerm: 'Reiniger', lvl0: null, icon: 'home', food: false, includeRe: /reiniger|wasch|spül|mopp|besen|eimer|schwamm|tuch|beutel|box|korb|wäsche|bürste|duft/i },
-        { id: 'kueche', label: 'სამზარეულო', query: 'Pfanne', searchTerm: 'Pfanne', lvl0: null, icon: 'utensils', food: false, includeRe: /pfanne|topf|glas|becher|tasse|teller|besteck|messer|dose|flasche|schüssel|küche|back/i },
-        { id: 'pflege', label: 'მოვლა და ჰიგიენა', query: 'Shampoo', searchTerm: 'Shampoo', lvl0: null, icon: 'sparkle', food: false, includeRe: /shampoo|duschgel|seife|creme|lotion|maske|zahnpasta|deo|parfüm|hand|pflege|bade/i },
-        { id: 'deko', label: 'დეკორი და განათება', query: 'Kerze', searchTerm: 'Kerze', lvl0: null, icon: 'star', food: false, includeRe: /kerze|teelicht|vase|rahmen|deko|lampe|led|licht|kissen|decke|spiegel|uhr/i },
-        { id: 'buero', label: 'საკანცელარიო და ჰობი', query: 'Papier', searchTerm: 'Papier', lvl0: null, icon: 'box', food: false, includeRe: /papier|stift|marker|farbe|pinsel|kleber|heft|block|ordner|bastel|schere|tape/i },
-        { id: 'technik', label: 'ელექტრონიკა და კაბელები', query: 'Kabel', searchTerm: 'Kabel', lvl0: null, icon: 'flame', food: false, includeRe: /kabel|usb|lade|akku|batterie|powerbank|kopfhörer|lautsprecher|led|adapter|stecker/i },
-        { id: 'snacks', label: 'სნექები და სასმელები', query: 'Schokolade', searchTerm: 'Schokolade', lvl0: null, icon: 'cup', food: true, includeRe: /schokolade|keks|chips|bonbon|riegel|nüsse|kaffee|tee|getränk|energy|wasser|saft|haribo|snack/i },
-        { id: 'tier', label: 'ცხოველებისთვის', query: 'Katze', searchTerm: 'Katze', lvl0: null, icon: 'paw', food: false, includeRe: /katze|hund|tier|futter|snack|spielzeug|napf|leine/i }
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'grid', food: false },
+        { id: 'haushalt', label: 'სახლი და დალაგება', query: 'Reiniger', searchTerm: 'Reiniger', searchTerms: ['Reiniger', 'Waschmittel', 'Aufbewahrungsbox', 'Wäsche'], lvl0: null, icon: 'home', food: false, includeRe: /reiniger|wasch|spül|mopp|besen|eimer|schwamm|tuch|beutel|box|korb|wäsche|bürste|duft/i },
+        { id: 'kueche', label: 'სამზარეულო', query: 'Pfanne', searchTerm: 'Pfanne', searchTerms: ['Pfanne', 'Glas', 'Dose', 'Küche', 'Teller'], lvl0: null, icon: 'utensils', food: false, includeRe: /pfanne|topf|glas|becher|tasse|teller|besteck|messer|dose|flasche|schüssel|küche|back/i },
+        { id: 'pflege', label: 'მოვლა და ჰიგიენა', query: 'Shampoo', searchTerm: 'Shampoo', searchTerms: ['Shampoo', 'Duschgel', 'Creme', 'Seife', 'Zahnpasta'], lvl0: null, icon: 'sparkle', food: false, includeRe: /shampoo|duschgel|seife|creme|lotion|maske|zahnpasta|deo|parfüm|hand|pflege|bade/i },
+        { id: 'deko', label: 'დეკორი და განათება', query: 'Kerze', searchTerm: 'Kerze', searchTerms: ['Kerze', 'Lampe', 'Kissen', 'Deko', 'Rahmen'], lvl0: null, icon: 'star', food: false, includeRe: /kerze|teelicht|vase|rahmen|deko|lampe|led|licht|kissen|decke|spiegel|uhr/i },
+        { id: 'buero', label: 'საკანცელარიო და ჰობი', query: 'Papier', searchTerm: 'Papier', searchTerms: ['Papier', 'Stift', 'Bastel', 'Farbe', 'Block'], lvl0: null, icon: 'box', food: false, includeRe: /papier|stift|marker|farbe|pinsel|kleber|heft|block|ordner|bastel|schere|tape/i },
+        { id: 'technik', label: 'ელექტრონიკა და კაბელები', query: 'Kabel', searchTerm: 'Kabel', searchTerms: ['Kabel', 'USB', 'Batterie', 'LED', 'Powerbank'], lvl0: null, icon: 'flame', food: false, includeRe: /kabel|usb|lade|akku|batterie|powerbank|kopfhörer|lautsprecher|led|adapter|stecker/i },
+        { id: 'snacks', label: 'სნექები და სასმელები', query: 'Schokolade', searchTerm: 'Schokolade', searchTerms: ['Schokolade', 'Kekse', 'Chips', 'Haribo', 'Kaffee'], lvl0: null, icon: 'cup', food: true, includeRe: /schokolade|keks|chips|bonbon|riegel|nüsse|kaffee|tee|getränk|energy|wasser|saft|haribo|snack/i },
+        { id: 'tier', label: 'ცხოველებისთვის', query: 'Katze', searchTerm: 'Katze', searchTerms: ['Katze', 'Hund', 'Tier'], lvl0: null, icon: 'paw', food: false, includeRe: /katze|hund|tier|futter|snack|spielzeug|napf|leine/i }
       ],
 
       norma: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'grid', food: false },
         { id: 'lebensmittel', label: 'საკვები და მარაგი', query: '', searchTerm: 'Lebensmittel', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'box', food: true },
         { id: 'kaffee_tee', label: 'ყავა, ჩაი და ტკბილეული', query: 'Kaffee', searchTerm: 'Kaffee', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'cup', food: true, includeRe: /kaffee|espresso|cappuccino|tee|kakao|schoko|keks|praline|bonbon|süß|snack|riegel|honig|marmelade/i },
         { id: 'wein_alkohol', label: 'ღვინო და ალკოჰოლი', query: 'Wein', searchTerm: 'Wein', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'bottle', food: true, includeRe: /wein|rotwein|weißwein|rosé|sekt|prosecco|champagne|bier|whisky|rum|gin|vodka|likör|glühwein/i },
@@ -3719,7 +3694,7 @@
       ],
 
       mixmarkt: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'grid', food: false },
         { id: 'milch', label: 'რძე, ყველი და კვერცხი', query: 'Milch', searchTerm: 'Milch', lvl0: 'Milch, Käse & Eier', mixUrl: 'https://www.mixmarkt-express.eu/milch-kaese-und-eier', icon: 'drop', food: true },
         { id: 'fleisch', label: 'ხორცი და ძეხვეული', query: 'Wurst', searchTerm: 'Wurst', lvl0: 'Fleisch & Wurstwaren', mixUrl: 'https://www.mixmarkt-express.eu/fleisch-und-wurstwaren', icon: 'flame', food: true },
         { id: 'fisch', label: 'თევზი და ზღვის პროდუქტები', query: 'Fisch', searchTerm: 'Fisch', lvl0: 'Fisch & Meeresfrüchte', mixUrl: 'https://www.mixmarkt-express.eu/fisch-und-meeresfruechte', icon: 'wave', food: true },
@@ -3732,32 +3707,17 @@
         { id: 'vorraete', label: 'ზეთი, ბურღულეული და სუნელები', query: 'Öl', searchTerm: 'Öl', lvl0: 'Öl, Getreide & Gewürze', mixUrl: 'https://www.mixmarkt-express.eu/oel-getreide-und-gewuerze', icon: 'sprout', food: true },
         { id: 'tiefkuehl', label: 'გაყინული პროდუქტები', query: 'Pelmeni', searchTerm: 'Pelmeni', lvl0: 'Tiefkühl', mixUrl: 'https://www.mixmarkt-express.eu/tiefkuehl', icon: 'snow', food: true },
         { id: 'sonstiges', label: 'საოჯახო და სხვა', query: 'Haushalt', searchTerm: 'Haushalt', lvl0: 'Sonstiges', mixUrl: 'https://www.mixmarkt-express.eu/sonstiges', icon: 'home', food: false }
-      ],
-
-      edeka: [
-        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
-        { id: 'kaffee_tee', label: 'ყავა, ჩაი და კაკაო', query: 'Kaffee', searchTerm: 'Kaffee', lvl0: 'Kaffee & Tee', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Kaffee-Tee/', icon: 'cup', food: true },
-        { id: 'vorraete', label: 'მაკარონი, ბრინჯი და მარაგი', query: 'Nudeln', searchTerm: 'Nudeln', lvl0: 'Beilagen & Vorräte', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Beilagen/', icon: 'box', food: true },
-        { id: 'snacks', label: 'ტკბილეული და სნექები', query: 'Schokolade', searchTerm: 'Schokolade', lvl0: 'Süß & Salzig', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Suess-Salzig/', icon: 'star', food: true },
-        { id: 'getraenke', label: 'სასმელები და წვენები', query: 'Getränke', searchTerm: 'Saft', lvl0: 'Getränke', edekaUrl: 'https://www.edeka24.de/Getraenke/', icon: 'drop', food: true },
-        { id: 'fruehstueck', label: 'საუზმე, ჯემი და მიუსლი', query: 'Müsli', searchTerm: 'Müsli', lvl0: 'Frühstück', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/', icon: 'wheat', food: true },
-        { id: 'saucen', label: 'სოუსები, ზეთი და სუნელები', query: 'Sauce', searchTerm: 'Olivenöl', lvl0: 'Saucen & Gewürze', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Ketchup-Senf-Saucen/', icon: 'utensils', food: true },
-        { id: 'konserven', label: 'კონსერვები და მზა კერძები', query: 'Suppe', searchTerm: 'Suppe', lvl0: 'Fertiggerichte', edekaUrl: 'https://www.edeka24.de/Lebensmittel/Fertiggerichte/', icon: 'flame', food: true },
-        { id: 'alkohol', label: 'ღვინო და ალკოჰოლი', query: 'Wein', searchTerm: 'Wein', lvl0: 'Wein & Spirituosen', edekaUrl: 'https://www.edeka24.de/Wein-Spirituosen/', icon: 'bottle', food: true },
-        { id: 'drogerie', label: 'დროგერია და ჰიგიენა', query: 'Shampoo', searchTerm: 'Shampoo', lvl0: 'Drogerie', edekaUrl: 'https://www.edeka24.de/Drogerie/', icon: 'sparkle', food: false },
-        { id: 'haushalt', label: 'საოჯახო პროდუქტები', query: 'Waschmittel', searchTerm: 'Waschmittel', lvl0: 'Haushalt', edekaUrl: 'https://www.edeka24.de/Haushalt/', icon: 'home', food: false },
-        { id: 'tier', label: 'ცხოველთა საკვები', query: 'Tierfutter', searchTerm: 'Katzenfutter', lvl0: 'Tierbedarf', edekaUrl: 'https://www.edeka24.de/Tierbedarf/', icon: 'paw', food: false }
       ]
     };
 
     CATEGORY_PROFILES.offers_supermarket = [
       ...CATEGORY_PROFILES.supermarket,
-      { id: 'other_offers', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', lvl0: null, icon: 'tag', food: false, isCatchAll: true }
+      { id: 'other_offers', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'tag', food: false, isCatchAll: true }
     ];
 
     CATEGORY_PROFILES.drugstore_offers = [
       ...CATEGORY_PROFILES.drugstore,
-      { id: 'other_drugstore', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', lvl0: null, icon: 'tag', food: false, isCatchAll: true }
+      { id: 'other_drugstore', label: 'სხვა აქციები და პროდუქტები', query: '', searchTerm: '', searchTerms: [], lvl0: null, icon: 'tag', food: false, isCatchAll: true }
     ];
 
     function getCategoriesForCurrentContext() {
@@ -4372,9 +4332,20 @@
       throw lastErr || new Error('dm API unavailable');
     }
 
-    async function fetchTextWithProxies(targetUrl, validatorFn = null) {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchTextWithProxies(targetUrl, validatorFn = null, opts = {}) {
+      const timeoutMs = opts.timeoutMs || 8000;
       const candidates = [];
-      if (DM_CUSTOM_PROXY) {
+      if (DM_CUSTOM_PROXY && !opts.skipAppsScript) {
         candidates.push(`${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(targetUrl)}`);
       }
       candidates.push(
@@ -4385,12 +4356,11 @@
       let lastErr = null;
       for (const candidate of candidates) {
         try {
-          const resp = await fetch(candidate);
+          const resp = await fetchWithTimeout(candidate, {}, timeoutMs);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const text = await resp.text();
           if (!text || text.length < 40) throw new Error('Empty response');
           const trimmed = text.trim();
-          // Skip Apps Script JSON error envelopes like {"error":"..."}
           if (trimmed.startsWith('{"error"') || trimmed.startsWith('{"status":"error"')) {
             throw new Error(trimmed.slice(0, 120));
           }
@@ -4437,6 +4407,7 @@
       CLIENT_KEY: 'WU/RH+PMGDi+gkZer3WbMelt6zcYHSTytNB7VpTia90=',
       ZIP_CODE: '09111',
       _storeCache: new Map(),
+      _storePromises: new Map(),
       _queryCache: new Map(),
 
       STORE_CONFIG: {
@@ -4449,16 +4420,37 @@
         penny: { matchRe: /penny/i, slug: 'penny' }
       },
 
+      SEEDS_BY_STORE: {
+        rossmann: [
+          'Rossmann', 'Isana', 'Nivea', 'Garnier', 'L\'Oreal', 'Dove', 'Fa', 'Rexona', 'Axe',
+          'Shampoo', 'Duschgel', 'Zahnpasta', 'Oral-B', 'Elmex', 'Deo', 'Seife', 'Creme', 'Lotion',
+          'Waschmittel', 'Persil', 'Ariel', 'Lenor', 'Somat', 'Reiniger', 'Toilettenpapier',
+          'Pampers', 'Windeln', 'Hipp', 'Babydream', 'Parfüm', 'Mascara', 'Enerbio',
+          'Katzenfutter', 'Hundefutter', 'Vitamin', 'Tee', 'Schokolade', 'Kaffee'
+        ],
+        default: [
+          'Milch', 'Käse', 'Butter', 'Joghurt', 'Quark', 'Sahne',
+          'Wurst', 'Schinken', 'Salami', 'Fleisch', 'Hähnchen', 'Fisch', 'Lachs',
+          'Brot', 'Brötchen', 'Toast', 'Müsli', 'Honig',
+          'Kaffee', 'Tee', 'Cola', 'Wasser', 'Saft', 'Energy',
+          'Bier', 'Wein', 'Sekt', 'Vodka', 'Whisky',
+          'Schokolade', 'Kekse', 'Chips', 'Haribo', 'Nüsse', 'Eis', 'Kuchen',
+          'Nudeln', 'Reis', 'Öl', 'Sauce', 'Pizza', 'Suppe',
+          'Apfel', 'Banane', 'Tomaten', 'Kartoffeln', 'Paprika', 'Salat',
+          'Waschmittel', 'Reiniger', 'Toilettenpapier', 'Shampoo', 'Duschgel', 'Zahnpasta', 'Katzenfutter'
+        ]
+      },
+
       async _fetchJson(targetUrl) {
         try {
-          const resp = await fetch(targetUrl, {
+          const resp = await fetchWithTimeout(targetUrl, {
             method: 'GET',
             headers: {
               'x-apikey': this.API_KEY,
               'x-clientkey': this.CLIENT_KEY,
               'Accept': 'application/json'
             }
-          });
+          }, 8000);
           if (resp.ok) {
             const data = await resp.json();
             if (data && (Array.isArray(data.results) || Array.isArray(data.offers) || Array.isArray(data))) {
@@ -4469,7 +4461,7 @@
 
         if (DM_CUSTOM_PROXY) {
           const proxyUrl = `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=json&url=${encodeURIComponent(targetUrl)}`;
-          const resp = await fetch(proxyUrl);
+          const resp = await fetchWithTimeout(proxyUrl, {}, 9000);
           if (resp.ok) {
             const text = await resp.text();
             if (text && !text.trim().startsWith('{"error"')) {
@@ -4581,35 +4573,7 @@
         return parsed;
       },
 
-      async _fetchRetailerPageFallback(storeId) {
-        const cfg = this.STORE_CONFIG[storeId];
-        if (!cfg || !cfg.slug) return [];
-        try {
-          const url = `https://www.marktguru.de/r/${cfg.slug}`;
-          const html = await fetchTextWithProxies(url, t => t.includes('marktguru') || t.includes('application/ld+json'));
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const items = [];
-          const seen = new Set();
-          extractJsonLdProducts(doc).forEach((jp, idx) => {
-            const offer = Array.isArray(jp.offers) ? jp.offers[0] : (jp.offers || {});
-            const p = this._normalizeOffer({
-              id: `ssr_${storeId}_${idx}`,
-              title: jp.name,
-              brand: jp.brand?.name || jp.brand || '',
-              description: jp.description || '',
-              price: offer.price,
-              imageUrl: Array.isArray(jp.image) ? jp.image[0] : (jp.image || ''),
-              externalUrl: offer.url || jp.url || url
-            }, storeId, idx, true);
-            if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); items.push(p); }
-          });
-          return items;
-        } catch (e) {
-          return [];
-        }
-      },
-
-      async searchStore(storeId, query, limit = 250) {
+      async searchStore(storeId, query, limit = 500) {
         const cfg = this.STORE_CONFIG[storeId];
         const q = (query || '').trim();
         if (!cfg || !q) return this.loadStoreOffers(storeId);
@@ -4619,16 +4583,20 @@
         const cached = this._queryCache.get(cacheKey);
         if (cached && (now - cached.at) < 10 * 60 * 1000) return cached.items;
 
-        const safeLimit = Math.max(limit, 250);
-        const url = `https://api.marktguru.de/api/v1/offers/search?as=web&limit=${safeLimit}&offset=0&q=${encodeURIComponent(q)}&zipCode=${this.ZIP_CODE}`;
-        const data = await this._fetchJson(url);
-        const rawList = Array.isArray(data?.results) ? data.results : (Array.isArray(data?.offers) ? data.offers : []);
-
+        const safeLimit = Math.max(limit, 400);
         const byKey = new Map();
-        rawList.forEach((raw, idx) => {
-          const p = this._normalizeOffer(raw, storeId, idx, false);
-          if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p);
-        });
+
+        // Fetch first page (up to 400-500 offers across retailers), and page 2 if saturated
+        for (const offset of [0, safeLimit]) {
+          const url = `https://api.marktguru.de/api/v1/offers/search?as=web&limit=${safeLimit}&offset=${offset}&q=${encodeURIComponent(q)}&zipCode=${this.ZIP_CODE}`;
+          const data = await this._fetchJson(url);
+          const rawList = Array.isArray(data?.results) ? data.results : (Array.isArray(data?.offers) ? data.offers : []);
+          rawList.forEach((raw, idx) => {
+            const p = this._normalizeOffer(raw, storeId, offset + idx, false);
+            if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p);
+          });
+          if (rawList.length < safeLimit) break;
+        }
 
         const items = Array.from(byKey.values());
         this._queryCache.set(cacheKey, { items, at: now });
@@ -4645,24 +4613,37 @@
           return cached.items;
         }
 
-        const seeds = storeId === 'rossmann'
-          ? ['Rossmann', 'Nivea', 'Isana', 'Shampoo', 'Duschgel', 'Zahnpasta', 'Deo', 'Waschmittel', 'Persil', 'Creme', 'Parfüm', 'Pampers', 'Oral-B', 'Garnier', 'Katzenfutter', 'Vitamin']
-          : ['Milch', 'Käse', 'Butter', 'Wurst', 'Fleisch', 'Kaffee', 'Schokolade', 'Brot', 'Apfel', 'Tomaten', 'Nudeln', 'Bier', 'Wein', 'Cola', 'Waschmittel', 'Shampoo'];
+        if (this._storePromises.has(storeId)) {
+          return this._storePromises.get(storeId);
+        }
 
-        const settled = await Promise.allSettled([
-          ...seeds.map(term => this.searchStore(storeId, term, 250)),
-          this._fetchRetailerPageFallback(storeId)
-        ]);
+        const task = (async () => {
+          const seeds = this.SEEDS_BY_STORE[storeId] || this.SEEDS_BY_STORE.default;
+          const byKey = new Map();
+          const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
 
-        const byKey = new Map();
-        settled.forEach(s => {
-          if (s.status !== 'fulfilled') return;
-          (s.value || []).forEach(p => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); });
-        });
+          // Run in controlled batches of 10 so browser connection pool stays fast & reliable
+          for (let i = 0; i < seeds.length; i += 10) {
+            const batch = seeds.slice(i, i + 10);
+            const settled = await Promise.allSettled(
+              batch.map(term => this.searchStore(storeId, term, 400))
+            );
+            settled.forEach(s => {
+              if (s.status === 'fulfilled') (s.value || []).forEach(add);
+            });
+          }
 
-        const list = Array.from(byKey.values());
-        if (list.length > 0) this._storeCache.set(storeId, { items: list, at: now });
-        return list;
+          const list = Array.from(byKey.values());
+          if (list.length > 0) this._storeCache.set(storeId, { items: list, at: Date.now() });
+          return list;
+        })();
+
+        this._storePromises.set(storeId, task);
+        try {
+          return await task;
+        } finally {
+          this._storePromises.delete(storeId);
+        }
       }
     };
 
@@ -4955,7 +4936,7 @@
 
     const STORE_ADAPTERS = {
       aldi_nord: {
-        async search(query, page = 0, hitsPerPage = 150) {
+        async search(query, page = 0, hitsPerPage = 100) {
           const data = await algoliaMultiQuery([{
             indexName: ALGOLIA.indexName,
             query,
@@ -4968,14 +4949,32 @@
             nbPages: res.nbPages || 1
           };
         },
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
+          // Use exact Algolia hierarchicalCategories.lvl0 facet filter for 100% complete category coverage
+          if (cat.lvl0) {
+            const req = {
+              indexName: ALGOLIA.indexName,
+              query: '',
+              facetFilters: [[`hierarchicalCategories.lvl0:${cat.lvl0}`]],
+              hitsPerPage: 100,
+              page
+            };
+            const data = await algoliaMultiQuery([req]);
+            const res = data?.results?.[0] || {};
+            const hits = (res.hits || []).map(parseAldiNordProduct);
+            if (hits.length > 0 || page > 0) {
+              return { items: hits, hasMore: (page + 1) < (res.nbPages || 1) };
+            }
+          }
           const data = await algoliaMultiQuery([{
             indexName: ALGOLIA.indexName,
             query: cat.query || cat.searchTerm || '',
-            hitsPerPage: 160
+            hitsPerPage: 100,
+            page
           }]);
-          const hits = (data?.results?.[0]?.hits || []).map(parseAldiNordProduct);
-          return strictFilterCategoryItems(hits, cat);
+          const res = data?.results?.[0] || {};
+          const hits = strictFilterCategoryItems((res.hits || []).map(parseAldiNordProduct), cat);
+          return { items: hits, hasMore: (page + 1) < (res.nbPages || 1) && page < 5 };
         },
         async fetchPromos() {
           const data = await algoliaMultiQuery([
@@ -5014,27 +5013,46 @@
       },
 
       dm: {
-        async search(query, page = 0, hitsPerPage = 30) {
+        async search(query, page = 0, hitsPerPage = 60) {
           const q = query.trim() || 'dmBio';
           const data = await fetchDmSearchJson({
             query: q,
             currentPage: page,
-            pageSize: hitsPerPage
+            pageSize: Math.min(60, Math.max(30, hitsPerPage))
           });
           return {
             items: (data.products || []).map(parseDmProduct),
             nbPages: data.totalPages || 1
           };
         },
-        async fetchCategory(cat) {
-          const q = cat.searchTerm || cat.query || '';
-          if (!q) return [];
-          const data = await fetchDmSearchJson({
-            query: q,
-            currentPage: 0,
-            pageSize: 30
-          });
-          return strictFilterCategoryItems((data.products || []).map(parseDmProduct), cat);
+        async fetchCategory(cat, page = 0) {
+          // Paginate across ALL searchTerms of the category (2 pages x 60 items per term = hundreds per category!)
+          const terms = Array.isArray(cat.searchTerms) && cat.searchTerms.length > 0
+            ? cat.searchTerms
+            : [cat.searchTerm || cat.query || ''].filter(Boolean);
+          if (terms.length === 0) return { items: [], hasMore: false };
+
+          const pagesPerTerm = 3;
+          const totalVirtualPages = terms.length * pagesPerTerm;
+          if (page >= totalVirtualPages) return { items: [], hasMore: false };
+
+          const termIdx = Math.floor(page / pagesPerTerm);
+          const subPage = page % pagesPerTerm;
+          const term = terms[termIdx];
+
+          try {
+            const data = await fetchDmSearchJson({
+              query: term,
+              currentPage: subPage,
+              pageSize: 60
+            });
+            const items = strictFilterCategoryItems((data.products || []).map(parseDmProduct), cat);
+            const termHasMore = (subPage + 1) < Math.min(pagesPerTerm, data.totalPages || 1);
+            const hasMore = termHasMore || (termIdx + 1) < terms.length;
+            return { items, hasMore };
+          } catch (e) {
+            return { items: [], hasMore: (termIdx + 1) < terms.length };
+          }
         },
         async fetchPromos() {
           const data = await fetchDmSearchJson({
@@ -5066,11 +5084,11 @@
       lidl: {
         _leafletCache: null,
         _leafletCacheAt: 0,
+        _leafletPromise: null,
 
         async _fetchSchwarzJson(url) {
-          // endpoints.leaflets.schwarz is CORS-open (Access-Control-Allow-Origin: *)
           try {
-            const resp = await fetch(url);
+            const resp = await fetchWithTimeout(url, {}, 7500);
             if (resp.ok) {
               const data = await resp.json();
               if (data && typeof data === 'object') return data;
@@ -5157,77 +5175,88 @@
           if (this._leafletCache && this._leafletCache.length > 0 && (now - this._leafletCacheAt) < 10 * 60 * 1000) {
             return this._leafletCache;
           }
+          if (this._leafletPromise) return this._leafletPromise;
 
-          const byKey = new Map();
-          const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
+          this._leafletPromise = (async () => {
+            const byKey = new Map();
+            const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
 
-          // 1. Official Schwarz Leaflets v4 Flipbook API (Lidl DE Prospekte)
-          try {
-            const overview = await this._fetchSchwarzJson('https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/de-DE');
-            const flyers = [];
-            const collectFlyers = (node) => {
-              if (!node || typeof node !== 'object') return;
-              if (Array.isArray(node)) { node.forEach(collectFlyers); return; }
-              if (Array.isArray(node.flyers)) node.flyers.forEach(f => flyers.push(f));
-              if (Array.isArray(node.subcategories)) node.subcategories.forEach(collectFlyers);
-              if (Array.isArray(node.categories)) node.categories.forEach(collectFlyers);
-            };
-            collectFlyers(overview);
-
-            const picked = flyers
-              .filter(f => f && (f.flyerJson || f.flyerIdentifier || f.flyerUrlAbsolute))
-              .sort((a, b) => {
-                const aScore = /aktionsprospekt|filiale|woche|angebote/i.test(`${a.name} ${a.title} ${a.flyerUrlAbsolute}`) ? 0 : 1;
-                const bScore = /aktionsprospekt|filiale|woche|angebote/i.test(`${b.name} ${b.title} ${b.flyerUrlAbsolute}`) ? 0 : 1;
-                return aScore - bScore;
-              })
-              .slice(0, 3);
-
-            const flyerResults = await Promise.allSettled(picked.map(async (fl) => {
-              let fUrl = fl.flyerJson || '';
-              if (!fUrl) {
-                const slug = fl.flyerIdentifier || String(fl.flyerUrlAbsolute || '').split('/').filter(Boolean).pop();
-                if (!slug) return [];
-                fUrl = `https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=${encodeURIComponent(slug)}&region_id=0&region_code=0`;
-              }
-              const detail = await this._fetchSchwarzJson(fUrl);
-              const fObj = detail?.flyer || detail || {};
-              const out = [];
-
-              const rawProducts = fObj.products;
-              if (Array.isArray(rawProducts)) {
-                rawProducts.forEach((rp, idx) => { const p = this._normalizeLeafletProduct(rp, fObj, idx); if (p) out.push(p); });
-              } else if (rawProducts && typeof rawProducts === 'object') {
-                Object.values(rawProducts).forEach((rp, idx) => { const p = this._normalizeLeafletProduct(rp, fObj, idx); if (p) out.push(p); });
-              }
-
-              if (Array.isArray(fObj.pages)) {
-                fObj.pages.forEach((pg, pIdx) => {
-                  const list = [...(pg.products || []), ...(pg.hotspots || []), ...(pg.offers || [])];
-                  list.forEach((rp, rIdx) => {
-                    const p = this._normalizeLeafletProduct(rp?.product || rp, fObj, pIdx * 100 + rIdx);
-                    if (p) out.push(p);
+            // 1. Official Schwarz Leaflets v4 Flipbook API — ALL active leaflets (up to 10)
+            try {
+              const overview = await this._fetchSchwarzJson('https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl/de-DE');
+              const flyers = [];
+              const seenFlyerKeys = new Set();
+              const collectFlyers = (node) => {
+                if (!node || typeof node !== 'object') return;
+                if (Array.isArray(node)) { node.forEach(collectFlyers); return; }
+                if (Array.isArray(node.flyers)) {
+                  node.flyers.forEach(f => {
+                    const fk = f?.flyerIdentifier || f?.flyerJson || f?.flyerUrlAbsolute;
+                    if (fk && !seenFlyerKeys.has(fk)) { seenFlyerKeys.add(fk); flyers.push(f); }
                   });
-                });
-              }
-              return out;
-            }));
+                }
+                if (Array.isArray(node.subcategories)) node.subcategories.forEach(collectFlyers);
+                if (Array.isArray(node.categories)) node.categories.forEach(collectFlyers);
+              };
+              collectFlyers(overview);
 
-            flyerResults.forEach(r => { if (r.status === 'fulfilled') (r.value || []).forEach(add); });
-          } catch (e) {}
+              const picked = flyers
+                .sort((a, b) => {
+                  const aScore = /aktionsprospekt|filiale|woche|angebote/i.test(`${a.name} ${a.title} ${a.flyerUrlAbsolute}`) ? 0 : 1;
+                  const bScore = /aktionsprospekt|filiale|woche|angebote/i.test(`${b.name} ${b.title} ${b.flyerUrlAbsolute}`) ? 0 : 1;
+                  return aScore - bScore;
+                })
+                .slice(0, 10);
 
-          // 2. Marktguru Live Lidl Prospekt/Filiale Offers (guaranteed real photos + prices + dates)
-          try {
-            const mgItems = await MARKTGURU_BRIDGE.loadStoreOffers('lidl');
-            mgItems.forEach(add);
-          } catch (e) {}
+              const flyerResults = await Promise.allSettled(picked.map(async (fl) => {
+                let fUrl = fl.flyerJson || '';
+                if (!fUrl) {
+                  const slug = fl.flyerIdentifier || String(fl.flyerUrlAbsolute || '').split('/').filter(Boolean).pop();
+                  if (!slug) return [];
+                  fUrl = `https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=${encodeURIComponent(slug)}&region_id=0&region_code=0`;
+                }
+                const detail = await this._fetchSchwarzJson(fUrl);
+                const fObj = detail?.flyer || detail || {};
+                const out = [];
 
-          const list = Array.from(byKey.values());
-          if (list.length > 0) {
-            this._leafletCache = list;
-            this._leafletCacheAt = now;
-          }
-          return list;
+                const rawProducts = fObj.products;
+                if (Array.isArray(rawProducts)) {
+                  rawProducts.forEach((rp, idx) => { const p = this._normalizeLeafletProduct(rp, fObj, idx); if (p) out.push(p); });
+                } else if (rawProducts && typeof rawProducts === 'object') {
+                  Object.values(rawProducts).forEach((rp, idx) => { const p = this._normalizeLeafletProduct(rp, fObj, idx); if (p) out.push(p); });
+                }
+
+                if (Array.isArray(fObj.pages)) {
+                  fObj.pages.forEach((pg, pIdx) => {
+                    const list = [...(pg.products || []), ...(pg.hotspots || []), ...(pg.offers || [])];
+                    list.forEach((rp, rIdx) => {
+                      const p = this._normalizeLeafletProduct(rp?.product || rp, fObj, pIdx * 100 + rIdx);
+                      if (p) out.push(p);
+                    });
+                  });
+                }
+                return out;
+              }));
+
+              flyerResults.forEach(r => { if (r.status === 'fulfilled') (r.value || []).forEach(add); });
+            } catch (e) {}
+
+            // 2. Marktguru Live Lidl Prospekt/Filiale Offers
+            try {
+              const mgItems = await MARKTGURU_BRIDGE.loadStoreOffers('lidl');
+              mgItems.forEach(add);
+            } catch (e) {}
+
+            const list = Array.from(byKey.values());
+            if (list.length > 0) {
+              this._leafletCache = list;
+              this._leafletCacheAt = Date.now();
+            }
+            return list;
+          })();
+
+          try { return await this._leafletPromise; }
+          finally { this._leafletPromise = null; }
         },
 
         _parseGridData(d, idx, fallbackUrl = 'https://www.lidl.de/') {
@@ -5295,7 +5324,7 @@
           return parsed;
         },
 
-        async _fetchLidlApi(q, page = 0, hitsPerPage = 40) {
+        async _fetchLidlApi(q, page = 0, hitsPerPage = 48) {
           const offset = Math.max(0, Number(page)) * hitsPerPage;
           const apiUrl = `https://www.lidl.de/q/api/search?q=${encodeURIComponent(q)}&fetchsize=${hitsPerPage}&offset=${offset}&locale=de_DE&assortment=DE&version=2.1.0&idsOnly=false&productsOnly=true`;
           const raw = await fetchTextWithProxies(apiUrl, t => t.trim().startsWith('{') && t.includes('"items"'));
@@ -5308,7 +5337,7 @@
           return { items, nbPages: Math.max(1, Math.ceil(total / hitsPerPage)) };
         },
 
-        async _fetchLidlHtml(q, page = 0, hitsPerPage = 40) {
+        async _fetchLidlHtml(q, page = 0, hitsPerPage = 48) {
           const lidlUrl = `https://www.lidl.de/q/search?q=${encodeURIComponent(q)}&page=${page + 1}`;
           const html = await fetchTextWithProxies(lidlUrl, t => t.includes('data-grid-data'));
           const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -5317,10 +5346,10 @@
             try { return this._parseGridData(JSON.parse(el.getAttribute('data-grid-data') || '{}'), idx, lidlUrl); }
             catch (e) { return null; }
           }).filter(Boolean);
-          return { items, nbPages: items.length > 0 ? 3 : 1 };
+          return { items, nbPages: items.length > 0 ? 4 : 1 };
         },
 
-        async _queryOnlineShop(q, page = 0, hitsPerPage = 40) {
+        async _queryOnlineShop(q, page = 0, hitsPerPage = 48) {
           try {
             const res = await this._fetchLidlApi(q, page, hitsPerPage);
             if (res.items.length > 0) return res;
@@ -5334,7 +5363,7 @@
           const wantFood = !q || detectProductDomain(q) === 'food_drink';
 
           const tasks = [
-            page === 0 ? MARKTGURU_BRIDGE.searchStore('lidl', q || 'Milch', 50) : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('lidl', q || 'Milch', 500) : Promise.resolve([]),
             page === 0 ? this._loadLeafletOffers().then(all => all.filter(p => !ql || `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(ql))) : Promise.resolve([]),
             this._queryOnlineShop(q || 'Kaffee', page, hitsPerPage)
           ];
@@ -5372,30 +5401,42 @@
           return { items: merged, nbPages };
         },
 
-        async fetchCategory(cat) {
-          const leafletAll = await this._loadLeafletOffers().catch(() => []);
-          const leafletMatches = strictFilterCategoryItems(leafletAll, cat);
-          if (leafletMatches.length >= 4 || cat.isCatchAll) return leafletMatches;
-
-          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'Kaffee';
-          const [mgRes, onlineRes] = await Promise.allSettled([
-            MARKTGURU_BRIDGE.searchStore('lidl', q, 40),
-            this._queryOnlineShop(q, 0, 40).then(r => r.items)
-          ]);
-
+        async fetchCategory(cat, page = 0) {
           const seen = new Set();
           const combined = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); combined.push(p); } };
-          leafletMatches.forEach(add);
-          if (mgRes.status === 'fulfilled') strictFilterCategoryItems(mgRes.value || [], cat).forEach(add);
-          if (onlineRes.status === 'fulfilled') strictFilterCategoryItems(onlineRes.value || [], cat).forEach(add);
-          return combined;
+
+          if (cat.isCatchAll) {
+            if (page > 0) return { items: [], hasMore: false };
+            const leafletAll = await this._loadLeafletOffers().catch(() => []);
+            leafletAll.forEach(add);
+            return { items: combined, hasMore: false };
+          }
+
+          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'Kaffee';
+          const tasks = [
+            page === 0 ? this._loadLeafletOffers().then(arr => strictFilterCategoryItems(arr, cat)) : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('lidl', q, 500).then(arr => strictFilterCategoryItems(arr, cat)) : Promise.resolve([]),
+            this._queryOnlineShop(q, page, 48)
+          ];
+
+          const [lfRes, mgRes, onlineRes] = await Promise.allSettled(tasks);
+          if (lfRes.status === 'fulfilled') (lfRes.value || []).forEach(add);
+          if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
+
+          let onlineHasMore = false;
+          if (onlineRes.status === 'fulfilled') {
+            strictFilterCategoryItems(onlineRes.value.items || [], cat).forEach(add);
+            onlineHasMore = (page + 1) < Math.min(4, onlineRes.value.nbPages || 1);
+          }
+
+          return { items: combined, hasMore: onlineHasMore };
         },
 
         async fetchPromos() {
           const [lfRes, onlineRes] = await Promise.allSettled([
             this._loadLeafletOffers(),
-            this._queryOnlineShop('Angebote', 0, 40)
+            this._queryOnlineShop('Angebote', 0, 48)
           ]);
           const seen = new Set();
           const promos = [];
@@ -5427,19 +5468,122 @@
       },
 
       rossmann: {
+        HYBRIS_BASE: 'https://api.c8u9m451yb-dirkrossm1-p1-public.model-t.cc.commerce.ondemand.com/rsmncommercewebservices/v2/rossmann',
+
+        _normalizeWsProduct(raw, idx, fallbackUrl, categoryLabel = '') {
+          if (!raw || typeof raw !== 'object' || raw.isPriceHidden) return null;
+          const name = String(raw.name || raw.title || '').replace(/\s+/g, ' ').trim();
+          if (!name) return null;
+
+          const priceObj = (raw.price && typeof raw.price === 'object') ? raw.price : {};
+          const price = Number(priceObj.retail?.amount ?? priceObj.value ?? priceObj.amount ?? parseAnyPrice(priceObj.retail?.formattedValue || priceObj.formattedValue || raw.price));
+          if (!(price > 0)) return null;
+
+          const strikeRaw = priceObj.strikethrough?.amount ?? priceObj.strikethrough?.value ?? raw.strikethroughPrice?.value ?? raw.oldPrice?.value ?? 0;
+          const strikeVal = Number(strikeRaw) || 0;
+          const strikePrice = (strikeVal > price && price > 0) ? strikeVal : null;
+          const discountNum = strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0;
+
+          const id = String(raw.dan || raw.code || raw.id || raw.ean || `rm_${idx}`).trim();
+          const brandName = String(raw.brandName || raw.manufacturer || raw.brand?.name || 'ROSSMANN').trim();
+          const fullName = (brandName && brandName.toLowerCase() !== 'rossmann' && !name.toLowerCase().includes(brandName.toLowerCase()))
+            ? `${brandName} ${name}`
+            : name;
+
+          const imgs = Array.isArray(raw.images) ? raw.images : [];
+          const pickImg = imgs.find(i => i?.format === 'product' || i?.format === 'zoom') || imgs[0] || null;
+          const rawImg = String(raw.image?.url || pickImg?.url || (typeof raw.image === 'string' ? raw.image : '') || '');
+          const image = rawImg.startsWith('//') ? `https:${rawImg}` : (rawImg.startsWith('/') ? `https://www.rossmann.de${rawImg}` : rawImg);
+
+          const rawUrl = String(raw.productUrl || raw.url || '');
+          const productUrl = rawUrl
+            ? (rawUrl.startsWith('http') ? rawUrl : `https://www.rossmann.de${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`)
+            : fallbackUrl;
+
+          const salesUnit = String(raw.size?.sizeText || raw.packagingSize || raw.netQuantity || '').trim();
+          const basePriceText = String(priceObj.basePriceText || raw.basePrice?.formattedValue || '').replace(/\s+/g, ' ').trim();
+          const isFood = /lebensmittel|milch|hafer|mandel|soja|tee|kaffee|riegel|müsli|nudeln|nüsse|schoko|honig|bio|enerbio/i.test(`${fullName} ${productUrl} ${categoryLabel}`);
+
+          const parsed = {
+            storeId: 'rossmann',
+            storeName: 'ROSSMANN',
+            objectID: id,
+            mapKey: makeProdMapKey('rossmann', id),
+            productUrl,
+            name: fullName,
+            brandName,
+            salesUnit,
+            price,
+            strikePrice,
+            strikeLabel: strikePrice ? 'Vorher' : '',
+            discountPct: discountNum > 0 ? `-${discountNum} %` : null,
+            discountNum,
+            hasDiscount: Boolean(strikePrice),
+            extraBadge: '',
+            isAngebote: Boolean(strikePrice),
+            validFromIso: '',
+            validUntilIso: '',
+            promoDateText: '',
+            promoDateKey: 'ongoing',
+            promoDateGroupTitle: 'მიმდინარე აქციები ROSSMANN-ში',
+            basePriceText,
+            depositValue: /einweg/i.test(fullName) ? 0.25 : 0,
+            vatClass: isFood ? 'A' : 'B',
+            isCooling: false,
+            isFreezing: false,
+            nutriScore: '',
+            shortDescription: '',
+            longDescription: '',
+            drainedWeight: '',
+            image,
+            gallery: image ? [image] : [],
+            seals: [],
+            lvl0: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')],
+            lvl1: [categoryLabel || (isFood ? 'Lebensmittel' : 'Drogerie')]
+          };
+          state.productMap.set(parsed.mapKey, parsed);
+          return parsed;
+        },
+
+        async _tryOnlineApi(q, page = 0, pageSize = 48, categoryLabel = '') {
+          // Fast non-blocking probe of Rossmann JSON APIs (skip Apps Script if blocked, 4.5s timeout)
+          const endpoints = [
+            `${this.HYBRIS_BASE}/products/search?query=${encodeURIComponent(q)}&currentPage=${page}&pageSize=${pageSize}&fields=FULL`,
+            `https://www.rossmann.de/search.ws/v3/search/products/by-text?text=${encodeURIComponent(q)}&pageIndex=${page}&pageSize=${pageSize}&view=drg`
+          ];
+          for (const url of endpoints) {
+            try {
+              const raw = await fetchTextWithProxies(url, t => t.trim().startsWith('{') && (t.includes('"products"') || t.includes('"items"')), { timeoutMs: 4500 });
+              const json = JSON.parse(raw);
+              const list = Array.isArray(json.products) ? json.products : (Array.isArray(json.items) ? json.items : []);
+              const items = list.map((rp, idx) => this._normalizeWsProduct(rp, idx, `https://www.rossmann.de/de/search?text=${encodeURIComponent(q)}`, categoryLabel)).filter(Boolean);
+              if (items.length > 0) {
+                const totalPages = Number(json.pagination?.totalPages) || Math.max(1, Math.ceil(Number(json.pagination?.totalItems || items.length) / pageSize));
+                return { items, nbPages: totalPages };
+              }
+            } catch (e) {}
+          }
+          return { items: [], nbPages: 1 };
+        },
+
         async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim();
           const ql = q.toLowerCase();
 
-          const [mgSearchRes, mgAllRes] = await Promise.allSettled([
-            q ? MARKTGURU_BRIDGE.searchStore('rossmann', q, 250) : Promise.resolve([]),
-            MARKTGURU_BRIDGE.loadStoreOffers('rossmann')
+          const [onlineRes, mgSearchRes, mgAllRes] = await Promise.allSettled([
+            this._tryOnlineApi(q || 'Shampoo', page, 48),
+            page === 0 && q ? MARKTGURU_BRIDGE.searchStore('rossmann', q, 500) : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.loadStoreOffers('rossmann') : Promise.resolve([])
           ]);
 
           const seen = new Set();
           const merged = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
+          const onlineItems = onlineRes.status === 'fulfilled' ? (onlineRes.value.items || []) : [];
+          const onlineNbPages = onlineRes.status === 'fulfilled' ? (onlineRes.value.nbPages || 1) : 1;
+
+          onlineItems.forEach(add);
           if (mgSearchRes.status === 'fulfilled') (mgSearchRes.value || []).forEach(add);
           if (mgAllRes.status === 'fulfilled') {
             (mgAllRes.value || [])
@@ -5447,27 +5591,48 @@
               .forEach(add);
           }
 
-          const start = page * hitsPerPage;
           return {
-            items: merged.slice(start, start + hitsPerPage),
-            nbPages: Math.max(1, Math.ceil(merged.length / hitsPerPage))
+            items: merged,
+            nbPages: Math.max(onlineNbPages, 1)
           };
         },
 
-        async fetchCategory(cat) {
-          const all = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann').catch(() => []);
-          const matched = strictFilterCategoryItems(all, cat);
-          if (matched.length >= 4 || cat.isCatchAll) return matched;
+        async fetchCategory(cat, page = 0) {
+          const seen = new Set();
+          const out = [];
+          const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); out.push(p); } };
 
-          const q = cat.searchTerm || cat.query || '';
-          if (!q) return matched;
-          const extra = await MARKTGURU_BRIDGE.searchStore('rossmann', q, 250).catch(() => []);
-          const seen = new Set(matched.map(p => p.mapKey));
-          const out = [...matched];
-          strictFilterCategoryItems(extra, cat).forEach(p => {
-            if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); out.push(p); }
-          });
-          return out;
+          if (cat.isCatchAll) {
+            if (page > 0) return { items: [], hasMore: false };
+            const all = await MARKTGURU_BRIDGE.loadStoreOffers('rossmann').catch(() => []);
+            all.forEach(add);
+            return { items: out, hasMore: false };
+          }
+
+          const terms = Array.isArray(cat.searchTerms) && cat.searchTerms.length > 0
+            ? cat.searchTerms
+            : [cat.searchTerm || cat.query || ''].filter(Boolean);
+          const q = terms[0] || 'Shampoo';
+
+          const [onlineRes, mgAllRes, mgTermsRes] = await Promise.allSettled([
+            this._tryOnlineApi(q, page, 48, cat.label),
+            page === 0 ? MARKTGURU_BRIDGE.loadStoreOffers('rossmann') : Promise.resolve([]),
+            page === 0 ? Promise.allSettled(terms.slice(0, 3).map(t => MARKTGURU_BRIDGE.searchStore('rossmann', t, 400))) : Promise.resolve([])
+          ]);
+
+          let onlineHasMore = false;
+          if (onlineRes.status === 'fulfilled' && onlineRes.value.items.length > 0) {
+            strictFilterCategoryItems(onlineRes.value.items, cat).forEach(add);
+            onlineHasMore = (page + 1) < Math.min(5, onlineRes.value.nbPages || 1);
+          }
+          if (mgAllRes.status === 'fulfilled') strictFilterCategoryItems(mgAllRes.value || [], cat).forEach(add);
+          if (mgTermsRes.status === 'fulfilled') {
+            (mgTermsRes.value || []).forEach(r => {
+              if (r.status === 'fulfilled') strictFilterCategoryItems(r.value || [], cat).forEach(add);
+            });
+          }
+
+          return { items: out, hasMore: onlineHasMore };
         },
 
         async fetchPromos() {
@@ -5491,6 +5656,7 @@
       kaufland: {
         _cache: null,
         _cacheAt: 0,
+        _loadPromise: null,
 
         _normalizeRawOffer(raw, idx, fallbackUrl, catLabel = '') {
           if (!raw || typeof raw !== 'object') return null;
@@ -5571,23 +5737,17 @@
             items.push(p);
           };
 
-          // 1. Extract ALL window.SSR[...] JSON blocks (handles both Search & Angebote Overview!)
           const ssrRegex = /window\.SSR\['[^']+'\]\s*=\s*(\{[\s\S]*?\});\s*<\/script>/g;
           let m;
           while ((m = ssrRegex.exec(html)) !== null) {
             let parsedSsr = null;
-            try {
-              parsedSsr = JSON.parse(m[1]);
-            } catch (e) {
-              continue;
-            }
+            try { parsedSsr = JSON.parse(m[1]); } catch (e) { continue; }
             const props = parsedSsr?.props || {};
 
             if (Array.isArray(props.offerData)) {
               props.offerData.forEach((raw, idx) => addItem(this._normalizeRawOffer(raw, idx, fallbackUrl, '')));
             }
 
-            // Overview page structure: props.offerData.cycles[].categories[].offers[] OR props.categories[].offers[]
             const collectFromCategories = (cats) => {
               if (!Array.isArray(cats)) return;
               cats.forEach(c => {
@@ -5602,16 +5762,11 @@
             if (Array.isArray(props.categories)) collectFromCategories(props.categories);
             if (props.offerData && typeof props.offerData === 'object' && !Array.isArray(props.offerData)) {
               if (Array.isArray(props.offerData.categories)) collectFromCategories(props.offerData.categories);
-              if (Array.isArray(props.offerData.cycles)) {
-                props.offerData.cycles.forEach(cy => collectFromCategories(cy?.categories));
-              }
+              if (Array.isArray(props.offerData.cycles)) props.offerData.cycles.forEach(cy => collectFromCategories(cy?.categories));
             }
-            if (Array.isArray(props.cycles)) {
-              props.cycles.forEach(cy => collectFromCategories(cy?.categories));
-            }
+            if (Array.isArray(props.cycles)) props.cycles.forEach(cy => collectFromCategories(cy?.categories));
           }
 
-          // 2. DOM .k-product-tile fallback (catches any server-rendered tiles not inside SSR JSON)
           if (items.length < 5) {
             const doc = new DOMParser().parseFromString(html, 'text/html');
             const tiles = Array.from(doc.querySelectorAll('.k-product-tile, .m-offer-tile'));
@@ -5624,7 +5779,7 @@
               const img = el.querySelector('img.k-product-tile__main-image, img')?.getAttribute('src') || '';
               const href = el.getAttribute('href') || el.querySelector('a')?.getAttribute('href') || '';
               const artMatch = href.match(/kloffer-articleID=([^&]+)/);
-              const raw = {
+              addItem(this._normalizeRawOffer({
                 offerId: artMatch ? artMatch[1] : `tile_${idx}`,
                 klNr: artMatch ? artMatch[1] : `tile_${idx}`,
                 title: title || 'Kaufland',
@@ -5636,8 +5791,7 @@
                 listImage: img,
                 detailImages: img ? [img] : [],
                 productUrl: href ? (href.startsWith('http') ? href : `https://filiale.kaufland.de${href}`) : fallbackUrl
-              };
-              addItem(this._normalizeRawOffer(raw, idx, fallbackUrl, ''));
+              }, idx, fallbackUrl, ''));
             });
           }
 
@@ -5649,59 +5803,57 @@
           if (this._cache && this._cache.length > 0 && (now - this._cacheAt) < 10 * 60 * 1000) {
             return this._cache;
           }
+          if (this._loadPromise) return this._loadPromise;
 
-          const byKey = new Map();
-          const addAll = (list) => {
-            (list || []).forEach(p => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); });
-          };
+          this._loadPromise = (async () => {
+            const byKey = new Map();
+            const addAll = (list) => {
+              (list || []).forEach(p => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); });
+            };
 
-          // Primary: Full Kaufland weekly offers overview (hundreds of items)
-          try {
             const overviewUrl = 'https://filiale.kaufland.de/angebote/uebersicht.html';
-            const html = await fetchTextWithProxies(overviewUrl, t => t.includes('window.SSR') || t.includes('k-product-tile') || t.includes('m-offer-tile'));
-            addAll(this._extractOffersFromHtml(html, overviewUrl));
-          } catch (e) {}
+            const [ovRes, mgRes] = await Promise.allSettled([
+              fetchTextWithProxies(overviewUrl, t => t.includes('window.SSR') || t.includes('k-product-tile') || t.includes('m-offer-tile'))
+                .then(html => this._extractOffersFromHtml(html, overviewUrl)),
+              MARKTGURU_BRIDGE.loadStoreOffers('kaufland')
+            ]);
 
-          // Secondary: If overview returned too few items, seed with broad high-yield searches in parallel
-          if (byKey.size < 15) {
-            const seedTerms = ['a', 'e', 'milch', 'käse', 'wurst', 'kaffee', 'schokolade', 'wein'];
-            const settled = await Promise.allSettled(seedTerms.map(async (term) => {
-              const u = `https://filiale.kaufland.de/suche.specialOffersTwoZeroSearch.html?q=${encodeURIComponent(term)}`;
-              const html = await fetchTextWithProxies(u, t => t.includes('window.SSR') || t.includes('k-product-tile'));
-              return this._extractOffersFromHtml(html, u);
-            }));
-            settled.forEach(s => { if (s.status === 'fulfilled') addAll(s.value); });
-          }
+            if (ovRes.status === 'fulfilled') addAll(ovRes.value);
+            if (mgRes.status === 'fulfilled') addAll(mgRes.value);
 
-          const list = Array.from(byKey.values());
-          if (list.length > 0) {
-            this._cache = list;
-            this._cacheAt = now;
-          }
-          return list;
+            const list = Array.from(byKey.values());
+            if (list.length > 0) {
+              this._cache = list;
+              this._cacheAt = Date.now();
+            }
+            return list;
+          })();
+
+          try { return await this._loadPromise; }
+          finally { this._loadPromise = null; }
         },
 
-        async search(query, page = 0, hitsPerPage = 50) {
+        async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim();
           const merged = new Map();
           const add = (p) => { if (p && !merged.has(p.mapKey)) merged.set(p.mapKey, p); };
 
-          // 1. Live Kaufland search endpoint when query provided
+          const tasks = [
+            this._loadAllOffers(),
+            q && page === 0 ? MARKTGURU_BRIDGE.searchStore('kaufland', q, 500) : Promise.resolve([])
+          ];
           if (q && page === 0) {
-            try {
-              const klUrl = `https://filiale.kaufland.de/suche.specialOffersTwoZeroSearch.html?q=${encodeURIComponent(q)}`;
-              const html = await fetchTextWithProxies(klUrl, t => t.includes('window.SSR') || t.includes('k-product-tile'));
-              this._extractOffersFromHtml(html, klUrl).forEach(add);
-            } catch (e) {}
+            const klUrl = `https://filiale.kaufland.de/suche.specialOffersTwoZeroSearch.html?q=${encodeURIComponent(q)}`;
+            tasks.push(fetchTextWithProxies(klUrl, t => t.includes('window.SSR') || t.includes('k-product-tile')).then(h => this._extractOffersFromHtml(h, klUrl)));
           }
 
-          // 2. Also match against full cached weekly offers
-          try {
-            const all = await this._loadAllOffers();
+          const settled = await Promise.allSettled(tasks);
+          if (settled[2] && settled[2].status === 'fulfilled') (settled[2].value || []).forEach(add);
+          if (settled[1] && settled[1].status === 'fulfilled') (settled[1].value || []).forEach(add);
+          if (settled[0] && settled[0].status === 'fulfilled') {
             const ql = q.toLowerCase();
-            all.filter(p => !ql || `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription} ${(p.lvl0 || []).join(' ')}`.toLowerCase().includes(ql))
-              .forEach(add);
-          } catch (e) {}
+            (settled[0].value || []).filter(p => !ql || `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription} ${(p.lvl0 || []).join(' ')}`.toLowerCase().includes(ql)).forEach(add);
+          }
 
           const arr = Array.from(merged.values());
           const start = page * hitsPerPage;
@@ -5711,30 +5863,21 @@
           };
         },
 
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
+          if (page > 0) return { items: [], hasMore: false };
           const all = await this._loadAllOffers();
-          if (all.length > 0) {
-            return strictFilterCategoryItems(all, cat);
-          }
-          const q = cat.searchTerm || cat.query || 'milch';
-          const res = await this.search(q, 0, 40);
-          return strictFilterCategoryItems(res.items, cat);
+          return { items: strictFilterCategoryItems(all, cat), hasMore: false };
         },
 
         async fetchPromos() {
           const all = await this._loadAllOffers();
-          return all.map(p => {
-            p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            return p;
-          });
+          return all.map(p => { p.promoCategoryLabel = inferPromoCategoryLabel(p); return p; });
         },
 
         async fetchByIds(ids) {
           const all = await this._loadAllOffers();
           const found = new Map();
-          all.forEach(p => {
-            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
-          });
+          all.forEach(p => { if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p); });
           return found;
         }
       },
@@ -5757,13 +5900,10 @@
           const rrp = parseAnyPrice(hit.rrp);
           const strikePrice = (rrp > price) ? rrp : null;
           let discountNum = Number(hit.discount) || 0;
-          if (!discountNum && strikePrice) {
-            discountNum = Math.round((1 - price / strikePrice) * 100);
-          }
+          if (!discountNum && strikePrice) discountNum = Math.round((1 - price / strikePrice) * 100);
           const hasDiscount = discountNum > 0 || Boolean(strikePrice) || Boolean(hit.promotion);
 
-          const lvl0Val = hit.categories?.lvl0
-            || (hit.categoryPath ? String(hit.categoryPath).split('>')[0].trim() : '');
+          const lvl0Val = hit.categories?.lvl0 || (hit.categoryPath ? String(hit.categoryPath).split('>')[0].trim() : '');
           const lvl1Val = hit.categories?.lvl1 || hit.categoryPath || '';
           const catStr = `${lvl0Val} ${lvl1Val} ${hit.name || ''}`.toLowerCase();
 
@@ -5778,9 +5918,7 @@
           const salesUnit = (unitStr && unitStr.toLowerCase() !== '1 stück') ? unitStr : '';
 
           const avail = String(hit.availability || '').trim();
-          const extraBadge = avail && !/auf lager/i.test(avail)
-            ? avail
-            : (hit.promotion && !discountNum ? 'Aktion' : '');
+          const extraBadge = avail && !/auf lager/i.test(avail) ? avail : (hit.promotion && !discountNum ? 'Aktion' : '');
 
           const parsed = {
             storeId: 'norma',
@@ -5889,11 +6027,11 @@
           return resp.json();
         },
 
-        async _queryNormaFiliale(query, hitsPerPage = 25) {
+        async _queryNormaFiliale(query, hitsPerPage = 60, page = 0) {
           const params = new URLSearchParams({
             filters: 'regions:GER',
             hitsPerPage: String(hitsPerPage),
-            page: '0',
+            page: String(page),
             query
           }).toString();
 
@@ -5907,14 +6045,11 @@
           if (!resp.ok) return [];
           const data = await resp.json();
           const hits = data?.results?.[0]?.hits || [];
-          return hits.map((h, i) => this._parseNormaFilialeHit(h, i, query)).filter(Boolean);
+          return hits.map((h, i) => this._parseNormaFilialeHit(h, page * hitsPerPage + i, query)).filter(Boolean);
         },
 
-        async search(query, page = 0, hitsPerPage = 40) {
-          const rawQ = (query || '').trim();
-          const q = rawQ;
-
-          // Query Norma24 (both general & Lebensmittel & Getränke so food searches aren't buried under cookware)
+        async search(query, page = 0, hitsPerPage = 60) {
+          const q = (query || '').trim();
           const n24Requests = [
             { indexName: NORMA24_ALGOLIA.indexName, query: q, hitsPerPage, page }
           ];
@@ -5922,16 +6057,14 @@
             n24Requests.push({
               indexName: NORMA24_ALGOLIA.indexName,
               query: q,
-              hitsPerPage: Math.min(30, hitsPerPage),
+              hitsPerPage: Math.min(40, hitsPerPage),
               page: 0,
               facetFilters: [['categories.lvl0:Lebensmittel & Getränke', 'categories.lvl0:Drogerie']]
             });
           }
 
           const tasks = [this._queryNorma24(n24Requests)];
-          if (page === 0 && q) {
-            tasks.push(this._queryNormaFiliale(q, 25));
-          }
+          if (page === 0 && q) tasks.push(this._queryNormaFiliale(q, 50, 0));
 
           const settled = await Promise.allSettled(tasks);
           const merged = [];
@@ -5944,21 +6077,13 @@
             merged.push(item);
           };
 
-          // 1. Filiale fresh/grocery matches first (if available)
-          if (settled[1] && settled[1].status === 'fulfilled') {
-            (settled[1].value || []).forEach(pushUnique);
-          }
-
-          // 2. Norma24 Lebensmittel/Drogerie hits prioritized, then all Norma24 hits
+          if (settled[1] && settled[1].status === 'fulfilled') (settled[1].value || []).forEach(pushUnique);
           if (settled[0] && settled[0].status === 'fulfilled') {
             const results = settled[0].value?.results || [];
             const mainRes = results[0] || {};
             const foodRes = results[1] || null;
             nbPages = mainRes.nbPages || 1;
-
-            if (foodRes && Array.isArray(foodRes.hits)) {
-              foodRes.hits.forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, q)));
-            }
+            if (foodRes && Array.isArray(foodRes.hits)) foodRes.hits.forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, q)));
             (mainRes.hits || []).forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, q)));
           } else if (merged.length === 0) {
             throw settled[0]?.reason || new Error('NORMA search failed');
@@ -5967,12 +6092,12 @@
           return { items: merged, nbPages };
         },
 
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
           const req = {
             indexName: NORMA24_ALGOLIA.indexName,
             query: cat.query || '',
-            hitsPerPage: 48,
-            page: 0
+            hitsPerPage: 60,
+            page
           };
 
           if (cat.normaFacet) {
@@ -5985,40 +6110,37 @@
           }
 
           const tasks = [this._queryNorma24([req])];
-          if (cat.food && cat.searchTerm) {
-            tasks.push(this._queryNormaFiliale(cat.searchTerm, 20));
+          if (page === 0 && cat.food) {
+            tasks.push(this._queryNormaFiliale(cat.searchTerm === 'Lebensmittel' ? '' : (cat.searchTerm || ''), 60, 0));
           }
 
           const settled = await Promise.allSettled(tasks);
           const merged = [];
           const seen = new Set();
+          const pushUnique = (item) => { if (item && !seen.has(item.mapKey)) { seen.add(item.mapKey); merged.push(item); } };
 
-          const pushUnique = (item) => {
-            if (!item || seen.has(item.mapKey)) return;
-            seen.add(item.mapKey);
-            merged.push(item);
-          };
+          if (settled[1] && settled[1].status === 'fulfilled') (settled[1].value || []).forEach(pushUnique);
 
-          if (settled[1] && settled[1].status === 'fulfilled') {
-            (settled[1].value || []).forEach(pushUnique);
-          }
+          let nbPages = 1;
           if (settled[0] && settled[0].status === 'fulfilled') {
-            const hits = settled[0].value?.results?.[0]?.hits || [];
-            hits.forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, req.query)));
+            const res = settled[0].value?.results?.[0] || {};
+            nbPages = res.nbPages || 1;
+            (res.hits || []).forEach((h, i) => pushUnique(this._parseNorma24Hit(h, page * 60 + i, req.query)));
           }
 
-          return cat.normaFacet && !cat.includeRe ? merged : strictFilterCategoryItems(merged, cat);
+          const items = cat.normaFacet && !cat.includeRe ? merged : strictFilterCategoryItems(merged, cat);
+          return { items, hasMore: (page + 1) < Math.min(10, nbPages) };
         },
 
         async fetchPromos() {
           const n24Reqs = [
-            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', hitsPerPage: 80, page: 0 },
-            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', facetFilters: [['categories.lvl0:Lebensmittel & Getränke', 'categories.lvl0:Drogerie']], hitsPerPage: 60, page: 0 }
+            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', hitsPerPage: 100, page: 0 },
+            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', facetFilters: [['categories.lvl0:Lebensmittel & Getränke', 'categories.lvl0:Drogerie']], hitsPerPage: 100, page: 0 }
           ];
 
           const settled = await Promise.allSettled([
             this._queryNorma24(n24Reqs),
-            this._queryNormaFiliale('Angebote', 40)
+            this._queryNormaFiliale('', 100, 0)
           ]);
 
           const combined = new Map();
@@ -6028,12 +6150,9 @@
             combined.set(p.mapKey, p);
           };
 
-          if (settled[1] && settled[1].status === 'fulfilled') {
-            (settled[1].value || []).forEach(addPromo);
-          }
+          if (settled[1] && settled[1].status === 'fulfilled') (settled[1].value || []).forEach(addPromo);
           if (settled[0] && settled[0].status === 'fulfilled') {
             const results = settled[0].value?.results || [];
-            // Prioritize food/drogerie deals first, then general deals
             (results[1]?.hits || []).forEach((h, i) => addPromo(this._parseNorma24Hit(h, i, '')));
             (results[0]?.hits || []).forEach((h, i) => addPromo(this._parseNorma24Hit(h, i, '')));
           }
@@ -6048,11 +6167,7 @@
 
           if (n24Ids.length > 0) {
             try {
-              const reqs = n24Ids.map(id => ({
-                indexName: NORMA24_ALGOLIA.indexName,
-                query: String(id),
-                hitsPerPage: 3
-              }));
+              const reqs = n24Ids.map(id => ({ indexName: NORMA24_ALGOLIA.indexName, query: String(id), hitsPerPage: 3 }));
               for (let i = 0; i < reqs.length; i += 25) {
                 const data = await this._queryNorma24(reqs.slice(i, i + 25));
                 (data.results || []).forEach((res, idx) => {
@@ -6069,10 +6184,8 @@
 
           if (filIds.length > 0) {
             try {
-              const filItems = await this._queryNormaFiliale('', 60);
-              filItems.forEach(p => {
-                if (filIds.includes(String(p.objectID))) found.set(String(p.objectID), p);
-              });
+              const filItems = await this._queryNormaFiliale('', 100, 0);
+              filItems.forEach(p => { if (filIds.includes(String(p.objectID))) found.set(String(p.objectID), p); });
             } catch (e) {}
           }
 
@@ -6083,127 +6196,124 @@
       penny: {
         _cache: null,
         _cacheAt: 0,
+        _loadPromise: null,
 
         async _loadAllOffers() {
           const now = Date.now();
           if (this._cache && (now - this._cacheAt) < 10 * 60 * 1000) return this._cache;
-          const pennyUrl = 'https://www.penny.de/angebote/';
-          const silvesterUrl = 'https://www.penny.de/angebote/silvester';
+          if (this._loadPromise) return this._loadPromise;
 
-          const [angeboteRes, silvesterRes] = await Promise.allSettled([
-            fetchTextWithProxies(pennyUrl, t => t.includes('OfferCatalog') || t.includes('application/ld+json')),
-            fetchTextWithProxies(silvesterUrl, t => t.includes('offer-tile__link'))
-          ]);
+          this._loadPromise = (async () => {
+            const pennyUrl = 'https://www.penny.de/angebote/';
+            const [angeboteRes, mgRes] = await Promise.allSettled([
+              fetchTextWithProxies(pennyUrl, t => t.includes('OfferCatalog') || t.includes('application/ld+json')),
+              MARKTGURU_BRIDGE.loadStoreOffers('penny')
+            ]);
 
-          const byKey = new Map();
+            const byKey = new Map();
 
-          if (angeboteRes.status === 'fulfilled' && angeboteRes.value) {
-            const html = angeboteRes.value;
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+            if (angeboteRes.status === 'fulfilled' && angeboteRes.value) {
+              const doc = new DOMParser().parseFromString(angeboteRes.value, 'text/html');
+              const scripts = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
 
-            scripts.forEach((sc, sIdx) => {
-              let json;
-              try {
-                json = JSON.parse(sc.textContent || '{}');
-              } catch (e) {
-                return;
-              }
-              const graph = Array.isArray(json['@graph']) ? json['@graph'] : [];
-              const catalog = graph.find(g => g['@type'] === 'OfferCatalog');
-              if (!catalog || !Array.isArray(catalog.itemListElement)) return;
+              scripts.forEach((sc, sIdx) => {
+                let json;
+                try { json = JSON.parse(sc.textContent || '{}'); } catch (e) { return; }
+                const graph = Array.isArray(json['@graph']) ? json['@graph'] : [];
+                const catalog = graph.find(g => g['@type'] === 'OfferCatalog');
+                if (!catalog || !Array.isArray(catalog.itemListElement)) return;
 
-              const catalogName = String(catalog.name || 'Angebote').trim();
-              const catalogId = String(catalog['@id'] || '');
-              const isNextWeek = /naechsten-montag|2026-52/i.test(catalogId);
+                const catalogName = String(catalog.name || 'Angebote').trim();
+                const catalogId = String(catalog['@id'] || '');
+                const isNextWeek = /naechsten-montag|naechste-woche/i.test(catalogId);
 
-              catalog.itemListElement.forEach((entry, eIdx) => {
-                const prod = entry?.item || {};
-                const offer = prod.offers || {};
-                const url = String(prod.url || offer.url || '').trim();
-                const slug = url.split('/').filter(Boolean).pop() || `${sIdx}_${eIdx}`;
-                const id = `${isNextWeek ? 'next_' : 'curr_'}${slug}`;
+                catalog.itemListElement.forEach((entry, eIdx) => {
+                  const prod = entry?.item || {};
+                  const offer = prod.offers || {};
+                  const url = String(prod.url || offer.url || '').trim();
+                  const slug = url.split('/').filter(Boolean).pop() || `${sIdx}_${eIdx}`;
+                  const id = `${isNextWeek ? 'next_' : 'curr_'}${slug}`;
 
-                const price = parseAnyPrice(offer.price);
-                if (price <= 0) return;
+                  const price = parseAnyPrice(offer.price);
+                  if (price <= 0) return;
 
-                const validFrom = String(offer.validFrom || '').trim();
-                const validThrough = String(offer.validThrough || '').trim();
-                const appOnly = /app/i.test(String(offer.description || ''));
+                  const validFrom = String(offer.validFrom || '').trim();
+                  const validThrough = String(offer.validThrough || '').trim();
+                  const appOnly = /app/i.test(String(offer.description || ''));
 
-                const name = String(prod.name || 'უცნობი პროდუქტი').replace(/\s+/g, ' ').trim();
-                const desc = String(prod.description || '').replace(/\s+/g, ' ').trim();
-                const offerDesc = String(offer.description || '').replace(/\s+/g, ' ').trim();
+                  const name = String(prod.name || 'უცნობი პროდუქტი').replace(/\s+/g, ' ').trim();
+                  const desc = String(prod.description || '').replace(/\s+/g, ' ').trim();
+                  const offerDesc = String(offer.description || '').replace(/\s+/g, ' ').trim();
 
-                const isCooling = /kühl|butter|käse|joghurt|sahne|quark|milch/i.test(`${catalogId} ${name}`);
-                const isAlcohol = /wein|sekt|prosecco|vodka|whiskey|whisky|rum|likör|bier|grappa|aperitivo/i.test(name);
-                const isNonFood = /reiniger|waschmittel|spülmittel|zahnpasta|mundspülung|duschgel|deo|haarspray|creme|luftmatratze|regal|spiel|wetterstation|staubfilterbeutel|luftentfeuchter/i.test(`${catalogId} ${name}`);
-                const vatClass = (isAlcohol || isNonFood) ? 'B' : 'A';
+                  const isCooling = /kühl|butter|käse|joghurt|sahne|quark|milch/i.test(`${catalogId} ${name}`);
+                  const isAlcohol = /wein|sekt|prosecco|vodka|whiskey|whisky|rum|likör|bier|grappa|aperitivo/i.test(name);
+                  const isNonFood = /reiniger|waschmittel|spülmittel|zahnpasta|mundspülung|duschgel|deo|haarspray|creme|luftmatratze|regal|spiel|wetterstation|staubfilterbeutel|luftentfeuchter/i.test(`${catalogId} ${name}`);
+                  const vatClass = (isAlcohol || isNonFood) ? 'B' : 'A';
 
-                const promoDateText = formatPromoDateText(validFrom, validThrough);
-                const promoDateKey = (validFrom || validThrough) ? `${validFrom}_${validThrough}` : (isNextWeek ? 'next_week' : 'current_week');
-                const promoDateGroupTitle = isNextWeek
-                  ? (promoDateText ? `შემდეგი კვირა (${promoDateText})` : 'შემდეგი კვირის აქციები')
-                  : (promoDateText || 'მიმდინარე კვირის აქციები');
+                  const promoDateText = formatPromoDateText(validFrom, validThrough);
+                  const promoDateKey = (validFrom || validThrough) ? `${validFrom}_${validThrough}` : (isNextWeek ? 'next_week' : 'current_week');
+                  const promoDateGroupTitle = isNextWeek
+                    ? (promoDateText ? `შემდეგი კვირა (${promoDateText})` : 'შემდეგი კვირის აქციები')
+                    : (promoDateText || 'მიმდინარე კვირის აქციები');
 
-                const parsed = {
-                  storeId: 'penny',
-                  storeName: 'PENNY',
-                  objectID: id,
-                  mapKey: makeProdMapKey('penny', id),
-                  productUrl: url || pennyUrl,
-                  name,
-                  brandName: catalogName,
-                  salesUnit: desc,
-                  price,
-                  strikePrice: null,
-                  strikeLabel: '',
-                  discountPct: appOnly ? 'App' : 'აქცია',
-                  discountNum: appOnly ? 10 : 5,
-                  hasDiscount: true,
-                  extraBadge: offerDesc || (isNextWeek ? 'შემდეგი კვირა' : ''),
-                  isAngebote: true,
-                  validFromIso: validFrom,
-                  validUntilIso: validThrough,
-                  promoDateText,
-                  promoDateKey,
-                  promoDateGroupTitle,
-                  basePriceText: '',
-                  depositValue: 0,
-                  vatClass,
-                  isCooling,
-                  isFreezing: false,
-                  nutriScore: '',
-                  shortDescription: offerDesc,
-                  longDescription: '',
-                  drainedWeight: '',
-                  image: String(prod.image || '').trim(),
-                  gallery: prod.image ? [String(prod.image).trim()] : [],
-                  seals: [],
-                  lvl0: [catalogName],
-                  lvl1: [catalogName]
-                };
+                  const parsed = {
+                    storeId: 'penny',
+                    storeName: 'PENNY',
+                    objectID: id,
+                    mapKey: makeProdMapKey('penny', id),
+                    productUrl: url || pennyUrl,
+                    name,
+                    brandName: catalogName,
+                    salesUnit: desc,
+                    price,
+                    strikePrice: null,
+                    strikeLabel: '',
+                    discountPct: appOnly ? 'App' : 'აქცია',
+                    discountNum: appOnly ? 10 : 5,
+                    hasDiscount: true,
+                    extraBadge: offerDesc || (isNextWeek ? 'შემდეგი კვირა' : ''),
+                    isAngebote: true,
+                    validFromIso: validFrom,
+                    validUntilIso: validThrough,
+                    promoDateText,
+                    promoDateKey,
+                    promoDateGroupTitle,
+                    basePriceText: '',
+                    depositValue: 0,
+                    vatClass,
+                    isCooling,
+                    isFreezing: false,
+                    nutriScore: '',
+                    shortDescription: offerDesc,
+                    longDescription: '',
+                    drainedWeight: '',
+                    image: String(prod.image || '').trim(),
+                    gallery: prod.image ? [String(prod.image).trim()] : [],
+                    seals: [],
+                    lvl0: [catalogName],
+                    lvl1: [catalogName]
+                  };
 
-                state.productMap.set(parsed.mapKey, parsed);
-                if (!byKey.has(parsed.mapKey)) byKey.set(parsed.mapKey, parsed);
+                  state.productMap.set(parsed.mapKey, parsed);
+                  if (!byKey.has(parsed.mapKey)) byKey.set(parsed.mapKey, parsed);
+                });
               });
-            });
-          }
+            }
 
-          if (silvesterRes.status === 'fulfilled' && silvesterRes.value) {
-            const sHtml = silvesterRes.value;
-            const sItems = parsePennySilvesterHtml(sHtml);
-            sItems.forEach(p => {
-              if (!byKey.has(p.mapKey)) byKey.set(p.mapKey, p);
-            });
-          }
+            if (mgRes.status === 'fulfilled') {
+              (mgRes.value || []).forEach(p => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); });
+            }
 
-          const list = Array.from(byKey.values());
-          this._cache = list;
-          this._cacheAt = now;
-          return list;
+            const list = Array.from(byKey.values());
+            this._cache = list;
+            this._cacheAt = Date.now();
+            return list;
+          })();
+
+          try { return await this._loadPromise; }
+          finally { this._loadPromise = null; }
         },
+
         async search(query, page = 0, hitsPerPage = 60) {
           const all = await this._loadAllOffers();
           const q = (query || '').trim().toLowerCase();
@@ -6212,29 +6322,24 @@
             : all;
 
           const start = page * hitsPerPage;
-          const items = filtered.slice(start, start + hitsPerPage);
           return {
-            items,
+            items: filtered.slice(start, start + hitsPerPage),
             nbPages: Math.max(1, Math.ceil(filtered.length / hitsPerPage))
           };
         },
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
+          if (page > 0) return { items: [], hasMore: false };
           const all = await this._loadAllOffers();
-          return strictFilterCategoryItems(all, cat);
+          return { items: strictFilterCategoryItems(all, cat), hasMore: false };
         },
         async fetchPromos() {
           const all = await this._loadAllOffers();
-          return all.map(p => {
-            p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            return p;
-          });
+          return all.map(p => { p.promoCategoryLabel = inferPromoCategoryLabel(p); return p; });
         },
         async fetchByIds(ids) {
           const all = await this._loadAllOffers();
           const found = new Map();
-          all.forEach(p => {
-            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
-          });
+          all.forEach(p => { if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p); });
           return found;
         }
       },
@@ -6244,10 +6349,7 @@
           if (!el) return 0;
           const clone = el.cloneNode(true);
           clone.querySelectorAll('.sr-only, .product__current-price--asterisk').forEach(n => n.remove());
-          const raw = (clone.textContent || '')
-            .replace(/[–—−]/g, '.00')
-            .replace(/\s+/g, ' ')
-            .trim();
+          const raw = (clone.textContent || '').replace(/[–—−]/g, '.00').replace(/\s+/g, ' ').trim();
           const parsed = parseAnyPrice(raw);
           if (parsed > 0) return parsed;
           const m = raw.match(/(\d+(?:[.,]\d{1,2})?)/);
@@ -6282,8 +6384,7 @@
           const pageNum = Math.max(1, Number(page) + 1);
           const urls = [
             `https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-Browse?SearchTerm=${encodeURIComponent(q)}&SearchScope=product&PageSize=48&PageNumber=${pageNum}`,
-            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}&SearchScope=product&PageNumber=${pageNum}`,
-            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}`
+            `https://www.netto-online.de/suche?SearchTerm=${encodeURIComponent(q)}&PageNumber=${pageNum}`
           ];
           const validator = (t) =>
             t.includes('product-list__item') ||
@@ -6292,15 +6393,14 @@
             t.includes('product__title');
           let lastErr = null;
           for (const url of urls) {
-            try { return await fetchTextWithProxies(url, validator); }
+            try { return await fetchTextWithProxies(url, validator, { timeoutMs: 5500 }); }
             catch (err) { lastErr = err; }
           }
           throw lastErr || new Error('Netto unavailable');
         },
 
         _parseHtml(html, searchQuery, onlyPromos = false) {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(html, 'text/html');
+          const doc = new DOMParser().parseFromString(html, 'text/html');
           const items = [];
           const seenKeys = new Set();
 
@@ -6330,7 +6430,6 @@
             const shortDesc = (el.querySelector('.product-property__description-short')?.textContent || '').trim();
             const depositText = el.querySelector('.product__properties')?.textContent || '';
             const depositValue = /pfand\s*0[.,]25/i.test(depositText) ? 0.25 : 0;
-
             const validFromText = (el.querySelector('.product__store__offer-valid-from')?.textContent || '').replace(/\s+/g, ' ').trim();
             const image = this._extractNettoImg(el);
 
@@ -6375,7 +6474,6 @@
               lvl0: ['Filial-Angebote'],
               lvl1: ['Filial-Angebote']
             };
-
             state.productMap.set(parsed.mapKey, parsed);
             items.push(parsed);
           });
@@ -6442,7 +6540,6 @@
               lvl0: ['Online-Shop'],
               lvl1: ['Online-Shop']
             };
-
             state.productMap.set(parsed.mapKey, parsed);
             items.push(parsed);
           });
@@ -6452,9 +6549,11 @@
 
         async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim() || 'Milch';
-          const [onlineRes, mgRes] = await Promise.allSettled([
+          const ql = q.toLowerCase();
+          const [onlineRes, mgRes, mgAllRes] = await Promise.allSettled([
             this._fetchSearchHtml(q, page).then(html => this._parseHtml(html, q, false)),
-            page === 0 ? MARKTGURU_BRIDGE.searchStore('netto', q, 250) : Promise.resolve([])
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('netto', q, 500) : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.loadStoreOffers('netto') : Promise.resolve([])
           ]);
 
           const seen = new Set();
@@ -6462,32 +6561,50 @@
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
           const onlineItems = onlineRes.status === 'fulfilled' ? (onlineRes.value || []) : [];
-          if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
           onlineItems.forEach(add);
+          if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
+          if (mgAllRes.status === 'fulfilled') {
+            (mgAllRes.value || [])
+              .filter(p => `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(ql))
+              .forEach(add);
+          }
 
           return {
-            items: merged.slice(0, hitsPerPage),
-            nbPages: onlineItems.length >= 20 ? 8 : 1
+            items: merged,
+            nbPages: onlineItems.length >= 20 ? 10 : 1
           };
         },
 
-        async fetchCategory(cat) {
-          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'Milch';
-          const [mgAllRes, mgSearchRes, onlineRes] = await Promise.allSettled([
-            MARKTGURU_BRIDGE.loadStoreOffers('netto'),
-            MARKTGURU_BRIDGE.searchStore('netto', q, 40),
-            this._fetchSearchHtml(q).then(html => this._parseHtml(html, q, false))
-          ]);
-
+        async fetchCategory(cat, page = 0) {
           const seen = new Set();
           const merged = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
+          if (cat.isCatchAll) {
+            if (page > 0) return { items: [], hasMore: false };
+            const all = await MARKTGURU_BRIDGE.loadStoreOffers('netto').catch(() => []);
+            all.forEach(add);
+            return { items: merged, hasMore: false };
+          }
+
+          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'Milch';
+          const [mgAllRes, mgSearchRes, onlineRes] = await Promise.allSettled([
+            page === 0 ? MARKTGURU_BRIDGE.loadStoreOffers('netto') : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('netto', q, 500) : Promise.resolve([]),
+            this._fetchSearchHtml(q, page).then(html => this._parseHtml(html, q, false))
+          ]);
+
           if (mgAllRes.status === 'fulfilled') strictFilterCategoryItems(mgAllRes.value || [], cat).forEach(add);
           if (mgSearchRes.status === 'fulfilled') strictFilterCategoryItems(mgSearchRes.value || [], cat).forEach(add);
-          if (onlineRes.status === 'fulfilled') strictFilterCategoryItems(onlineRes.value || [], cat).forEach(add);
 
-          return merged;
+          let onlineHasMore = false;
+          if (onlineRes.status === 'fulfilled') {
+            const onItems = onlineRes.value || [];
+            strictFilterCategoryItems(onItems, cat).forEach(add);
+            onlineHasMore = onItems.length >= 20 && page < 5;
+          }
+
+          return { items: merged, hasMore: onlineHasMore };
         },
 
         async fetchPromos() {
@@ -6502,7 +6619,7 @@
 
           const [mgRes, onlineRes] = await Promise.allSettled([
             MARKTGURU_BRIDGE.loadStoreOffers('netto'),
-            fetchTextWithProxies('https://www.netto-online.de/filialangebote', t => t.includes('tc-store-product-tile'))
+            fetchTextWithProxies('https://www.netto-online.de/filialangebote', t => t.includes('tc-store-product-tile'), { timeoutMs: 5500 })
               .then(html => this._parseHtml(html, '', true))
           ]);
 
@@ -6522,6 +6639,8 @@
       edeka: {
         _offersCache: null,
         _offersCacheAt: 0,
+        _offersPromise: null,
+        _resolvedMarketIds: null,
 
         _normalizeOfficialOffer(raw, idx) {
           if (!raw || typeof raw !== 'object') return null;
@@ -6596,21 +6715,20 @@
           return parsed;
         },
 
-        async _resolveLocalMarketId() {
-          if (this._resolvedMarketId) return this._resolvedMarketId;
+        async _resolveLocalMarketIds() {
+          if (this._resolvedMarketIds) return this._resolvedMarketIds;
+          const ids = new Set(['1']);
           try {
             const url = 'https://www.edeka.de/api/marketsearch/markets?searchstring=09111&size=10';
             const raw = await fetchTextWithProxies(url, t => t.trim().startsWith('{') && t.includes('"markets"'));
             const json = JSON.parse(raw);
             const markets = Array.isArray(json.markets) ? json.markets : [];
-            const picked = markets.find(m => m && m.id && /edeka|e-?center|marktkauf/i.test(m.name || '')) || markets[0];
-            if (picked && picked.id) {
-              this._resolvedMarketId = String(picked.id);
-              return this._resolvedMarketId;
-            }
+            // Pick up to 3 distinct local markets (EDEKA, E-Center, Marktkauf) for maximum regional coverage
+            markets.filter(m => m && m.id).slice(0, 3).forEach(m => ids.add(String(m.id)));
           } catch (e) {}
-          this._resolvedMarketId = '10000327';
-          return this._resolvedMarketId;
+          if (ids.size === 1) ids.add('10000327');
+          this._resolvedMarketIds = Array.from(ids);
+          return this._resolvedMarketIds;
         },
 
         async _loadOfficialOffers() {
@@ -6618,41 +6736,41 @@
           if (this._offersCache && this._offersCache.length > 0 && (now - this._offersCacheAt) < 10 * 60 * 1000) {
             return this._offersCache;
           }
+          if (this._offersPromise) return this._offersPromise;
 
-          const byKey = new Map();
-          const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
+          this._offersPromise = (async () => {
+            const byKey = new Map();
+            const add = (p) => { if (p && !byKey.has(p.mapKey)) byKey.set(p.mapKey, p); };
 
-          const marketId = await this._resolveLocalMarketId();
-          const offerUrls = [
-            `https://www.edeka.de/eh/service/eh/offers?limit=500&marketId=${encodeURIComponent(marketId)}`,
-            'https://www.edeka.de/eh/service/eh/offers?limit=250&marketId=1'
-          ];
+            const marketIds = await this._resolveLocalMarketIds();
+            const offerUrls = marketIds.map(mid => `https://www.edeka.de/eh/service/eh/offers?limit=500&marketId=${encodeURIComponent(mid)}`);
 
-          const settled = await Promise.allSettled([
-            ...offerUrls.map(async (apiUrl) => {
-              const raw = await fetchTextWithProxies(apiUrl, t => t.trim().startsWith('{') && (t.includes('"docs"') || t.includes('"offers"')));
-              const json = JSON.parse(raw);
-              const arr = Array.isArray(json.docs) ? json.docs : (Array.isArray(json.offers) ? json.offers : []);
-              return arr.map((it, idx) => this._normalizeOfficialOffer(it, idx)).filter(Boolean);
-            }),
-            MARKTGURU_BRIDGE.loadStoreOffers('edeka')
-          ]);
+            const settled = await Promise.allSettled([
+              ...offerUrls.map(async (apiUrl) => {
+                const raw = await fetchTextWithProxies(apiUrl, t => t.trim().startsWith('{') && (t.includes('"docs"') || t.includes('"offers"')));
+                const json = JSON.parse(raw);
+                const arr = Array.isArray(json.docs) ? json.docs : (Array.isArray(json.offers) ? json.offers : []);
+                return arr.map((it, idx) => this._normalizeOfficialOffer(it, idx)).filter(Boolean);
+              }),
+              MARKTGURU_BRIDGE.loadStoreOffers('edeka')
+            ]);
 
-          settled.forEach(s => {
-            if (s.status === 'fulfilled') (s.value || []).forEach(add);
-          });
+            settled.forEach(s => { if (s.status === 'fulfilled') (s.value || []).forEach(add); });
 
-          const list = Array.from(byKey.values());
-          if (list.length > 0) {
-            this._offersCache = list;
-            this._offersCacheAt = now;
-          }
-          return list;
+            const list = Array.from(byKey.values());
+            if (list.length > 0) {
+              this._offersCache = list;
+              this._offersCacheAt = Date.now();
+            }
+            return list;
+          })();
+
+          try { return await this._offersPromise; }
+          finally { this._offersPromise = null; }
         },
 
         _parseHtml(html, searchQuery, onlyPromos = false, categoryLabel = '') {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(html, 'text/html');
+          const doc = new DOMParser().parseFromString(html, 'text/html');
           const items = [];
           const seenKeys = new Set();
 
@@ -6755,7 +6873,7 @@
         },
 
         async _fetchHtml(url) {
-          return fetchTextWithProxies(url, t => t.includes('product-item') || t.includes('product-list'));
+          return fetchTextWithProxies(url, t => t.includes('product-item') || t.includes('product-list'), { timeoutMs: 5500 });
         },
 
         async _fetchSearchHtml(query, page = 0) {
@@ -6763,13 +6881,13 @@
           return this._fetchHtml(`https://www.edeka24.de/index.php?cl=search&searchparam=${encodeURIComponent(q)}&pgNr=${page}`);
         },
 
-        async search(query, page = 0, hitsPerPage = 40) {
+        async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim() || 'Milch';
           const ql = q.toLowerCase();
 
           const [edeka24Res, mgRes, officialRes] = await Promise.allSettled([
             this._fetchSearchHtml(q, page).then(html => this._parseHtml(html, q, false)),
-            page === 0 ? MARKTGURU_BRIDGE.searchStore('edeka', q, hitsPerPage) : Promise.resolve([]),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('edeka', q, 500) : Promise.resolve([]),
             page === 0 ? this._loadOfficialOffers().then(all => all.filter(p => `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(ql))) : Promise.resolve([])
           ]);
 
@@ -6777,30 +6895,48 @@
           const merged = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
-          if (edeka24Res.status === 'fulfilled') (edeka24Res.value || []).forEach(add);
+          const e24Items = edeka24Res.status === 'fulfilled' ? (edeka24Res.value || []) : [];
+          e24Items.forEach(add);
           if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
           if (officialRes.status === 'fulfilled') (officialRes.value || []).forEach(add);
 
-          return { items: merged.slice(0, hitsPerPage), nbPages: merged.length >= 20 ? 3 : 1 };
+          return { items: merged, nbPages: e24Items.length >= 16 ? 8 : 1 };
         },
 
-        async fetchCategory(cat) {
-          const q = cat.searchTerm || (cat.query || 'Kaffee').split(/[&,]/)[0].trim() || 'Kaffee';
+        async fetchCategory(cat, page = 0) {
           const seen = new Set();
           const merged = [];
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
+          if (cat.isCatchAll) {
+            if (page > 0) return { items: [], hasMore: false };
+            const all = await this._loadOfficialOffers().catch(() => []);
+            all.forEach(add);
+            return { items: merged, hasMore: false };
+          }
+
+          const q = cat.searchTerm || (cat.query || 'Kaffee').split(/[&,]/)[0].trim() || 'Kaffee';
+          const e24Url = cat.edekaUrl ? `${cat.edekaUrl}${page > 0 ? `?pgNr=${page}` : ''}` : null;
+
           const tasks = [
-            cat.edekaUrl
-              ? this._fetchHtml(cat.edekaUrl).then(html => this._parseHtml(html, q, false, cat.lvl0 || cat.label))
-              : this._fetchSearchHtml(q, 0).then(html => strictFilterCategoryItems(this._parseHtml(html, q, false, cat.lvl0 || ''), cat)),
-            MARKTGURU_BRIDGE.searchStore('edeka', q, 40).then(arr => strictFilterCategoryItems(arr, cat)),
-            this._loadOfficialOffers().then(arr => strictFilterCategoryItems(arr, cat))
+            e24Url
+              ? this._fetchHtml(e24Url).then(html => this._parseHtml(html, q, false, cat.lvl0 || cat.label))
+              : this._fetchSearchHtml(q, page).then(html => strictFilterCategoryItems(this._parseHtml(html, q, false, cat.lvl0 || ''), cat)),
+            page === 0 ? MARKTGURU_BRIDGE.searchStore('edeka', q, 500).then(arr => strictFilterCategoryItems(arr, cat)) : Promise.resolve([]),
+            page === 0 ? this._loadOfficialOffers().then(arr => strictFilterCategoryItems(arr, cat)) : Promise.resolve([])
           ];
 
-          const settled = await Promise.allSettled(tasks);
-          settled.forEach(s => { if (s.status === 'fulfilled') (s.value || []).forEach(add); });
-          return merged;
+          const [e24Res, mgRes, offRes] = await Promise.allSettled(tasks);
+          let e24HasMore = false;
+          if (e24Res.status === 'fulfilled') {
+            const e24Items = e24Res.value || [];
+            e24Items.forEach(add);
+            e24HasMore = e24Items.length >= 16 && page < 5;
+          }
+          if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
+          if (offRes.status === 'fulfilled') (offRes.value || []).forEach(add);
+
+          return { items: merged, hasMore: e24HasMore };
         },
 
         async fetchPromos() {
@@ -6832,10 +6968,12 @@
       },
 
       rewe: {
-        async search(query, page = 0, hitsPerPage = 50) {
+        async search(query, page = 0, hitsPerPage = 60) {
           const q = (query || '').trim();
-          const [mgRes, kdRes] = await Promise.allSettled([
-            MARKTGURU_BRIDGE.searchStore('rewe', q, hitsPerPage),
+          const ql = q.toLowerCase();
+          const [mgRes, mgAllRes, kdRes] = await Promise.allSettled([
+            q ? MARKTGURU_BRIDGE.searchStore('rewe', q, 500) : Promise.resolve([]),
+            MARKTGURU_BRIDGE.loadStoreOffers('rewe'),
             page === 0 ? KAUFDA_BRIDGE.searchStore('rewe', q) : Promise.resolve([])
           ]);
 
@@ -6844,6 +6982,11 @@
           const add = (p) => { if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); merged.push(p); } };
 
           if (mgRes.status === 'fulfilled') (mgRes.value || []).forEach(add);
+          if (mgAllRes.status === 'fulfilled') {
+            (mgAllRes.value || [])
+              .filter(p => !ql || `${p.name} ${p.brandName} ${p.salesUnit} ${p.shortDescription}`.toLowerCase().includes(ql))
+              .forEach(add);
+          }
           if (merged.length < 5 && kdRes.status === 'fulfilled') (kdRes.value || []).forEach(add);
 
           const start = page * hitsPerPage;
@@ -6853,28 +6996,26 @@
           };
         },
 
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
+          if (page > 0) return { items: [], hasMore: false };
           const all = await MARKTGURU_BRIDGE.loadStoreOffers('rewe').catch(() => []);
           const matched = strictFilterCategoryItems(all, cat);
-          if (matched.length >= 4 || cat.isCatchAll) return matched;
+          if (cat.isCatchAll) return { items: matched, hasMore: false };
 
           const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim();
-          if (!q) return matched;
-          const extra = await MARKTGURU_BRIDGE.searchStore('rewe', q, 40).catch(() => []);
+          if (!q) return { items: matched, hasMore: false };
+          const extra = await MARKTGURU_BRIDGE.searchStore('rewe', q, 500).catch(() => []);
           const seen = new Set(matched.map(p => p.mapKey));
           const out = [...matched];
           strictFilterCategoryItems(extra, cat).forEach(p => {
             if (p && !seen.has(p.mapKey)) { seen.add(p.mapKey); out.push(p); }
           });
-          return out;
+          return { items: out, hasMore: false };
         },
 
         async fetchPromos() {
           const all = await MARKTGURU_BRIDGE.loadStoreOffers('rewe');
-          return all.map(p => {
-            p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            return p;
-          });
+          return all.map(p => { p.promoCategoryLabel = inferPromoCategoryLabel(p); return p; });
         },
 
         async fetchByIds(ids) {
@@ -6891,11 +7032,7 @@
           const chunks = Array.from(html.matchAll(/self\.__next_f\.push\(\[1,\s*"([\s\S]*?)"\]\)/g));
           for (const m of chunks) {
             let decoded = '';
-            try {
-              decoded = JSON.parse(`"${m[1]}"`);
-            } catch (_) {
-              continue;
-            }
+            try { decoded = JSON.parse(`"${m[1]}"`); } catch (_) { continue; }
             if (decoded.indexOf('"product":') === -1) continue;
 
             let pos = 0;
@@ -6909,10 +7046,7 @@
                 if (ch === '"') { inStr = !inStr; continue; }
                 if (inStr) continue;
                 if (ch === '{') depth++;
-                else if (ch === '}') {
-                  depth--;
-                  if (depth === 0) { end = i + 1; break; }
-                }
+                else if (ch === '}') { depth--; if (depth === 0) { end = i + 1; break; } }
               }
               if (end === -1) break;
               try {
@@ -7041,14 +7175,8 @@
             const img = card.querySelector('[data-testid="product-card-image"]')?.getAttribute('src') || '';
             const isDeal = Boolean(card.querySelector('[data-testid="product-tag"]'));
             pushNormalized({
-              id,
-              href,
-              title,
-              description: desc,
-              image: img,
-              assets: img ? [img] : [],
-              isDeal,
-              price: { current: { amount: price }, unitInfo: { formatted: unit } }
+              id, href, title, description: desc, image: img, assets: img ? [img] : [],
+              isDeal, price: { current: { amount: price }, unitInfo: { formatted: unit } }
             }, idx);
           });
 
@@ -7060,7 +7188,7 @@
           const url = `https://www.action.com/de-de/search/?q=${encodeURIComponent(q)}&page=${nextPage}`;
           return fetchTextWithProxies(url, t => t.includes('__next_f') || t.includes('product-card'));
         },
-        async search(query, page = 0, hitsPerPage = 40) {
+        async search(query, page = 0, hitsPerPage = 48) {
           const q = (query || '').trim() || 'papier';
           const html = await this._fetchSearchHtml(q, page);
           const nbMatch = html.match(/"numberOfPages":(\d+)/);
@@ -7068,10 +7196,27 @@
           const items = this._parseHtml(html, q, false).slice(0, hitsPerPage);
           return { items, nbPages };
         },
-        async fetchCategory(cat) {
-          const q = cat.searchTerm || (cat.query || 'papier').split(/[&,]/)[0].trim() || 'papier';
-          const html = await this._fetchSearchHtml(q, 0);
-          return strictFilterCategoryItems(this._parseHtml(html, q, false), cat);
+        async fetchCategory(cat, page = 0) {
+          const terms = Array.isArray(cat.searchTerms) && cat.searchTerms.length > 0
+            ? cat.searchTerms
+            : [cat.searchTerm || (cat.query || 'papier').split(/[&,]/)[0].trim() || 'papier'];
+          const pagesPerTerm = 2;
+          if (page >= terms.length * pagesPerTerm) return { items: [], hasMore: false };
+
+          const termIdx = Math.floor(page / pagesPerTerm);
+          const subPage = page % pagesPerTerm;
+          const q = terms[termIdx];
+
+          try {
+            const html = await this._fetchSearchHtml(q, subPage);
+            const nbMatch = html.match(/"numberOfPages":(\d+)/);
+            const nbPages = nbMatch ? Math.max(1, Number(nbMatch[1])) : 1;
+            const items = strictFilterCategoryItems(this._parseHtml(html, q, false), cat);
+            const termHasMore = (subPage + 1) < Math.min(pagesPerTerm, nbPages);
+            return { items, hasMore: termHasMore || (termIdx + 1) < terms.length };
+          } catch (e) {
+            return { items: [], hasMore: (termIdx + 1) < terms.length };
+          }
         },
         async fetchPromos() {
           const html = await this._fetchSearchHtml('wochenangebote', 0);
@@ -7083,39 +7228,18 @@
         async fetchByIds(ids) {
           const found = new Map();
           const res = await this.search('papier', 0, 60);
-          res.items.forEach(p => {
-            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
-          });
+          res.items.forEach(p => { if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p); });
           return found;
         }
       },
 
       mixmarkt: {
         async _fetchViaProxy(targetUrl) {
-          const candidates = [];
-          if (DM_CUSTOM_PROXY) {
-            candidates.push(`${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(targetUrl)}`);
-          }
-          candidates.push(
-            `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+          return fetchTextWithProxies(
+            targetUrl,
+            t => t.includes('product-thumb') || t.includes('product-list') || t.trim().startsWith('[') || t.includes('mixmarkt-express'),
+            { timeoutMs: 8500 }
           );
-
-          let lastErr = null;
-          for (const url of candidates) {
-            try {
-              const resp = await fetch(url);
-              if (!resp.ok) throw new Error(`Mix Markt HTTP ${resp.status}`);
-              const text = await resp.text();
-              if (text && (text.includes('product-thumb') || text.includes('product-list') || text.trim().startsWith('[') || text.includes('mixmarkt-express'))) {
-                return text;
-              }
-              throw new Error('Empty or blocked response');
-            } catch (err) {
-              lastErr = err;
-            }
-          }
-          throw lastErr || new Error('Mix Markt unavailable');
         },
 
         _resolveUrl(raw) {
@@ -7134,18 +7258,12 @@
             .trim();
           if (!clean) return { salesUnit: '', basePriceText: '' };
           const m = clean.match(/^([^(]+)\(([^)]+)\)/);
-          if (m) {
-            return {
-              salesUnit: m[1].trim(),
-              basePriceText: m[2].trim()
-            };
-          }
+          if (m) return { salesUnit: m[1].trim(), basePriceText: m[2].trim() };
           return { salesUnit: clean, basePriceText: '' };
         },
 
         _parseHtml(html, searchQuery = '', categoryLabel = '', isPromoPage = false) {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(html, 'text/html');
+          const doc = new DOMParser().parseFromString(html, 'text/html');
           const items = [];
           const seenKeys = new Set();
 
@@ -7171,9 +7289,7 @@
             const oldPriceEl = priceWrap?.querySelector('.price-old, del, s');
             const regPriceEl = priceWrap?.querySelector('.price-regular');
 
-            let price = 0;
-            let strikePrice = null;
-
+            let price = 0, strikePrice = null;
             if (newPriceEl) {
               price = parseAnyPrice(newPriceEl.textContent);
               const oldVal = oldPriceEl ? parseAnyPrice(oldPriceEl.textContent) : 0;
@@ -7187,39 +7303,30 @@
               clone.querySelectorAll('.price-tax').forEach(n => n.remove());
               price = parseAnyPrice(clone.textContent);
             }
-
             if (!(price > 0)) return;
 
             const markers = Array.from(el.querySelectorAll('.marker_container .marker'));
-            let isCooling = false;
-            let isFreezing = false;
-            let extraBadge = '';
-            let markerDiscNum = 0;
+            let isCooling = false, isFreezing = false, extraBadge = '', markerDiscNum = 0;
 
             markers.forEach(mk => {
               const cls = (mk.className || '').toLowerCase();
               const txt = (mk.textContent || '').replace(/\s+/g, ' ').trim();
               if (cls.includes('info_cool') || /frische|kühl/i.test(txt)) isCooling = true;
-              if (cls.includes('freeze') || cls.includes('frozen') || /tiefkühl|tk/i.test(txt)) isFreezing = true;
+              if (cls.includes('freeze') || cls.includes('frozen') || /tiefkühl|tk\b/i.test(txt)) isFreezing = true;
               const pctM = txt.match(/(\d+)\s*%/);
               if (pctM) markerDiscNum = Math.max(markerDiscNum, Number(pctM[1]));
               else if (/top/i.test(txt) && !extraBadge) extraBadge = 'Top';
               else if (/neu/i.test(txt) && !extraBadge) extraBadge = 'NEU';
             });
 
-            if (!isFreezing && /tiefgekühlt|tiefkühl|gefroren/i.test(`${name} ${categoryLabel}`)) {
-              isFreezing = true;
-            }
+            if (!isFreezing && /tiefgekühlt|tiefkühl|gefroren/i.test(`${name} ${categoryLabel}`)) isFreezing = true;
 
             let discountNum = markerDiscNum;
-            if (!discountNum && strikePrice && strikePrice > price) {
-              discountNum = Math.round((1 - price / strikePrice) * 100);
-            }
+            if (!discountNum && strikePrice && strikePrice > price) discountNum = Math.round((1 - price / strikePrice) * 100);
             const hasDiscount = discountNum > 0 || Boolean(strikePrice) || isPromoPage;
 
             const subText = (el.querySelector('.sub-text')?.textContent || '').trim();
             const { salesUnit, basePriceText } = this._splitContents(subText);
-
             const pfandText = (el.querySelector('.pfand_str')?.textContent || '').trim();
             const pfandMatch = pfandText.match(/(\d+[.,]\d{2})/);
             const depositValue = pfandMatch ? parseGermanPrice(pfandMatch[1]) : 0;
@@ -7276,15 +7383,17 @@
               lvl0: categoryLabel ? [categoryLabel] : [],
               lvl1: categoryLabel ? [categoryLabel] : []
             };
-
             state.productMap.set(parsed.mapKey, parsed);
             items.push(parsed);
           });
 
           let nbPages = 1;
-          doc.querySelectorAll('.pagination-container .pagination-link, .pagination .page-link').forEach(a => {
+          doc.querySelectorAll('.pagination-container .pagination-link, .pagination .page-link, .pagination a').forEach(a => {
             const n = parseInt((a.textContent || '').trim(), 10);
             if (Number.isFinite(n) && n > nbPages) nbPages = n;
+            const href = a.getAttribute('href') || '';
+            const pm = href.match(/[?&]page=(\d+)/);
+            if (pm && Number(pm[1]) > nbPages) nbPages = Number(pm[1]);
           });
 
           return { items, nbPages };
@@ -7292,11 +7401,7 @@
 
         _parseAutocompleteJson(rawText, searchQuery = '') {
           let arr = [];
-          try {
-            arr = JSON.parse(rawText);
-          } catch (e) {
-            return [];
-          }
+          try { arr = JSON.parse(rawText); } catch (e) { return []; }
           if (!Array.isArray(arr)) return [];
 
           const items = [];
@@ -7312,9 +7417,7 @@
 
             const strikePrice = (specPrice > 0 && regPrice > specPrice) ? regPrice : null;
             const pctMatch = String(it.percent || '').match(/(\d+)/);
-            const discountNum = pctMatch
-              ? Number(pctMatch[1])
-              : (strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0);
+            const discountNum = pctMatch ? Number(pctMatch[1]) : (strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0);
             const hasDiscount = discountNum > 0 || Boolean(strikePrice);
 
             const { salesUnit, basePriceText } = this._splitContents(it.contents || '');
@@ -7378,9 +7481,7 @@
           try {
             const html = await this._fetchViaProxy(searchUrl);
             const parsed = this._parseHtml(html, q, '', false);
-            if (parsed.items.length > 0 || ocPage > 1) {
-              return parsed;
-            }
+            if (parsed.items.length > 0 || ocPage > 1) return parsed;
           } catch (err) {
             if (ocPage > 1) throw err;
           }
@@ -7390,26 +7491,27 @@
           return { items: this._parseAutocompleteJson(rawJson, q), nbPages: 1 };
         },
 
-        async fetchCategory(cat) {
+        async fetchCategory(cat, page = 0) {
+          const ocPage = Math.max(1, Number(page) + 1);
           if (cat.mixUrl) {
-            const url = `${cat.mixUrl}?limit=50`;
+            const url = `${cat.mixUrl}?limit=50&page=${ocPage}`;
             const html = await this._fetchViaProxy(url);
             const parsed = this._parseHtml(html, cat.searchTerm || '', cat.lvl0 || cat.label, false);
-            return parsed.items;
+            return { items: parsed.items, hasMore: ocPage < Math.min(12, parsed.nbPages || 1) };
           }
           const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'milch';
-          const res = await this.search(q, 0, 50);
-          return strictFilterCategoryItems(res.items, cat);
+          const res = await this.search(q, page, 50);
+          return {
+            items: strictFilterCategoryItems(res.items, cat),
+            hasMore: (page + 1) < Math.min(8, res.nbPages || 1)
+          };
         },
 
         async fetchPromos() {
           const url = 'https://www.mixmarkt-express.eu/angebot?limit=100';
           const html = await this._fetchViaProxy(url);
           const parsed = this._parseHtml(html, '', 'Angebote', true);
-          return parsed.items.map(p => {
-            p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            return p;
-          });
+          return parsed.items.map(p => { p.promoCategoryLabel = inferPromoCategoryLabel(p); return p; });
         },
 
         async fetchByIds(ids) {
@@ -7678,6 +7780,22 @@
     let assortmentLoadVersion = 0;
     let assortmentTimer = null;
 
+    function normalizeCategoryFetchResult(res) {
+      if (Array.isArray(res)) return { items: res, hasMore: false };
+      if (res && typeof res === 'object') {
+        return {
+          items: Array.isArray(res.items) ? res.items : [],
+          hasMore: Boolean(res.hasMore)
+        };
+      }
+      return { items: [], hasMore: false };
+    }
+
+    function updateSectionCountBadge(catId, count) {
+      const secEl = document.querySelector(`.section-block[data-sec-cat="${CSS.escape(catId)}"] .section-count`);
+      if (secEl) secEl.textContent = `${count} პროდუქტი`;
+    }
+
     async function resetAndLoadAssortment() {
       assortmentLoadVersion++;
       clearTimeout(assortmentTimer);
@@ -7717,34 +7835,83 @@
 
       try {
         const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
+
+        // 1. Reveal already-fetched buffered items in current section first
         if (lastSec && lastSec.shownCount < lastSec.items.length) {
-          const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 16);
+          const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 24);
           const newlyVisible = lastSec.items.slice(lastSec.shownCount, nextCount);
           lastSec.shownCount = nextCount;
           appendCardsToSection(lastSec.cat.id, newlyVisible);
           return;
         }
 
+        // 2. TRUE CATEGORY PAGINATION: fetch next page of the current section before advancing!
+        if (lastSec && lastSec.hasMore) {
+          const nextPage = (lastSec.page || 0) + 1;
+          let pageRes = { items: [], hasMore: false };
+          try {
+            pageRes = normalizeCategoryFetchResult(await adapter.fetchCategory(lastSec.cat, nextPage));
+          } catch (pageErr) {
+            console.warn('Category page fetch skipped:', lastSec.cat.id, nextPage, pageErr);
+            pageRes = { items: [], hasMore: false };
+          }
+
+          if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
+
+          lastSec.page = nextPage;
+          lastSec.hasMore = Boolean(pageRes.hasMore) && nextPage < 12;
+
+          const newUnique = [];
+          for (const item of pageRes.items) {
+            if (item && !state.assortmentSeenIds.has(item.mapKey)) {
+              state.assortmentSeenIds.add(item.mapKey);
+              newUnique.push(item);
+            }
+          }
+
+          if (newUnique.length > 0) {
+            sortProductsArray(newUnique);
+            lastSec.items.push(...newUnique);
+            const nextCount = Math.min(lastSec.items.length, lastSec.shownCount + 24);
+            const newlyVisible = lastSec.items.slice(lastSec.shownCount, nextCount);
+            lastSec.shownCount = nextCount;
+            appendCardsToSection(lastSec.cat.id, newlyVisible);
+            updateSectionCountBadge(lastSec.cat.id, lastSec.items.length);
+            return;
+          }
+
+          // If this page yielded 0 new items, keep going to next page or next category
+          if (myVersion === assortmentLoadVersion) {
+            assortmentTimer = setTimeout(() => {
+              if (myVersion === assortmentLoadVersion && isCategoryAssortmentMode()) {
+                loadNextAssortmentChunk({ force: true, emptyRetries: (opts.emptyRetries || 0) + 1 });
+              }
+            }, 40);
+          }
+          return;
+        }
+
+        // 3. Advance to the next category in queue
         const emptyRetries = opts.emptyRetries || 0;
-        const maxEmptyRetries = Math.max(12, state.assortmentQueue.length);
+        const maxEmptyRetries = Math.max(20, state.assortmentQueue.length * 2);
 
         if (state.assortmentNextCatIdx >= state.assortmentQueue.length || emptyRetries >= maxEmptyRetries) {
           return;
         }
 
         const cat = state.assortmentQueue[state.assortmentNextCatIdx++];
-        let filtered = [];
+        let firstRes = { items: [], hasMore: false };
         try {
-          filtered = await adapter.fetchCategory(cat);
+          firstRes = normalizeCategoryFetchResult(await adapter.fetchCategory(cat, 0));
         } catch (catErr) {
           console.warn('Category fetch skipped:', cat.id, catErr);
-          filtered = [];
+          firstRes = { items: [], hasMore: false };
         }
 
         if (myVersion !== assortmentLoadVersion || !isCategoryAssortmentMode()) return;
 
         const uniqueItems = [];
-        for (const item of (filtered || [])) {
+        for (const item of firstRes.items) {
           if (item && !state.assortmentSeenIds.has(item.mapKey)) {
             state.assortmentSeenIds.add(item.mapKey);
             uniqueItems.push(item);
@@ -7754,8 +7921,14 @@
         sortProductsArray(uniqueItems);
 
         if (uniqueItems.length > 0) {
-          const initialShow = Math.min(16, uniqueItems.length);
-          const section = { cat, items: uniqueItems, shownCount: initialShow };
+          const initialShow = Math.min(24, uniqueItems.length);
+          const section = {
+            cat,
+            items: uniqueItems,
+            shownCount: initialShow,
+            page: 0,
+            hasMore: Boolean(firstRes.hasMore)
+          };
           state.assortmentSections.push(section);
           renderNewAssortmentSection(section);
           return;
@@ -7766,7 +7939,7 @@
             if (myVersion === assortmentLoadVersion && isCategoryAssortmentMode()) {
               loadNextAssortmentChunk({ force: true, emptyRetries: emptyRetries + 1 });
             }
-          }, 50);
+          }, 40);
         }
       } catch (err) {
         console.error(err);
@@ -8801,7 +8974,7 @@
 
         meta.innerHTML = `${labelPrefix} ${chipsHtml}`;
         const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
-        const hasMore = (lastSec && lastSec.shownCount < lastSec.items.length) || state.assortmentNextCatIdx < state.assortmentQueue.length;
+        const hasMore = (lastSec && (lastSec.shownCount < lastSec.items.length || lastSec.hasMore)) || state.assortmentNextCatIdx < state.assortmentQueue.length;
 
         if (state.assortmentLoading) {
           sentinel.innerHTML = `<div class="spinner" style="width:22px;height:22px;border-width:2.5px;"></div><span>იტვირთება...</span>`;
@@ -10196,7 +10369,7 @@
       if (state.appMode === 'landing' || state.viewMode !== 'catalog') return false;
       if (isCategoryAssortmentMode()) {
         const lastSec = state.assortmentSections[state.assortmentSections.length - 1];
-        return Boolean((lastSec && lastSec.shownCount < lastSec.items.length) || state.assortmentNextCatIdx < state.assortmentQueue.length);
+        return Boolean((lastSec && (lastSec.shownCount < lastSec.items.length || lastSec.hasMore)) || state.assortmentNextCatIdx < state.assortmentQueue.length);
       }
       return Boolean(state.flatVisibleCount < state.flatHits.length || (state.appMode === 'store' && state.flatPage + 1 < state.flatNbPages));
     }
