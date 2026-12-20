@@ -118,7 +118,9 @@
       flex-shrink: 0;
     }
 
-    .brand-btn.refreshing .brand-mark svg {
+    .brand-mark svg { animation: basket-bob 2.2s ease-in-out infinite; transform-origin: 50% 20%; }
+    @keyframes basket-bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-4deg); } }
+    .brand-btn.refreshing .brand-mark svg, .brand-btn.refreshing .brand-mark img {
       animation: spin 0.7s linear infinite;
     }
 
@@ -337,6 +339,12 @@
     }
 
     .sort-select {
+      width: 38px;
+      color: transparent;
+      padding-left: 8px;
+      cursor: pointer;
+    }
+    .sort-select:focus { width: auto; color: var(--text);
       height: 34px;
       padding: 0 10px;
       border: 1px solid var(--border);
@@ -1217,7 +1225,7 @@
     .state-box svg {
       width: 40px;
       height: 40px;
-      color: #94A3B8;
+      color: #64748B;
     }
 
     .spinner {
@@ -1723,7 +1731,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: radial-gradient(circle at 20% 15%, #1E3A8A 0%, #0F172A 58%, #020617 100%);
+      background: radial-gradient(circle at 20% 15%, #FFFFFF 0%, #F1F5F9 62%, #E8EEF6 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -1770,7 +1778,7 @@
       text-align: center;
       letter-spacing: -0.4px;
       margin-bottom: 34px;
-      color: #F8FAFC;
+      color: #0F172A;
       line-height: 1.25;
     }
 
@@ -1859,7 +1867,7 @@
 
     .choice-sub {
       font-size: 13px;
-      color: #94A3B8;
+      color: #64748B;
       margin-top: -10px;
       line-height: 1.45;
     }
@@ -1908,7 +1916,7 @@
     .picker-title {
       font-size: 20px;
       font-weight: 800;
-      color: #F8FAFC;
+      color: #0F172A;
     }
 
     .stores-grid {
@@ -1942,6 +1950,12 @@
     .store-tile-btn.pending {
       opacity: 0.72;
     }
+
+    .store-logo-img { width: 100%; height: 100%; max-width: 64px; max-height: 64px; object-fit: contain; }
+
+    .store-logo-box { background: transparent; box-shadow: none; }
+
+    .brand-mark .store-logo-img { max-width: 34px; max-height: 34px; }
 
     .store-logo-box {
       width: 100%;
@@ -2019,6 +2033,11 @@
       align-items: flex-start;
       gap: 2px;
     }
+
+    .brand-store-sub {
+      background:transparent; box-shadow:none; padding:0;
+    }
+    .brand-store-sub .store-logo-img { width:48px;height:20px;object-fit:contain; }
 
     .brand-store-sub {
       font-size: 11px;
@@ -2194,7 +2213,27 @@
       border-top: 1px dashed var(--border);
     }
 
-    .compare-price-row {
+    .compare-detail-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px; }
+    .compare-detail-card { border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff; }
+    .compare-detail-card header { display:flex;align-items:center;gap:8px; }
+    .compare-detail-card header img { width:48px;height:28px;object-fit:contain; }
+    .compare-detail-image { width:100%;height:130px;object-fit:contain; }
+    .compare-detail-price { font-size:22px;font-weight:800;color:var(--green); }
+    .compare-detail-actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:auto; }
+    .compare-detail-actions .btn-primary { flex:1; }
+    #detailModalTitle .store-logo-img { width:56px;height:32px;object-fit:contain;vertical-align:middle;margin-right:8px; }
+    .detail-store-badge { display:inline-flex;align-items:center;gap:7px;background:#f1f5f9;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700; }
+    .detail-store-badge img { width:40px;height:24px;object-fit:contain; }
+    .brand-store-sub img { width:48px;height:23px;object-fit:contain; }
+    .compare-picker-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px; }
+    .compare-picker-option { min-height:72px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;color:var(--text); }
+    .compare-picker-option.selected { border-color:#16a34a;background:#f0fdf4;box-shadow:0 0 0 2px #bbf7d0; }
+    .compare-picker-option img { width:42px;height:34px;object-fit:contain; }
+    .compare-picker-option input { accent-color:#15803d; }
+    .card-store-banner { min-height:30px;padding:4px 10px; }
+    .card-store-banner-left img { width:42px;height:24px;object-fit:contain; }
+    .compare-store-pill { gap:8px; }
+    .compare-store-pill img { width:36px;height:24px;object-fit:contain; }    .compare-price-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2202,6 +2241,32 @@
       font-size: 11.5px;
       font-weight: 700;
     }
+
+    .compare-store-chip {
+      width: 34px; height: 22px; display:inline-flex; align-items:center; justify-content:center; padding:2px; background:transparent;
+    }
+    .compare-store-chip img { width:100%;height:100%;object-fit:contain; }
+    .brand-store-dot { display:none; }
+    .store-tile-name { display:none; }
+    .landing-screen { color:#0F172A; }
+    .landing-heading,.picker-title { color:#0F172A; }
+    .choice-card { background:rgba(255,255,255,.82);border-color:#dbe4ef;color:#0F172A; }
+    .choice-title { color:#0F172A; }
+    .choice-sub { color:#64748B; }
+    .collage-logo-tile,.store-logo-box { background:transparent!important;box-shadow:none!important; }
+    .store-picker-view .store-tile-btn { color:#0F172A; }
+    .r-store-mini-tag img { width:42px;height:24px;object-fit:contain; }
+    .collage-logo-tile, .store-logo-box { background:transparent!important;box-shadow:none!important; }
+    .brand-store-dot { display:none; }
+    .store-tile-name { display:none; }
+    .landing-screen { color:#0F172A; }
+    .landing-heading,.picker-title { color:#0F172A; }
+    .choice-card { background:rgba(255,255,255,.82);border-color:#dbe4ef;color:#0F172A; }
+    .choice-title { color:#0F172A; }
+    .choice-sub { color:#64748B; }
+    .compare-store-color { width:34px;height:24px;display:inline-flex;align-items:center;justify-content:center; }
+    .compare-store-color img { width:100%;height:100%;object-fit:contain; }
+    .compare-store-pill > span:last-of-type { display:none; }
 
     .compare-store-chip {
       font-size: 10px;
@@ -2226,7 +2291,33 @@
       }
     }
 
-  </style>
+    .sort-select { height:34px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-family:inherit;font-size:12px;font-weight:600; }
+    .sort-select:focus { width:auto;min-width:170px;color:var(--text); }
+    .landing-brand-title { color:#0F172A; }
+    .landing-brand-title span { color:#0284C7; }
+    .landing-back-btn { color:#0F172A;background:rgba(255,255,255,.8);border-color:#CBD5E1; }
+    .store-tile-btn { background:rgba(255,255,255,.82);border-color:#D7E0EA;color:#0F172A; }
+    .store-tile-btn:hover { background:#fff;border-color:#0284C7; }
+    .choice-visual { background:rgba(255,255,255,.58);border-color:#D7E0EA; }    .search-wrap { min-width:180px; }
+    .search-wrap svg.search-ico { color:#2563EB;filter:drop-shadow(0 1px 1px rgba(37,99,235,.16)); }
+    .search-input { height:42px;border-radius:12px;border-color:#E2E8F0;box-shadow:0 3px 12px rgba(15,23,42,.08); }
+    .search-input:focus { border-color:#38BDF8;box-shadow:0 0 0 3px rgba(14,165,233,.2),0 6px 16px rgba(15,23,42,.12); }
+    .compare-svg-ring { background:linear-gradient(145deg,#EFF6FF 0%,#DBEAFE 56%,#E0F2FE 100%);border-color:#93C5FD;box-shadow:0 12px 28px rgba(37,99,235,.12),inset 0 1px 0 #fff;color:#1D4ED8; }    .collage-logos-grid { grid-template-columns:repeat(4,minmax(0,1fr));gap:12px; }
+    .collage-logo-tile { height:66px;background:transparent;box-shadow:none;padding:7px; }
+    .collage-logo-tile .store-logo-img { width:100%;height:100%;max-width:76px;max-height:54px;object-fit:contain; }
+    .store-tile-btn { min-height:112px;padding:12px;background:#F3F6FA;border:1px solid #E1E7EF;border-radius:16px;box-shadow:none; }
+    .store-tile-btn.pending { opacity:.64;filter:grayscale(.4); }
+    .store-logo-box { width:100%;height:76px;border-radius:0;background:transparent;box-shadow:none;padding:8px; }
+    .store-logo-box .store-logo-img { width:100%;height:100%;max-width:142px;max-height:60px;object-fit:contain; }
+    .store-tile-btn:hover { background:#EAF3FF;border-color:#93C5FD;box-shadow:0 10px 24px rgba(37,99,235,.10); }
+    .brand-store-sub .store-logo-img { width:60px;height:24px;object-fit:contain; }
+    .compare-store-color .store-logo-img { width:36px;height:24px;object-fit:contain; }
+    .compare-store-chip .store-logo-img { width:30px;height:20px;object-fit:contain; }
+    .card-store-banner { justify-content:flex-start;min-height:34px;background:transparent!important;padding:4px 12px; }
+    .card-store-banner-left .store-logo-img { width:50px;height:28px;object-fit:contain; }
+    .compare-detail-card header .store-logo-img { width:48px;height:28px;object-fit:contain; }
+    .r-store-mini-tag { display:inline-flex;align-items:center;background:transparent!important;padding:0; }
+    .r-store-mini-tag .store-logo-img { width:46px;height:22px;object-fit:contain; }  </style>
 </head>
 <body>
 
@@ -2324,7 +2415,7 @@
           <div class="brand-name">Shogi<span>Lebensmittel</span></div>
           <div class="brand-store-sub" id="activeStoreSubtitle">
             <i class="brand-store-dot" id="activeStoreDot"></i>
-            <span id="activeStoreNameText">ALDI Nord</span>
+            <span id="activeStoreNameText"></span>
           </div>
         </div>
       </button>
@@ -2473,6 +2564,7 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="comparePickerModal"><div class="modal-card large"><div class="modal-head"><h2>აირჩიე შესადარებელი მაღაზიები</h2><button class="icon-btn" id="closeComparePicker" aria-label="დახურვა">×</button></div><div class="modal-body"><p style="margin-bottom:14px;color:var(--text-muted)">მონიშნე მინიმუმ ორი მაღაზია. შედარებისას მათი შეცვლა ნებისმიერ დროს შეგეძლება.</p><div class="compare-picker-grid" id="comparePickerGrid"></div></div><div class="modal-foot"><span id="comparePickerCount"></span><button class="btn-primary" id="startCompareBtn">შედარების დაწყება</button></div></div></div>
   <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
@@ -2548,21 +2640,15 @@ const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxyI0dzkFZlzqGW
     const DRAFT_STORAGE_KEY = 'shogilebensmittel_draft_v3';
 
     function getStoreLogoSvg(storeId) {
-      const logos = {
-        aldi_nord: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="ALDI Nord"><rect x="6" y="4" width="108" height="48" rx="8" fill="#00205B"/><rect x="10" y="8" width="100" height="40" rx="5" fill="none" stroke="#00B0F0" stroke-width="2.5"/><text x="60" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1.5">ALDI</text><text x="60" y="44" text-anchor="middle" fill="#38BDF8" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" letter-spacing="2">NORD</text></svg>`,
-        dm: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="dm"><rect x="6" y="4" width="108" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/><path d="M18 42 Q60 32 102 42" stroke="#E6007E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M22 46 Q60 38 98 46" stroke="#F59E0B" stroke-width="3" fill="none" stroke-linecap="round"/><text x="60" y="32" text-anchor="middle" fill="#1E2A78" font-family="Inter, sans-serif" font-weight="900" font-size="26" letter-spacing="-1">dm</text></svg>`,
-        lidl: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Lidl"><rect x="6" y="4" width="108" height="48" rx="8" fill="#0050AA"/><circle cx="60" cy="28" r="21" fill="#FFF000" stroke="#E60A14" stroke-width="2.5"/><text x="60" y="34" text-anchor="middle" fill="#0050AA" font-family="Inter, sans-serif" font-weight="900" font-size="17" letter-spacing="0.5">LIDL</text></svg>`,
-        rewe: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="REWE"><rect x="6" y="4" width="108" height="48" rx="8" fill="#CC071E"/><text x="60" y="36" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="23" letter-spacing="1.5">REWE</text></svg>`,
-        edeka: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="EDEKA"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><rect x="11" y="9" width="98" height="38" rx="5" fill="#005AA9"/><text x="60" y="35" text-anchor="middle" fill="#FFE500" font-family="Inter, sans-serif" font-weight="900" font-size="19" letter-spacing="1.2">EDEKA</text></svg>`,
-        kaufland: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Kaufland"><rect x="6" y="4" width="108" height="48" rx="8" fill="#E10915"/><rect x="13" y="13" width="22" height="30" rx="3" fill="#FFFFFF"/><text x="24" y="35" text-anchor="middle" fill="#E10915" font-family="Inter, sans-serif" font-weight="900" font-size="20">K</text><text x="73" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="14">Kaufland</text></svg>`,
-        penny: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="PENNY"><rect x="6" y="4" width="108" height="48" rx="8" fill="#CD1414"/><text x="60" y="35" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="1">PENNY</text><rect x="20" y="41" width="80" height="4" rx="2" fill="#FFD500"/></svg>`,
-        rossmann: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="ROSSMANN"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/><rect x="10" y="8" width="100" height="40" rx="5" fill="#C8102E"/><text x="60" y="33" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.8">ROSSMANN</text></svg>`,
-        netto: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Netto"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><text x="60" y="36" text-anchor="middle" fill="#E30613" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="0.5">Netto</text></svg>`,
-        action: `<svg viewBox="0 0 120 56" width="100%" height="100%" aria-label="Netto"><rect x="6" y="4" width="108" height="48" rx="8" fill="#FFE500"/><text x="60" y="36" text-anchor="middle" fill="#E30613" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="0.5">Netto</text></svg>`,
+      const files={
+        aldi_nord:'Aldi_Nord_201x_logo.svg', dm:'Dm-drogerie_markt_logo.svg', lidl:'Lidl-Logo.svg', rewe:'Logo_REWE.svg',
+        edeka:'Logo_Edeka.svg', kaufland:'Kaufland_201x_logo.svg', penny:'Pennylogo.svg', rossmann:'Logo_rossmann_2024.svg',
+        netto:'Netto_Marken-Discount_2018_logo.svg', action:'Action_(store)_logo.svg', norma:'Norma_Logo.svg'
       };
-      return logos[storeId] || logos.aldi_nord;
+      const file=files[storeId]||files.aldi_nord;
+      const name=getStoreById(storeId).name;
+      return `<img class="store-logo-img" data-store-logo="${escHtml(storeId)}" src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}" alt="${escHtml(name)}" loading="lazy">`;
     }
-
     const STORES = [
       { id: 'aldi_nord', name: 'ALDI Nord', bannerBg: '#00205B', bannerText: '#FFFFFF', dotColor: '#00B0F0', active: true, siteSearchBase: 'https://www.aldi-nord.de/suchergebnisse.html?query=' },
       { id: 'dm', name: 'dm', bannerBg: '#1E2A78', bannerText: '#FFFFFF', dotColor: '#E6007E', active: true, siteSearchBase: 'https://www.dm.de/search?query=' },
@@ -2769,13 +2855,10 @@ const state = {
     }
 
     function inferPromoCategoryLabel(p) {
-      const lvl0 = p.lvl0 || [];
-      for (const c of CATEGORIES) {
-        if (c.lvl0 && lvl0.some(l => l.trim().toLowerCase() === c.lvl0.toLowerCase())) {
-          return c.label;
-        }
-      }
-      const text = `${p.name || ''} ${p.brandName || ''} ${p.shortDescription || ''} ${p.mainCategoryID || ''} ${(p.lvl1 || []).join(' ')}`.toLowerCase();
+      const text=`${p.name||''} ${p.brandName||''} ${p.shortDescription||''} ${p.mainCategoryID||''} ${(p.lvl1||[]).join(' ')}`.toLowerCase();
+      if (/t-?shirt|shirt|hoodie|hose|socken|jacke|kleid|schuhe|textil|bekleidung|adidas|mexx/.test(text)) return 'საოჯახო პროდუქტები';
+      const lvl0=p.lvl0||[];
+      for(const c of CATEGORIES) if(c.lvl0&&lvl0.some(l=>l.trim().toLowerCase()===c.lvl0.toLowerCase())) return c.label;
       if (/milch|butter|käse|joghurt|quark|sahne|skyr|haferdrink|mandeldrink|sojadrink|pflanzendrink|kokosmilch|rama|géramont|leerdammer|bresso|mascarpone|pudding|cremefine/.test(text)) return 'რძის პროდუქტები';
       if (/obst|gemüse|banane|apfel|birne|trauben|erdbeer|orange|tomate|brokkoli|kartoffel|gurke|kiwi|mango|avocado|spinat|zucchini|chicorée/.test(text)) return 'ხილი და ბოსტნეული';
       if (/fleisch|wurst|hack|filet|braten|bacon|speck|salami|ente|hähnchen|pute|schwein|rind|hirsch|reh|kaninchen|aufschnitt|salsiccia/.test(text)) return 'ხორცი და ძეხვეული';
@@ -2783,15 +2866,14 @@ const state = {
       if (/brot|brötchen|toast|croissant|zimtschnecke|gebäck|müsli|cornflakes|konfitüre|marmelade|honig|aufstrich|nutella/.test(text)) return 'პური, საცხობი და საუზმე';
       if (/bier|wein|sekt|vodka|whiskey|rum|brandy|likör|champagne|prosecco|glühwein|pastis|pils|krombacher|heineken|absolut|jim beam|rotkäppchen/.test(text)) return 'ალკოჰოლური სასმელები';
       if (/cola|fanta|sprite|red bull|energy|wasser|saft|eistee|orangina|gerolsteiner|fuze|hella|kaffee|espresso|tee|jacobs|lavazza|messmer/.test(text)) return 'სასმელები, ყავა და ჩაი';
-      if (/schoko|milka|praline|keks|cookie|chip|snack|riegel|mentos|balisto|malteser|mars|snickers|pom-bär|crunchips|werther|bonbon|nuss|mandel|eis|kuchen|torte|schnitte/.test(text)) return 'ტკბილეული და სნექები';
+      if (/schoko|milka|praline|keks|cookie|chip|snack|riegel|mentos|balisto|malteser|mars|snickers|pom-bär|crunchips/.test(text)) return 'ტკბილეული და სნექები';
       if (/pasta|spaghetti|fusilli|penne|maccheroni|barilla|knödel|sauce|soße|suppe|knorr|olivenöl|rotkohl|reis|mehl|zucker/.test(text)) return 'მარაგი და ბურღულეული';
       if (/pizza|ofenfrische|fertiggericht|lasagne/.test(text)) return 'მზა კერძები';
       if (/shampoo|duschgel|creme|lotion|deo|zahnpasta|seife|parfüm|serum|pflege|kosmetik/.test(text)) return 'კოსმეტიკა და მოვლა';
       if (/tierfutter|hundefutter|katzenfutter|leckerli/.test(text)) return 'ცხოველთა საკვები';
-      if (/waschmittel|reiniger|spülmittel|toilettenpapier|küchentücher|müllbeutel|haushalt|adidas|mexx|hoodie|hose|socken|topf|pfanne/.test(text)) return 'საოჯახო პროდუქტები';
+      if (/waschmittel|reiniger|spülmittel|toilettenpapier|küchentücher|müllbeutel|haushalt|topf|pfanne/.test(text)) return 'საოჯახო პროდუქტები';
       return 'სხვა აქციები';
     }
-
     function getItemCategoryLabel(it) {
       if (it.categoryLabel) return it.categoryLabel;
       const prod = it.objectID ? state.productMap.get(makeProdMapKey(it.storeId || 'aldi_nord', it.objectID)) : null;
@@ -4314,7 +4396,6 @@ netto: {
         }
       },
 
-
 action: {
         _extractNextProducts(html) {
           const productsById = new Map();
@@ -4600,33 +4681,11 @@ function showErrorPopup(title, message, type = 'error') {
     function renderLandingViews() {
       document.getElementById('collageLogosGrid').innerHTML = STORES.map(s => `
         <div class="collage-logo-tile" title="${escHtml(s.name)}">${getStoreLogoSvg(s.id)}</div>`).join('');
-
       document.getElementById('storesGrid').innerHTML = STORES.map(s => `
-        <button class="store-tile-btn ${s.active ? '' : 'pending'}" data-open-store="${escHtml(s.id)}">
-          <div class="store-logo-box">${getStoreLogoSvg(s.id)}</div>
-          <div class="store-tile-name">${escHtml(s.name)}</div>
-          ${s.active
-            ? `<span class="store-status-pill live">${getIconSvg('check', 11)} აქტიური</span>`
-            : `<span class="store-status-pill soon">${getIconSvg('clock', 11)} მალე დაემატება</span>`}
+        <button class="store-tile-btn ${s.active ? '' : 'pending'}" data-open-store="${escHtml(s.id)}" aria-label="${escHtml(s.name)}" title="${escHtml(s.name)}">
+          <span class="store-logo-box">${getStoreLogoSvg(s.id)}</span>
         </button>`).join('');
     }
-
-function parseAnyPrice(val) {
-  if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
-  if (!val) return 0;
-  const s = String(val).replace(/\s+/g, ' ').trim();
-  const m = s.match(/(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})|\d+(?:[.,]\d{1,2})?)/);
-  if (!m) return 0;
-  let numStr = m[1];
-  if (numStr.includes(',') && numStr.includes('.')) {
-    numStr = numStr.replace(/\./g, '').replace(',', '.');
-  } else if (numStr.includes(',')) {
-    numStr = numStr.replace(',', '.');
-  }
-  const n = parseFloat(numStr);
-  return Number.isFinite(n) ? n : 0;
-}
-
     function showLandingScreen(step = 'choice') {
       state.appMode = 'landing';
       document.getElementById('appShell').classList.add('hidden');
@@ -4664,7 +4723,7 @@ function parseAnyPrice(val) {
       document.getElementById('promoPageBtn').classList.remove('active');
       document.getElementById('promoFiltersBar').style.display = 'none';
       document.getElementById('compareBar').classList.remove('active');
-      document.getElementById('activeStoreNameText').textContent = store.name;
+      document.getElementById('activeStoreNameText').innerHTML = getStoreLogoSvg(store.id);
       document.getElementById('activeStoreDot').style.background = store.dotColor;
       updateCategoriesButtonUi();
 
@@ -4676,7 +4735,22 @@ function parseAnyPrice(val) {
       resetAndLoadAssortment();
     }
 
-function enterCompareMode() {
+let comparePickerStores=[];
+    function renderComparePicker(){
+      const available=STORES.filter(st=>st.active&&STORE_ADAPTERS[st.id]);
+      const host=document.getElementById('comparePickerGrid');
+      host.innerHTML=available.map(st=>`<label class="compare-picker-option ${comparePickerStores.includes(st.id)?'selected':''}"><input type="checkbox" data-picker-store="${escHtml(st.id)}" ${comparePickerStores.includes(st.id)?'checked':''}><span>${getStoreLogoSvg(st.id)}</span><strong>${escHtml(st.name)}</strong></label>`).join('');
+      document.getElementById('comparePickerCount').textContent=`მონიშნულია ${comparePickerStores.length} მაღაზია`;
+      document.getElementById('startCompareBtn').disabled=comparePickerStores.length<2;
+    }
+    function enterCompareMode(){
+      comparePickerStores=state.compareStores.filter(id=>STORES.some(st=>st.id===id&&st.active&&STORE_ADAPTERS[id]));
+      if(comparePickerStores.length<2) comparePickerStores=STORES.filter(st=>st.active&&STORE_ADAPTERS[st.id]).slice(0,2).map(st=>st.id);
+      renderComparePicker(); openModal('comparePickerModal');
+    }
+    function startCompareMode(){
+      state.compareStores=[...comparePickerStores];
+      closeModal('comparePickerModal');
       state.appMode = 'compare';
       state.viewMode = 'catalog';
       state.activeCategories = [];
@@ -4741,7 +4815,7 @@ function enterCompareMode() {
         return `
           <button class="compare-store-pill ${isSelected ? 'selected' : ''} ${s.active ? '' : 'pending'}" data-toggle-compare-store="${escHtml(s.id)}">
             <span class="compare-pill-check">${isSelected ? getIconSvg('check', 11) : ''}</span>
-            <span class="compare-store-color" style="background:${escHtml(s.bannerBg)};"></span>
+            <span class="compare-store-color">${getStoreLogoSvg(s.id)}</span>
             <span>${escHtml(s.name)}</span>
             ${!s.active ? `<span style="font-size:10px;color:var(--text-muted);font-weight:600;">(მალე)</span>` : ''}
           </button>`;
@@ -4963,11 +5037,9 @@ async function resetAndLoadCompareResults() {
         mapKey: prod.mapKey,
         prod
       }));
-      common.push({
-        ...firstProd,
-        storePrices,
-        price: Math.min(...storePrices.map(o => o.price))
-      });
+      const grouped={...firstProd,storePrices,price:Math.min(...storePrices.map(o=>o.price))};
+      state.productMap.set(firstProd.mapKey,grouped);
+      common.push(grouped);
     });
 
     state.flatHits = common;
@@ -4984,13 +5056,12 @@ async function resetAndLoadCompareResults() {
 }
 
     function normalizeCompareKey(p) {
-      return (p.name || '')
-        .toLowerCase()
-        .replace(/\b(bio|dmbio|aldi|ja!|rewe|milch|drink|vollmilch|h-milch|frisch|laktosefrei|vegan|1\s*l|500\s*ml|200\s*ml|g|kg|ml)\b/gi, ' ')
-        .replace(/[^a-zäöüß0-9]+/gi, ' ')
-        .trim();
+      const raw=`${state.searchQuery||''} ${p.name||''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      const aliases=[[/\b(kartoffel|kartoffeln|potato|potatoes)\b/,'kartoffel'],[/\b(marmelade|konfiture|konfituere|jam|fruchtaufstrich)\b/,'marmelade'],[/\b(apfel|aepfel|apple|apples)\b/,'apfel'],[/\b(tomate|tomaten|tomato|tomatoes)\b/,'tomate'],[/\b(milch|milk)\b/,'milch'],[/\b(joghurt|yoghurt)\b/,'joghurt'],[/\b(butter)\b/,'butter'],[/\b(kaese|cheese)\b/,'kaese'],[/\b(brot|bread)\b/,'brot'],[/\b(reis|rice)\b/,'reis'],[/\b(nudeln|pasta|spaghetti)\b/,'nudeln'],[/\b(kaffee|coffee)\b/,'kaffee'],[/\b(tee|tea)\b/,'tee'],[/\b(wasser|water)\b/,'wasser']];
+      for(const [re,key] of aliases) if(re.test(raw)) return key;
+      const stop=new Set('bio dm aldi lidl rewe ja marke eigenmarke frisch frische original classic nature natur pur stueck packung beutel dose glas'.split(' '));
+      return raw.replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml|stk)\b/g,' ').replace(/[^a-z0-9äöüß ]/g,' ').split(/\s+/).map(w=>w.replace(/(ern|en|er|es|e|n|s)$/,'')).filter(w=>w.length>2&&!stop.has(w)).slice(0,2).join(' ');
     }
-
     async function resetAndLoadAllStoresSearch() {
       const reqId = ++flatRequestId;
       state.flatHits = [];
@@ -5105,15 +5176,12 @@ async function resetAndLoadCompareResults() {
       const cartItems = activeList?.items || {};
       const key = itemKeyForProduct(p);
       const inCart = cartItems[key];
-      const store = getStoreById(p.storeId);
+      const store = getStoreById(p.storePrices?.slice().sort((a,b)=>a.price-b.price)[0]?.storeId || p.storeId);
 
-      const storeBannerHtml = state.appMode === 'compare'
-        ? `<div class="card-store-banner" style="background:${escHtml(store.bannerBg)};color:${escHtml(store.bannerText)};">
-             <span class="card-store-banner-left">
-               ${getIconSvg('store', 12)}
-               <span>${escHtml(store.name)}</span>
-             </span>
-             ${p.discountPct ? `<span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:4px;font-size:10px;">${escHtml(p.discountPct)}</span>` : ''}
+      const storeBannerHtml = (state.appMode === 'compare' || state.appMode === 'all_search')
+        ? `<div class="card-store-banner" style="background:transparent;color:var(--text);">
+             <span class="card-store-banner-left">${getStoreLogoSvg(store.id)}<span class="sr-only">${escHtml(store.name)}</span></span>
+            ${p.discountPct ? `<span style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:4px;font-size:10px;">${escHtml(p.discountPct)}</span>` : ''}
            </div>`
         : '';
 
@@ -5147,10 +5215,7 @@ async function resetAndLoadCompareResults() {
              <span>${inCart.qty}</span>
              <button data-inc="${escHtml(key)}" aria-label="გაზრდა">${getIconSvg('plus', 13)}</button>
            </div>`
-        : `<button class="add-btn" data-add="${escHtml(p.mapKey)}">
-             ${getIconSvg('plus', 13)}
-             დამატება
-           </button>`;
+        : `<button class="add-btn" ${Array.isArray(p.storePrices) ? `data-detail="${escHtml(p.mapKey)}"` : `data-add="${escHtml(p.mapKey)}"`} aria-label="ჩეკში დამატება" title="ჩეკში დამატება"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button>`;
 
       const priceBlockHtml = Array.isArray(p.storePrices) && p.storePrices.length > 0
         ? (() => {
@@ -5161,8 +5226,8 @@ async function resetAndLoadCompareResults() {
               const isBest = o.price === minPrice;
               return `
                 <div class="compare-price-row">
-                  <span class="compare-store-chip" style="background:${escHtml(st.bannerBg)};color:${escHtml(st.bannerText)};">${escHtml(st.name)}</span>
-                  <span>${fmtEuro(o.price)} ${isBest ? '<span class="compare-best-tag">MIN</span>' : ''}</span>
+                  <span class="compare-store-chip">${getStoreLogoSvg(st.id)}</span>
+                  <span>${fmtEuro(o.price)} ${isBest ? '<span class="compare-best-tag" aria-label="ყველაზე იაფი">↓</span>' : ''}</span>
                 </div>`;
             }).join('');
             return `
@@ -5195,7 +5260,7 @@ async function resetAndLoadCompareResults() {
               : `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`}
           </div>
           <div class="card-body">
-            <div class="card-brand">${escHtml(p.brandName || 'ასორტიმენტი')}</div>
+            
             <div class="card-title" data-detail="${escHtml(p.mapKey)}">${escHtml(p.name)}</div>
             <div class="card-unit">${escHtml(p.salesUnit)}${p.shortDescription ? ' • ' + escHtml(p.shortDescription.split('\n')[0]) : ''}</div>
             ${p.promoDateText ? `<div class="card-promo-date">${escHtml(p.promoDateText)}</div>` : ''}
@@ -5475,13 +5540,15 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
       }
     }
 
+    function categoriesForCurrentStore(){ if(state.appMode==='store'&&state.currentStoreId==='dm') return CATEGORIES.filter(c=>c.id==='all'||Boolean(c.dmQuery)); return CATEGORIES; }
+
     function renderCategoriesPopup() {
       const grid = document.getElementById('categoriesPopupGrid');
       const infoEl = document.getElementById('catModalSelectedInfo');
       const sel = state.tempSelectedCategories;
       const isAll = sel.length === 0;
 
-      grid.innerHTML = CATEGORIES.map(c => {
+      grid.innerHTML = categoriesForCurrentStore().map(c => {
         const isActive = c.id === 'all' ? isAll : sel.includes(c.id);
         return `
           <button class="cat-popup-item ${c.id === 'all' ? 'all-item' : ''} ${isActive ? 'active' : ''}" data-pick-cat="${escHtml(c.id)}">
@@ -5973,7 +6040,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
         const detailKey = it.objectID ? makeProdMapKey(itemStore.id, it.objectID) : '';
 
         const storeTagHtml = showStoreTags
-          ? `<span class="r-store-mini-tag" style="background:${escHtml(itemStore.bannerBg)};color:${escHtml(itemStore.bannerText)};">${escHtml(itemStore.name)}</span>`
+          ? `<span class="r-store-mini-tag">${getStoreLogoSvg(itemStore.id)}</span>`
           : '';
 
         const qtySubLine = q > 1
@@ -5981,7 +6048,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
           : `<span>${escHtml(it.salesUnit || '1 Stück')}</span>`;
 
         const promoLine = (it.strikePrice && it.strikePrice > p)
-          ? `<div class="r-promo-line">AKTION ${escHtml(it.discountPct || '')} (statt ${fmtReceiptPrice(it.strikePrice)} | -${fmtReceiptPrice((it.strikePrice - p) * q)})</div>`
+          ? `<div class="r-promo-line"><span style="text-decoration:line-through;color:#94A3B8;">${fmtReceiptPrice(it.strikePrice)}</span> &nbsp; ${fmtReceiptPrice(p)}</div>`
           : (it.discountPct ? `<div class="r-promo-line">AKTION ${escHtml(it.discountPct)}</div>` : '');
 
         const pfandLine = it.depositValue > 0
@@ -6234,9 +6301,15 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
       }
 
       const store = getStoreById(prod.storeId);
-      document.getElementById('detailModalTitle').textContent = prod.brandName ? `${prod.brandName} — ${prod.name}` : prod.name;
+      document.getElementById('detailModalTitle').innerHTML = `${getStoreLogoSvg(prod.storeId)} <span>${escHtml(prod.name)}</span>`;
 
       const body = document.getElementById('detailModalBody');
+      if(Array.isArray(prod.storePrices)&&prod.storePrices.length){
+        const offers=[...prod.storePrices].sort((a,b)=>a.price-b.price);
+        body.innerHTML=`<div class="compare-detail-grid">${offers.map(o=>{const x=o.prod,st=getStoreById(o.storeId),link=x.productUrl||(st.siteSearchBase+encodeURIComponent(x.objectID));return `<article class="compare-detail-card"><header>${getStoreLogoSvg(st.id)}<strong>${escHtml(st.name)}</strong></header><img class="compare-detail-image" src="${escHtml(x.image||'')}" alt="${escHtml(x.name)}"><h3>${escHtml(x.name)}</h3><div class="compare-detail-price">${fmtEuro(x.price)}</div><p><strong>მწარმოებელი:</strong> ${escHtml(x.brandName||'—')}<br><strong>შეფუთვა / წონა:</strong> ${escHtml(x.salesUnit||'—')}${x.basePriceText?`<br><strong>ერთეულის ფასი:</strong> ${escHtml(x.basePriceText)}`:''}</p><div class="compare-detail-actions"><button class="btn-primary" data-compare-add="${escHtml(x.mapKey)}">${getIconSvg('plus',14)} ჩეკში დამატება</button><a class="mini-btn" target="_blank" rel="noopener" href="${escHtml(link)}">საიტზე ნახვა</a></div></article>`}).join('')}</div>`;
+        body.querySelectorAll('[data-compare-add]').forEach(btn=>btn.addEventListener('click',()=>{const x=state.productMap.get(btn.dataset.compareAdd)||offers.find(o=>o.mapKey===btn.dataset.compareAdd)?.prod;if(x){addProductToList(x);showToast(`„${x.name}“ დაემატა ჩეკში`);}}));
+        openModal('detailModal'); return;
+      }
       const thumbsHtml = prod.gallery.length > 1
         ? `<div class="detail-thumbs">${prod.gallery.map((u, idx) => `<img src="${escHtml(thumbUrl(u))}" data-full="${escHtml(u)}" class="${idx === 0 ? 'active' : ''}" />`).join('')}</div>`
         : '';
@@ -6246,6 +6319,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
 
       const infoRows = [
         `<strong>მაღაზია:</strong> ${escHtml(store.name)}`,
+        prod.brandName ? `<strong>მწარმოებელი:</strong> ${escHtml(prod.brandName)}` : '',
         prod.salesUnit ? `<strong>შეფუთვა / წონა:</strong> ${escHtml(prod.salesUnit)}` : '',
         prod.drainedWeight ? `<strong>წმინდა წონა:</strong> ${escHtml(prod.drainedWeight)}` : '',
         prod.basePriceText ? `<strong>ერთეულის ფასი:</strong> ${escHtml(prod.basePriceText)}` : '',
@@ -6267,7 +6341,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge" style="background:${escHtml(store.bannerBg)};color:${escHtml(store.bannerText)};">${escHtml(store.name)}</span>
+
               ${prod.discountPct ? `<span class="badge badge-discount">${escHtml(prod.discountPct)}</span>` : ''}
               ${prod.promoDateText ? `<span class="badge badge-offer">${escHtml(prod.promoDateText)}</span>` : ''}
               ${prod.extraBadge ? `<span class="badge badge-highlight">${escHtml(prod.extraBadge)}</span>` : ''}
@@ -6322,6 +6396,9 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
     document.getElementById('openStorePickerBtn').addEventListener('click', () => showLandingScreen('picker'));
     document.getElementById('backToChoiceBtn').addEventListener('click', () => showLandingScreen('choice'));
     document.getElementById('openCompareModeBtn').addEventListener('click', enterCompareMode);
+    document.getElementById('closeComparePicker').addEventListener('click',()=>closeModal('comparePickerModal'));
+    document.getElementById('comparePickerGrid').addEventListener('change',e=>{const box=e.target.closest('[data-picker-store]');if(!box)return;const id=box.dataset.pickerStore;comparePickerStores=box.checked?[...new Set([...comparePickerStores,id])]:comparePickerStores.filter(x=>x!==id);renderComparePicker();});
+    document.getElementById('startCompareBtn').addEventListener('click',startCompareMode);
     document.getElementById('returnLandingBtn').addEventListener('click', () => showLandingScreen('choice'));
     document.getElementById('openAllStoresSearchBtn').addEventListener('click', enterAllStoresSearchMode);
 
@@ -6342,6 +6419,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
       }
 
       const idx = state.compareStores.indexOf(sid);
+      if (idx >= 0 && state.compareStores.length <= 2) { showToast('შედარებისთვის მინიმუმ ორი მაღაზიაა საჭირო'); return; }
       if (idx >= 0) state.compareStores.splice(idx, 1);
       else state.compareStores.push(sid);
       renderCompareStoresBar();
@@ -6509,7 +6587,7 @@ meta.innerHTML = `${qLabel}<strong>${items.length}</strong> პროდუქ�
     document.getElementById('closeDetailModal').addEventListener('click', () => closeModal('detailModal'));
     document.getElementById('closeSysPopup').addEventListener('click', () => closeModal('systemPopupModal'));
 
-    ['categoriesModal', 'detailModal', 'systemPopupModal'].forEach(id => {
+    ['categoriesModal', 'detailModal', 'systemPopupModal', 'comparePickerModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
