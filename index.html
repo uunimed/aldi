@@ -3182,15 +3182,15 @@
     <div class="landing-container">
       <!-- Initial 3-Card Screen -->
       <div id="landingChoiceView" style="width:100%;">
-        <h1 class="landing-heading">აირჩიე სასურველი სერვისი</h1>
+        <h1 class="landing-heading">აირჩიე მაღაზია ან შეადარე ფასები</h1>
 
         <div class="choice-grid three-cols">
           <button class="choice-card" id="openStorePickerBtn">
             <div class="choice-visual">
               <div class="collage-logos-grid" id="collageLogosGrid"></div>
             </div>
-            <div class="choice-title">მაღაზია</div>
-            <div class="choice-sub">იმოგზაურე ერთ მაღაზიაში</div>
+            <div class="choice-title">მაღაზიები</div>
+            <div class="choice-sub">გახსენი სასურველი მაღაზიის ასორტიმენტი, აქციები და შეადგინე ჩეკი</div>
           </button>
 
           <button class="choice-card" id="openCompareModeBtn">
@@ -3224,8 +3224,8 @@
                 </svg>
               </div>
             </div>
-            <div class="choice-title">შედარება</div>
-            <div class="choice-sub">აირჩიე მაღაზიები და შეადარე ფასები</div>
+            <div class="choice-title">ფასების შედარება</div>
+            <div class="choice-sub">აირჩიე მაღაზიები და შეადარე მსგავსი პროდუქტების ფასები ერთ ბარათში</div>
           </button>
 
           <button class="choice-card" id="openAllStoresSearchBtn">
@@ -3270,8 +3270,8 @@
                 </svg>
               </div>
             </div>
-            <div class="choice-title">ყველა მაღაზია</div>
-            <div class="choice-sub">ეძებე პროდუქტი ყველა მაღაზიაში ერთად</div>
+            <div class="choice-title">ძებნა ყველა მაღაზიაში</div>
+            <div class="choice-sub">მოძებნე ნებისმიერი პროდუქტი ყველა მაღაზიაში ერთიანად</div>
           </button>
         </div>
       </div>
@@ -3428,11 +3428,11 @@
     <nav class="mobile-nav">
       <button id="mobCatalogBtn" class="active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        პროდუქტები
+        ასორტიმენტი
       </button>
       <button id="mobListBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-2.5-1.8L15 21l-3-2-3 2-2.5-1.8L4 21V3z"/></svg>
-        სია
+        ჩეკი / სია
         <span class="mobile-count-pill" id="mobCartBadge">0</span>
       </button>
     </nav>
@@ -3457,7 +3457,7 @@
         <div class="compare-picker-actions">
           <button class="mini-btn" id="selectAllCompareStoresBtn" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            ყველა
+            ყველას მონიშვნა
           </button>
           <button class="mini-btn" id="deselectAllCompareStoresBtn" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -3553,6 +3553,15 @@
       }
     };
 
+    const NORMA24_ALGOLIA = {
+      appId: 'GJMNGSO8U3',
+      apiKey: '32636fffd4f1ec53860f38c62aef12b3',
+      indexName: 'prod_norma_products_de',
+      get url() {
+        return `https://${this.appId.toLowerCase()}-dsn.algolia.net/1/indexes/*/queries?x-algolia-api-key=${this.apiKey}&x-algolia-application-id=${this.appId}`;
+      }
+    };
+
     const NORMA_ALGOLIA = {
       appId: '38YPRJ5JA3',
       apiKey: 'b5fdd2eef28d0df4adcf06809424f570',
@@ -3563,7 +3572,7 @@
     };
 
     const DM_API_BASE = 'https://product-search.services.dmtech.com/de/search';
-    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbxyI0dzkFZlzqGWFazNthDc4Fz9z9VGrF1fg1BINAAMNhxXPXtFrwdH5R0VDG4oPmQq2Q/exec';
+    const DM_CUSTOM_PROXY = 'https://script.google.com/macros/s/AKfycbyDK3pDfmmqKQWFBqRg2ijsH7Mt-lwYe_YZYI1n_CE73wrw_mSNelPYTcnMHpSLMPj8YA/exec';
 
     const firebaseConfig = {
       apiKey: "AIzaSyDA1BNG07_YIk9RXzH95NqjIYBhFXtND5U",
@@ -3592,7 +3601,8 @@
       rossmann: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rossmann_Logo.svg',
       norma: 'https://commons.wikimedia.org/wiki/Special:FilePath/Norma_Logo.svg',
       netto: 'https://commons.wikimedia.org/wiki/Special:FilePath/Netto_Marken-Discount_2018_logo.svg',
-      action: 'https://commons.wikimedia.org/wiki/Special:FilePath/Action_Nederland_Logo_2020.svg'
+      action: 'https://commons.wikimedia.org/wiki/Special:FilePath/Action_Nederland_Logo_2020.svg',
+      mixmarkt: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22122%22%20height%3D%2242%22%20viewBox%3D%220%200%20122%2042%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M107.689%201.8H14.3108C7.07427%201.8%201.20792%207.6391%201.20792%2014.842C1.20792%2022.0449%207.07427%2027.884%2014.3108%2027.884H107.689C114.926%2027.884%20120.792%2022.0449%20120.792%2014.842C120.792%207.6391%20114.926%201.8%20107.689%201.8Z%22%20fill%3D%22%23019BE1%22%20stroke%3D%22%23FEDC00%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M33.5011%2014.8658H33.3707L26.3779%205.95974H13.2135V7.72275C14.7057%207.70267%2016.4192%207.79598%2016.8296%208.00268C17.24%208.20939%2017.4194%208.65017%2017.3678%209.32498V17.4226C17.4185%2018.1167%2017.2409%2018.5719%2016.8351%2018.7883C16.4292%2019.0047%2014.3178%2019.1028%2012.8465%2019.0827V20.4762H25.5669V19.0827C24.1771%2019.1028%2022.1092%2019.0047%2021.7088%2018.7883C21.3084%2018.5719%2021.1308%2018.1167%2021.1761%2017.4226L21.1631%2010.1944H21.2936L29.5492%2020.592H33.3502L41.7598%2010.0209H41.8902L41.9076%2017.3058C41.9628%2018%2041.787%2018.4552%2041.3803%2018.6716C40.9735%2018.8879%2038.736%2018.9861%2037.204%2018.966V20.4762H54.464V18.966C52.9302%2018.9873%2050.8436%2018.8916%2050.4242%2018.6788C50.0047%2018.4661%2049.8217%2018.0084%2049.8752%2017.3058V9.4022C49.8199%208.69039%2049.9956%208.2271%2050.4024%208.01231C50.8092%207.79759%2052.5953%207.70106%2054.1273%207.72275V5.95974H40.8325L33.5011%2014.8658ZM57.1599%2020.4762H73.6624V19.0544C72.0245%2019.0745%2070.9844%2018.9763%2070.5423%2018.76C70.1002%2018.5436%2069.9081%2018.0884%2069.9661%2017.3942V9.30866C69.9081%208.60609%2070.1002%208.14843%2070.5423%207.93567C70.9844%207.72293%2072.0245%207.62721%2073.6624%207.64851V5.95974H57.1599V7.64851C58.7979%207.62721%2059.8379%207.72293%2060.28%207.93567C60.7221%208.14843%2060.9142%208.60609%2060.8562%209.30866V17.3942C60.9142%2018.0884%2060.7221%2018.5436%2060.28%2018.76C59.8379%2018.9763%2058.7979%2019.0745%2057.1599%2019.0544V20.4762ZM94.6971%2017.4032C95.0676%2017.6912%2095.3485%2017.9357%2095.5396%2018.1368C95.7308%2018.3379%2095.8268%2018.5052%2095.8278%2018.6387C95.8286%2018.8008%2095.6637%2018.9158%2095.3331%2018.9838C95.0024%2019.0517%2093.8555%2019.0847%2093.1823%2019.0827V20.4762H110.579V19.0827C109.675%2019.106%20106.894%2019.0111%20106.284%2018.798C105.673%2018.5848%20104.894%2018.1135%20103.946%2017.384L96.5403%2012.315L103.222%208.6428C104.046%208.16386%20104.592%208.11513%20105.04%207.96188C105.489%207.80868%20108.871%207.7387%20109.499%207.75195V5.95974H96.3318V7.75195C97.0049%207.75076%2099.0021%207.78696%2099.3328%207.86054C99.6635%207.93415%2099.8284%208.0524%2099.8275%208.21526C99.8275%208.42438%2099.6128%208.453%2099.004%208.83585L94.5261%2011.2297H94.4392L91.5315%209.27696C91.2044%209.01758%2090.9562%208.79799%2090.7868%208.61822C90.6174%208.43847%2090.5322%208.29126%2090.5313%208.17665C90.5304%208.0154%2090.6844%207.90359%2090.9934%207.84123C91.3023%207.77892%2093.003%207.74915%2093.6327%207.75195V5.95974H76.378V7.75195C77.2404%207.72946%2080.9305%207.80346%2081.4668%207.97395C82.0031%208.14448%2082.6808%208.54664%2083.4998%209.18044L89.6122%2013.6234L82.2387%2017.779C81.407%2018.2773%2080.7438%2018.6079%2080.2492%2018.7707C79.7545%2018.9336%2076.0628%2019.0084%2075.4486%2018.9952V20.4762H88.3195V18.9952C87.6427%2018.9976%2086.4813%2018.9686%2086.1252%2018.9083C85.7692%2018.8479%2085.5898%2018.7418%2085.5871%2018.5898C85.5862%2018.4844%2085.675%2018.3525%2085.8535%2018.194C86.0319%2018.0356%2086.3055%2017.8458%2086.6742%2017.6246L91.2212%2014.9746H91.3082L94.6971%2017.4032Z%22%20fill%3D%22%23FEDC00%22%2F%3E%3Cpath%20d%3D%22M104.372%2023.9219H17.628V39.11H104.372V23.9219Z%22%20fill%3D%22%23019BE1%22%20stroke%3D%22%23FEDC00%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21.5079%2035.3416V27.284H26.1596L31.6876%2032.9892C32.1974%2033.5205%2032.5691%2033.9181%2032.8027%2034.1819C33.0682%2033.8888%2033.4824%2033.4582%2034.0453%2032.8903L39.637%2027.284H43.7949V35.3416H40.8159V28.5976L34.0294%2035.3416H31.2415L24.4869%2028.4822V35.3416H21.5079ZM59.4866%2034.6216C58.4246%2034.9331%2057.4023%2035.1529%2056.42%2035.2812C55.4376%2035.4094%2054.3835%2035.4736%2053.2577%2035.4736C51.3991%2035.4736%2049.9707%2035.3169%2048.9724%2035.0036C47.9741%2034.6903%2047.4749%2034.29%2047.4749%2033.8027C47.4749%2033.5168%2047.6634%2033.2558%2048.0404%2033.0194C48.4174%2032.7831%2048.9113%2032.5935%2049.522%2032.4506C50.1327%2032.3077%2050.8203%2032.1996%2051.585%2032.1263C52.1479%2032.075%2052.9975%2032.0255%2054.1339%2031.9779C56.4492%2031.8826%2058.1537%2031.769%2059.2477%2031.6371C59.2583%2031.5015%2059.2636%2031.4154%2059.2636%2031.3788C59.2636%2030.9757%2058.9928%2030.6917%2058.4511%2030.5268C57.7183%2030.3033%2056.6297%2030.1916%2055.1853%2030.1916C53.8365%2030.1916%2052.8409%2030.2731%2052.1983%2030.4361C51.5558%2030.5992%2051.0805%2030.8878%2050.7725%2031.3018L47.9687%2031.1699C48.2236%2030.7559%2048.6431%2030.4215%2049.2273%2030.1668C49.8114%2029.9122%2050.6557%2029.7161%2051.7602%2029.5787C52.8648%2029.4413%2054.1445%2029.3726%2055.5995%2029.3726C57.0439%2029.3726%2058.2175%2029.4312%2059.1202%2029.5485C60.0229%2029.6658%2060.6867%2029.8132%2061.1115%2029.991C61.5364%2030.1687%2061.8337%2030.3931%2062.0037%2030.6642C62.0992%2030.8328%2062.147%2031.1369%2062.147%2031.5766V32.8958C62.147%2033.8155%2062.2081%2034.3972%2062.3302%2034.6409C62.4524%2034.8845%2062.694%2035.1181%2063.0551%2035.3416H60.0601C59.7627%2035.1364%2059.5716%2034.8964%2059.4866%2034.6216ZM59.2477%2032.4121C58.2068%2032.5586%2056.6456%2032.6832%2054.564%2032.7858C53.3852%2032.8445%2052.5515%2032.9104%2052.0629%2032.9837C51.5744%2033.057%2051.1974%2033.1642%2050.9318%2033.3052C50.6663%2033.4463%2050.5336%2033.603%2050.5336%2033.7752C50.5336%2034.039%2050.823%2034.2589%2051.4018%2034.4347C51.9806%2034.6106%2052.8276%2034.6986%2053.9427%2034.6986C55.0473%2034.6986%2056.0297%2034.6152%2056.8899%2034.4485C57.7502%2034.2818%2058.3821%2034.0537%2058.7857%2033.7642C59.0937%2033.5407%2059.2477%2033.2109%2059.2477%2032.7748V32.4121ZM66.5758%2035.3416V29.5045H69.1565V30.3894C69.815%2029.9754%2070.423%2029.7024%2070.9806%2029.5705C71.5382%2029.4386%2072.1515%2029.3726%2072.8206%2029.3726C73.787%2029.3726%2074.7694%2029.4789%2075.7678%2029.6914L74.7801%2030.6093C74.0791%2030.4664%2073.3782%2030.3949%2072.6772%2030.3949C72.0506%2030.3949%2071.4877%2030.46%2070.9886%2030.59C70.4894%2030.7201%2070.1336%2030.9006%2069.9212%2031.1314C69.6026%2031.4832%2069.4433%2031.868%2069.4433%2032.2857V35.3416H66.5758ZM77.5201%2035.3416V27.284H80.3877V31.8789L87.1741%2029.5045H90.886L84.4181%2031.6701L91.5391%2035.3416H88.0025L82.4109%2032.3571L80.3877%2033.0277V35.3416H77.5201ZM100.078%2034.4567L100.492%2035.3306C99.685%2035.3893%2098.9628%2035.4186%2098.3256%2035.4186C97.2848%2035.4186%2096.4776%2035.3618%2095.9041%2035.2482C95.3306%2035.1346%2094.9271%2034.9853%2094.6934%2034.8002C94.4598%2034.6152%2094.3429%2034.2259%2094.3429%2033.6323V30.274H92.2401V29.5045H94.3429V28.059L97.1945%2027.4654V29.5045H100.078V30.274H97.1945V33.6872C97.1945%2033.9694%2097.245%2034.1508%2097.3459%2034.2314C97.4468%2034.312%2097.6114%2034.3761%2097.8397%2034.4237C98.0681%2034.4714%2098.3946%2034.4952%2098.8195%2034.4952C99.1381%2034.4952%2099.5576%2034.4824%20100.078%2034.4567Z%22%20fill%3D%22%23FEDC00%22%2F%3E%3C%2Fsvg%3E'
     };
 
     const STORES = [
@@ -3604,9 +3614,10 @@
       { id: 'kaufland', name: 'Kaufland', categoryProfile: 'supermarket', bannerBg: '#E10915', bannerText: '#FFFFFF', dotColor: '#FECACA', active: true, siteSearchBase: 'https://filiale.kaufland.de/' },
       { id: 'penny', name: 'PENNY', categoryProfile: 'supermarket', bannerBg: '#CD1414', bannerText: '#FFFFFF', dotColor: '#FFD500', active: true, siteSearchBase: 'https://www.penny.de/' },
       { id: 'rossmann', name: 'ROSSMANN', categoryProfile: 'drugstore', bannerBg: '#C8102E', bannerText: '#FFFFFF', dotColor: '#FDA4AF', active: true, siteSearchBase: 'https://www.rossmann.de/de/search/?text=' },
-      { id: 'norma', name: 'NORMA', categoryProfile: 'supermarket', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma-online.de/de/suchergebnis?query=' },
+      { id: 'norma', name: 'NORMA', categoryProfile: 'norma', bannerBg: '#DC2626', bannerText: '#FFFFFF', dotColor: '#FDE047', active: true, siteSearchBase: 'https://www.norma24.de/de/suche?q=' },
       { id: 'netto', name: 'Netto', categoryProfile: 'supermarket', bannerBg: '#E30613', bannerText: '#FFE500', dotColor: '#FFE500', active: true, siteSearchBase: 'https://www.netto-online.de/INTERSHOP/web/WFS/Plus-NettoDE-Site/de_DE/-/EUR/ViewMMPParametricSearch-SimpleOfferSearch?SearchTerm=' },
-      { id: 'action', name: 'Action', categoryProfile: 'action', bannerBg: '#001489', bannerText: '#FFFFFF', dotColor: '#62B5E5', active: true, siteSearchBase: 'https://www.action.com/de-de/search/?q=' }
+      { id: 'action', name: 'Action', categoryProfile: 'action', bannerBg: '#001489', bannerText: '#FFFFFF', dotColor: '#62B5E5', active: true, siteSearchBase: 'https://www.action.com/de-de/search/?q=' },
+      { id: 'mixmarkt', name: 'Mix Markt', categoryProfile: 'mixmarkt', bannerBg: '#019BE1', bannerText: '#FEDC00', dotColor: '#FEDC00', active: true, siteSearchBase: 'https://www.mixmarkt-express.eu/index.php?route=product/search&language=de-de&search=' }
     ];
 
     function getStoreById(storeId) {
@@ -3621,7 +3632,7 @@
     }
 
     // Strict non-food blocklist so clothing/tools/household NEVER leak into food categories
-    const NON_FOOD_BLOCK_RE = /\b(t-shirt|shirt|sweatshirt|hoodie|pullover|hose|jeans|jacke|mantel|socken|strümpfe|schuhe|sneaker|stiefel|hausschuhe|kleid|rock|pyjama|schlafanzug|bademantel|mütze|schal|leggings|unterwäsche|boxershorts|bh|topf|pfanne|bohrmaschine|akkuschrauber|schrauber|lampe|leuchte|kissen|decke|bettwäsche|handtuch|tischdecke|teppich|gardine|rucksack|koffer|spielzeug|puppe|werkzeug|gartenstuhl|fahrrad|smartphone|kopfhörer|staubsauger|bügeleisen|waschmaschine|fön|rasierer|parfüm|duschgel|shampoo|spülung|zahnpasta|waschmittel|weichspüler|scheuermilch|reiniger|spülmittel|toilettenpapier|küchentücher|müllbeutel|katzenstreu|feuerwerk|rakete|batterie|böller|wärmflasche|blutdruck|inhalator|regal|schrank|kommode|matratze|textil|baumwolle|polyester|damen|herren|kinder-?t-?shirt)\b/i;
+    const NON_FOOD_BLOCK_RE = /\b(t-shirt|shirt|sweatshirt|hoodie|pullover|hose|jeans|jacke|mantel|socken|strümpfe|schuhe|sneaker|stiefel|hausschuhe|kleid|rock|pyjama|schlafanzug|bademantel|mütze|schal|leggings|unterwäsche|boxershorts|bh|topf|milchtopf|simmertopf|kochtopf|topfset|topf-set|kombiservice|geschirr|töpfe|pfanne|bohrmaschine|akkuschrauber|schrauber|lampe|leuchte|kissen|decke|bettwäsche|handtuch|tischdecke|teppich|gardine|rucksack|koffer|spielzeug|puppe|werkzeug|gartenstuhl|fahrrad|smartphone|kopfhörer|staubsauger|bügeleisen|waschmaschine|fön|rasierer|parfüm|duschgel|shampoo|spülung|zahnpasta|waschmittel|weichspüler|scheuermilch|reiniger|spülmittel|toilettenpapier|küchentücher|müllbeutel|katzenstreu|feuerwerk|rakete|batterie|böller|wärmflasche|blutdruck|inhalator|regal|schrank|kommode|matratze|textil|baumwolle|polyester|damen|herren|kinder-?t-?shirt)\b/i;
 
     const CATEGORY_PROFILES = {
       supermarket: [
@@ -3679,6 +3690,35 @@
         { id: 'technik', label: 'ელექტრონიკა და კაბელები', query: 'Kabel', searchTerm: 'Kabel', lvl0: null, icon: 'flame', food: false, includeRe: /kabel|usb|lade|akku|batterie|powerbank|kopfhörer|lautsprecher|led|adapter|stecker/i },
         { id: 'snacks', label: 'სნექები და სასმელები', query: 'Schokolade', searchTerm: 'Schokolade', lvl0: null, icon: 'cup', food: true, includeRe: /schokolade|keks|chips|bonbon|riegel|nüsse|kaffee|tee|getränk|energy|wasser|saft|haribo|snack/i },
         { id: 'tier', label: 'ცხოველებისთვის', query: 'Katze', searchTerm: 'Katze', lvl0: null, icon: 'paw', food: false, includeRe: /katze|hund|tier|futter|snack|spielzeug|napf|leine/i }
+      ],
+
+      norma: [
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
+        { id: 'lebensmittel', label: 'საკვები და მარაგი', query: '', searchTerm: 'Lebensmittel', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'box', food: true },
+        { id: 'kaffee_tee', label: 'ყავა, ჩაი და ტკბილეული', query: 'Kaffee', searchTerm: 'Kaffee', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'cup', food: true, includeRe: /kaffee|espresso|cappuccino|tee|kakao|schoko|keks|praline|bonbon|süß|snack|riegel|honig|marmelade/i },
+        { id: 'wein_alkohol', label: 'ღვინო და ალკოჰოლი', query: 'Wein', searchTerm: 'Wein', lvl0: 'Lebensmittel & Getränke', normaFacet: 'categories.lvl0:Lebensmittel & Getränke', icon: 'bottle', food: true, includeRe: /wein|rotwein|weißwein|rosé|sekt|prosecco|champagne|bier|whisky|rum|gin|vodka|likör|glühwein/i },
+        { id: 'drogerie', label: 'დროგერია და მოვლა', query: '', searchTerm: 'Drogerie', lvl0: 'Drogerie', normaFacet: 'categories.lvl0:Drogerie', icon: 'sparkle', food: false },
+        { id: 'haushalt', label: 'სამზარეულო და საოჯახო', query: '', searchTerm: 'Haushalt', lvl0: 'Haushalt', normaFacet: 'categories.lvl0:Haushalt', icon: 'home', food: false },
+        { id: 'tier', label: 'ცხოველთა საკვები და მოვლა', query: '', searchTerm: 'Tierbedarf', lvl0: 'Haustier & Tierbedarf', normaFacet: 'categories.lvl0:Haustier & Tierbedarf', icon: 'paw', food: false },
+        { id: 'elektronik', label: 'ელექტრონიკა და განათება', query: '', searchTerm: 'Elektronik', lvl0: 'Elektronik', normaFacet: 'categories.lvl0:Elektronik', icon: 'star', food: false },
+        { id: 'baumarkt_garten', label: 'ხელსაწყოები და ბაღი', query: '', searchTerm: 'Baumarkt', lvl0: 'Baumarkt', normaFacet: 'categories.lvl0:Baumarkt', icon: 'flame', food: false },
+        { id: 'moebel', label: 'ავეჯი და დეკორი', query: '', searchTerm: 'Möbel', lvl0: 'Möbel & Einrichtung', normaFacet: 'categories.lvl0:Möbel & Einrichtung', icon: 'utensils', food: false }
+      ],
+
+      mixmarkt: [
+        { id: 'all', label: 'ყველა კატეგორია', query: '', searchTerm: '', lvl0: null, icon: 'grid', food: false },
+        { id: 'milch', label: 'რძე, ყველი და კვერცხი', query: 'Milch', searchTerm: 'Milch', lvl0: 'Milch, Käse & Eier', mixUrl: 'https://www.mixmarkt-express.eu/milch-kaese-und-eier', icon: 'drop', food: true },
+        { id: 'fleisch', label: 'ხორცი და ძეხვეული', query: 'Wurst', searchTerm: 'Wurst', lvl0: 'Fleisch & Wurstwaren', mixUrl: 'https://www.mixmarkt-express.eu/fleisch-und-wurstwaren', icon: 'flame', food: true },
+        { id: 'fisch', label: 'თევზი და ზღვის პროდუქტები', query: 'Fisch', searchTerm: 'Fisch', lvl0: 'Fisch & Meeresfrüchte', mixUrl: 'https://www.mixmarkt-express.eu/fisch-und-meeresfruechte', icon: 'wave', food: true },
+        { id: 'obst', label: 'ხილი და ბოსტნეული', query: 'Obst', searchTerm: 'Obst', lvl0: 'Obst & Gemüse', mixUrl: 'https://www.mixmarkt-express.eu/obst-und-gemuese', icon: 'leaf', food: true },
+        { id: 'konserven', label: 'კონსერვები და მწნილები', query: 'Konserven', searchTerm: 'Konserven', lvl0: 'Konserven & Eingemachtes', mixUrl: 'https://www.mixmarkt-express.eu/konserven-und-eingemachtes', icon: 'box', food: true },
+        { id: 'backwaren', label: 'პური, საცხობი და ცომეული', query: 'Brot', searchTerm: 'Brot', lvl0: 'Backwaren, Brot & Teigwaren', mixUrl: 'https://www.mixmarkt-express.eu/backwaren-brot-und-teigwaren', icon: 'wheat', food: true },
+        { id: 'fertig', label: 'მზა კერძები და სოუსები', query: 'Sauce', searchTerm: 'Sauce', lvl0: 'Fertiggerichte & Beilagen', mixUrl: 'https://www.mixmarkt-express.eu/fertiggerichte-und-beilagen', icon: 'utensils', food: true },
+        { id: 'snacks', label: 'ტკბილეული და სნექები', query: 'Schokolade', searchTerm: 'Schokolade', lvl0: 'Süßwaren & Snacks', mixUrl: 'https://www.mixmarkt-express.eu/suesswaren-und-snacks', icon: 'star', food: true },
+        { id: 'getraenke', label: 'სასმელები და ალკოჰოლი', query: 'Getränke', searchTerm: 'Getränke', lvl0: 'Getränke & Spirituosen', mixUrl: 'https://www.mixmarkt-express.eu/getraenke-und-spirituosen', icon: 'cup', food: true },
+        { id: 'vorraete', label: 'ზეთი, ბურღულეული და სუნელები', query: 'Öl', searchTerm: 'Öl', lvl0: 'Öl, Getreide & Gewürze', mixUrl: 'https://www.mixmarkt-express.eu/oel-getreide-und-gewuerze', icon: 'sprout', food: true },
+        { id: 'tiefkuehl', label: 'გაყინული პროდუქტები', query: 'Pelmeni', searchTerm: 'Pelmeni', lvl0: 'Tiefkühl', mixUrl: 'https://www.mixmarkt-express.eu/tiefkuehl', icon: 'snow', food: true },
+        { id: 'sonstiges', label: 'საოჯახო და სხვა', query: 'Haushalt', searchTerm: 'Haushalt', lvl0: 'Sonstiges', mixUrl: 'https://www.mixmarkt-express.eu/sonstiges', icon: 'home', food: false }
       ]
     };
 
@@ -3753,7 +3793,7 @@
     const state = {
       appMode: 'landing', // 'landing' | 'store' | 'compare' | 'all_search'
       currentStoreId: 'aldi_nord',
-      compareStores: ['aldi_nord', 'edeka', 'kaufland'],
+      compareStores: ['aldi_nord', 'lidl', 'edeka', 'rossmann'],
       tempCompareStores: [],
 
       viewMode: 'catalog',
@@ -4766,105 +4806,342 @@
       },
 
       norma: {
-        async search(query, page = 0, hitsPerPage = 40) {
-          const rawQ = (query || '').trim();
-          const q = rawQ || 'Milch';
+        _stripHtmlBullets(rawHtml) {
+          if (!rawHtml) return '';
+          return String(rawHtml)
+            .replace(/<\/li>\s*<li>/gi, ' • ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        },
+
+        _parseNorma24Hit(hit, idx, fallbackQuery = '') {
+          const id = String(hit.objectID || hit.articleNumber || `n24_${idx}`);
+          const price = parseAnyPrice(hit.price);
+          if (!(price > 0)) return null;
+
+          const rrp = parseAnyPrice(hit.rrp);
+          const strikePrice = (rrp > price) ? rrp : null;
+          let discountNum = Number(hit.discount) || 0;
+          if (!discountNum && strikePrice) {
+            discountNum = Math.round((1 - price / strikePrice) * 100);
+          }
+          const hasDiscount = discountNum > 0 || Boolean(strikePrice) || Boolean(hit.promotion);
+
+          const lvl0Val = hit.categories?.lvl0
+            || (hit.categoryPath ? String(hit.categoryPath).split('>')[0].trim() : '');
+          const lvl1Val = hit.categories?.lvl1 || hit.categoryPath || '';
+          const catStr = `${lvl0Val} ${lvl1Val} ${hit.name || ''}`.toLowerCase();
+
+          const isFoodCat = /lebensmittel/i.test(lvl0Val);
+          const isAlcoholOrSoft = /wein|sekt|prosecco|champagne|bier|vodka|wodka|whisky|whiskey|rum|gin|likör|spirituose|cola|limonade|wasser|saft|energy/i.test(catStr);
+          const vatClass = (isFoodCat && !isAlcoholOrSoft) ? 'A' : 'B';
+
+          const cleanPromoBullets = this._stripHtmlBullets(hit.promotionText);
+          const shortDesc = String(hit.shortDescription || '').trim() || cleanPromoBullets;
+          const longDesc = String(hit.description || '').replace(/\s+/g, ' ').trim();
+          const unitStr = String(hit.unitPrice || '').trim();
+          const salesUnit = (unitStr && unitStr.toLowerCase() !== '1 stück') ? unitStr : '';
+
+          const avail = String(hit.availability || '').trim();
+          const extraBadge = avail && !/auf lager/i.test(avail)
+            ? avail
+            : (hit.promotion && !discountNum ? 'Aktion' : '');
+
+          const parsed = {
+            storeId: 'norma',
+            storeName: 'NORMA',
+            objectID: id,
+            mapKey: makeProdMapKey('norma', id),
+            productUrl: hit.productUrl || `https://www.norma24.de/de/suche?q=${encodeURIComponent(fallbackQuery || hit.name || '')}`,
+            name: String(hit.name || 'უცნობი პროდუქტი').trim(),
+            brandName: String(hit.brand || 'NORMA24').trim(),
+            salesUnit,
+            price,
+            strikePrice,
+            strikeLabel: strikePrice ? 'UVP' : '',
+            discountPct: discountNum > 0 ? `-${discountNum} %` : (hasDiscount ? 'აქცია' : null),
+            discountNum,
+            hasDiscount,
+            extraBadge,
+            isAngebote: hasDiscount,
+            validFromIso: '',
+            validUntilIso: '',
+            promoDateText: '',
+            promoDateKey: 'ongoing',
+            promoDateGroupTitle: 'მიმდინარე ფასდაკლებები NORMA24-ში',
+            basePriceText: unitStr && /\//.test(unitStr) ? unitStr : '',
+            depositValue: 0,
+            vatClass,
+            isCooling: /gekühlt|kühlregal/i.test(`${hit.name || ''} ${shortDesc}`),
+            isFreezing: /tiefkühl|gefroren/i.test(`${hit.name || ''} ${shortDesc}`),
+            nutriScore: '',
+            shortDescription: shortDesc,
+            longDescription: longDesc,
+            drainedWeight: '',
+            image: String(hit.image || '').trim(),
+            gallery: hit.image ? [String(hit.image).trim()] : [],
+            seals: hit.energyImage ? [String(hit.energyImage).trim()] : [],
+            lvl0: lvl0Val ? [lvl0Val] : [],
+            lvl1: lvl1Val ? [lvl1Val] : []
+          };
+
+          state.productMap.set(parsed.mapKey, parsed);
+          return parsed;
+        },
+
+        _parseNormaFilialeHit(hit, idx, fallbackQuery = '') {
+          const id = `fil_${String(hit.objectID || hit.articleNumber || idx)}`;
+          const price = parseGermanPrice(hit.price);
+          if (!(price > 0)) return null;
+
+          const discountText = String(hit.txtEinklinker || hit.txtBilliger || '').trim();
+          const discMatch = discountText.match(/(\d+)\s*%/);
+          const discountNum = discMatch ? Number(discMatch[1]) : 0;
+          const hasDiscount = discountNum > 0 || Boolean(hit.sOfferDate);
+          const cleanDesc = String(hit.description || '').replace(/\s+/g, ' ').trim();
+          const isCooling = /kühl|kühlregal/i.test(`${hit.subTopic || ''} ${hit.txtAuslobung || ''}`);
+          const isSeifeOrReiniger = /seife|reiniger|scheuermilch|waschmittel/i.test(`${hit.name || ''} ${cleanDesc}`);
+
+          const parsed = {
+            storeId: 'norma',
+            storeName: 'NORMA',
+            objectID: id,
+            mapKey: makeProdMapKey('norma', id),
+            productUrl: hit.productUrl || `https://www.norma-online.de/de/suchergebnis?query=${encodeURIComponent(fallbackQuery)}`,
+            name: String(hit.name || 'უცნობი პროდუქტი').trim(),
+            brandName: String(hit.brand || 'NORMA Filiale').trim(),
+            salesUnit: String(hit.txtInhaltLang || hit.txtInhalt || '').trim(),
+            price,
+            strikePrice: null,
+            strikeLabel: '',
+            discountPct: discountNum > 0 ? `-${discountNum} %` : (hasDiscount ? 'აქცია' : null),
+            discountNum,
+            hasDiscount,
+            extraBadge: 'Filiale',
+            isAngebote: hasDiscount,
+            validFromIso: '',
+            validUntilIso: '',
+            promoDateText: hit.sOfferDate ? `აქცია: ${hit.sOfferDate}` : '',
+            promoDateKey: hit.sOfferDate || 'ongoing',
+            promoDateGroupTitle: hit.sOfferDate ? `ფილიალის აქცია ${hit.sOfferDate}` : 'მიმდინარე აქციები NORMA-ში',
+            basePriceText: String(hit.txtGrundpreis || '').trim(),
+            depositValue: 0,
+            vatClass: isSeifeOrReiniger ? 'B' : 'A',
+            isCooling,
+            isFreezing: false,
+            nutriScore: '',
+            shortDescription: cleanDesc,
+            longDescription: '',
+            drainedWeight: '',
+            image: String(hit.image || '').trim(),
+            gallery: hit.image ? [String(hit.image).trim()] : [],
+            seals: [],
+            lvl0: hit.categoryPath ? [hit.categoryPath] : ['Lebensmittel & Getränke'],
+            lvl1: hit.subTopic ? [hit.subTopic] : []
+          };
+
+          state.productMap.set(parsed.mapKey, parsed);
+          return parsed;
+        },
+
+        async _queryNorma24(requests) {
+          const resp = await fetch(NORMA24_ALGOLIA.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ requests })
+          });
+          if (!resp.ok) throw new Error(`NORMA24 HTTP ${resp.status}`);
+          return resp.json();
+        },
+
+        async _queryNormaFiliale(query, hitsPerPage = 25) {
           const params = new URLSearchParams({
             filters: 'regions:GER',
             hitsPerPage: String(hitsPerPage),
-            page: String(page),
-            query: q
+            page: '0',
+            query
           }).toString();
 
           const resp = await fetch(NORMA_ALGOLIA.url, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-algolia-application-id': NORMA_ALGOLIA.appId,
-              'x-algolia-api-key': NORMA_ALGOLIA.apiKey
-            },
+            headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify({
               requests: [{ indexName: NORMA_ALGOLIA.indexName, params }]
             })
           });
-          if (!resp.ok) throw new Error(`NORMA HTTP ${resp.status}`);
+          if (!resp.ok) return [];
           const data = await resp.json();
-          const res = data?.results?.[0] || {};
-
-          const items = (res.hits || []).map((hit, idx) => {
-            const id = String(hit.objectID || hit.articleNumber || idx);
-            const price = parseGermanPrice(hit.price);
-            const discountText = String(hit.txtEinklinker || hit.txtBilliger || '').trim();
-            const discMatch = discountText.match(/(\d+)\s*%/);
-            const discountNum = discMatch ? Number(discMatch[1]) : 0;
-            const hasDiscount = discountNum > 0 || Boolean(hit.sOfferDate);
-
-            const cleanDesc = String(hit.description || '').replace(/\s+/g, ' ').trim();
-            const isCooling = /kühl|kühlregal/i.test(`${hit.subTopic || ''} ${hit.txtAuslobung || ''}`);
-            const isSeifeOrReiniger = /seife|reiniger|scheuermilch|waschmittel/i.test(`${hit.name || ''} ${cleanDesc}`);
-
-            const parsed = {
-              storeId: 'norma',
-              storeName: 'NORMA',
-              objectID: id,
-              mapKey: makeProdMapKey('norma', id),
-              productUrl: hit.productUrl || `https://www.norma-online.de/de/suchergebnis?query=${encodeURIComponent(q)}`,
-              name: String(hit.name || 'უცნობი პროდუქტი').trim(),
-              brandName: String(hit.brand || 'NORMA').trim(),
-              salesUnit: String(hit.txtInhaltLang || hit.txtInhalt || '').trim(),
-              price,
-              strikePrice: null,
-              strikeLabel: '',
-              discountPct: discountNum > 0 ? `-${discountNum}%` : (hasDiscount ? 'აქცია' : null),
-              discountNum,
-              hasDiscount,
-              extraBadge: hit.txtAuslobung && /ständig/i.test(hit.txtAuslobung) ? '' : String(hit.txtTermin || '').trim(),
-              isAngebote: hasDiscount,
-              validFromIso: '',
-              validUntilIso: '',
-              promoDateText: hit.sOfferDate ? `აქცია: ${hit.sOfferDate}` : '',
-              promoDateKey: hit.sOfferDate || 'ongoing',
-              promoDateGroupTitle: hit.sOfferDate ? `აქცია ${hit.sOfferDate}` : 'მიმდინარე აქციები NORMA-ში',
-              basePriceText: String(hit.txtGrundpreis || '').trim(),
-              depositValue: 0,
-              vatClass: isSeifeOrReiniger ? 'B' : 'A',
-              isCooling,
-              isFreezing: false,
-              nutriScore: '',
-              shortDescription: cleanDesc,
-              longDescription: '',
-              drainedWeight: '',
-              image: hit.image || '',
-              gallery: hit.image ? [hit.image] : [],
-              seals: [],
-              lvl0: hit.categoryPath ? [hit.categoryPath] : [],
-              lvl1: hit.subTopic ? [hit.subTopic] : []
-            };
-
-            state.productMap.set(parsed.mapKey, parsed);
-            return parsed;
-          });
-
-          return { items, nbPages: res.nbPages || 1 };
+          const hits = data?.results?.[0]?.hits || [];
+          return hits.map((h, i) => this._parseNormaFilialeHit(h, i, query)).filter(Boolean);
         },
+
+        async search(query, page = 0, hitsPerPage = 40) {
+          const rawQ = (query || '').trim();
+          const q = rawQ;
+
+          // Query Norma24 (both general & Lebensmittel & Getränke so food searches aren't buried under cookware)
+          const n24Requests = [
+            { indexName: NORMA24_ALGOLIA.indexName, query: q, hitsPerPage, page }
+          ];
+          if (q && page === 0) {
+            n24Requests.push({
+              indexName: NORMA24_ALGOLIA.indexName,
+              query: q,
+              hitsPerPage: Math.min(30, hitsPerPage),
+              page: 0,
+              facetFilters: [['categories.lvl0:Lebensmittel & Getränke', 'categories.lvl0:Drogerie']]
+            });
+          }
+
+          const tasks = [this._queryNorma24(n24Requests)];
+          if (page === 0 && q) {
+            tasks.push(this._queryNormaFiliale(q, 25));
+          }
+
+          const settled = await Promise.allSettled(tasks);
+          const merged = [];
+          const seen = new Set();
+          let nbPages = 1;
+
+          const pushUnique = (item) => {
+            if (!item || seen.has(item.mapKey)) return;
+            seen.add(item.mapKey);
+            merged.push(item);
+          };
+
+          // 1. Filiale fresh/grocery matches first (if available)
+          if (settled[1] && settled[1].status === 'fulfilled') {
+            (settled[1].value || []).forEach(pushUnique);
+          }
+
+          // 2. Norma24 Lebensmittel/Drogerie hits prioritized, then all Norma24 hits
+          if (settled[0] && settled[0].status === 'fulfilled') {
+            const results = settled[0].value?.results || [];
+            const mainRes = results[0] || {};
+            const foodRes = results[1] || null;
+            nbPages = mainRes.nbPages || 1;
+
+            if (foodRes && Array.isArray(foodRes.hits)) {
+              foodRes.hits.forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, q)));
+            }
+            (mainRes.hits || []).forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, q)));
+          } else if (merged.length === 0) {
+            throw settled[0]?.reason || new Error('NORMA search failed');
+          }
+
+          return { items: merged, nbPages };
+        },
+
         async fetchCategory(cat) {
-          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'Milch';
-          const res = await this.search(q, 0, 40);
-          return strictFilterCategoryItems(res.items, cat);
+          const req = {
+            indexName: NORMA24_ALGOLIA.indexName,
+            query: cat.query || '',
+            hitsPerPage: 48,
+            page: 0
+          };
+
+          if (cat.normaFacet) {
+            req.facetFilters = [[cat.normaFacet]];
+          } else if (cat.food) {
+            req.query = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || '';
+            req.facetFilters = [['categories.lvl0:Lebensmittel & Getränke']];
+          } else {
+            req.query = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || '';
+          }
+
+          const tasks = [this._queryNorma24([req])];
+          if (cat.food && cat.searchTerm) {
+            tasks.push(this._queryNormaFiliale(cat.searchTerm, 20));
+          }
+
+          const settled = await Promise.allSettled(tasks);
+          const merged = [];
+          const seen = new Set();
+
+          const pushUnique = (item) => {
+            if (!item || seen.has(item.mapKey)) return;
+            seen.add(item.mapKey);
+            merged.push(item);
+          };
+
+          if (settled[1] && settled[1].status === 'fulfilled') {
+            (settled[1].value || []).forEach(pushUnique);
+          }
+          if (settled[0] && settled[0].status === 'fulfilled') {
+            const hits = settled[0].value?.results?.[0]?.hits || [];
+            hits.forEach((h, i) => pushUnique(this._parseNorma24Hit(h, i, req.query)));
+          }
+
+          return cat.normaFacet && !cat.includeRe ? merged : strictFilterCategoryItems(merged, cat);
         },
+
         async fetchPromos() {
-          const res = await this.search('Angebote', 0, 80);
-          return res.items.filter(p => p.hasDiscount).map(p => {
+          const n24Reqs = [
+            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', hitsPerPage: 80, page: 0 },
+            { indexName: NORMA24_ALGOLIA.indexName, query: '', filters: 'discount > 0', facetFilters: [['categories.lvl0:Lebensmittel & Getränke', 'categories.lvl0:Drogerie']], hitsPerPage: 60, page: 0 }
+          ];
+
+          const settled = await Promise.allSettled([
+            this._queryNorma24(n24Reqs),
+            this._queryNormaFiliale('Angebote', 40)
+          ]);
+
+          const combined = new Map();
+          const addPromo = (p) => {
+            if (!p || !p.hasDiscount || combined.has(p.mapKey)) return;
             p.promoCategoryLabel = inferPromoCategoryLabel(p);
-            return p;
-          });
+            combined.set(p.mapKey, p);
+          };
+
+          if (settled[1] && settled[1].status === 'fulfilled') {
+            (settled[1].value || []).forEach(addPromo);
+          }
+          if (settled[0] && settled[0].status === 'fulfilled') {
+            const results = settled[0].value?.results || [];
+            // Prioritize food/drogerie deals first, then general deals
+            (results[1]?.hits || []).forEach((h, i) => addPromo(this._parseNorma24Hit(h, i, '')));
+            (results[0]?.hits || []).forEach((h, i) => addPromo(this._parseNorma24Hit(h, i, '')));
+          }
+
+          return Array.from(combined.values());
         },
+
         async fetchByIds(ids) {
           const found = new Map();
-          const res = await this.search('Milch', 0, 80);
-          res.items.forEach(p => {
-            if (ids.includes(String(p.objectID))) found.set(String(p.objectID), p);
-          });
+          const n24Ids = ids.filter(id => !String(id).startsWith('fil_'));
+          const filIds = ids.filter(id => String(id).startsWith('fil_'));
+
+          if (n24Ids.length > 0) {
+            try {
+              const reqs = n24Ids.map(id => ({
+                indexName: NORMA24_ALGOLIA.indexName,
+                query: String(id),
+                hitsPerPage: 3
+              }));
+              for (let i = 0; i < reqs.length; i += 25) {
+                const data = await this._queryNorma24(reqs.slice(i, i + 25));
+                (data.results || []).forEach((res, idx) => {
+                  const targetId = String(n24Ids[i + idx]);
+                  const exact = (res.hits || []).find(h => String(h.objectID) === targetId || String(h.articleNumber) === targetId);
+                  if (exact) {
+                    const parsed = this._parseNorma24Hit(exact, idx, targetId);
+                    if (parsed) found.set(targetId, parsed);
+                  }
+                });
+              }
+            } catch (e) {}
+          }
+
+          if (filIds.length > 0) {
+            try {
+              const filItems = await this._queryNormaFiliale('', 60);
+              filItems.forEach(p => {
+                if (filIds.includes(String(p.objectID))) found.set(String(p.objectID), p);
+              });
+            } catch (e) {}
+          }
+
           return found;
         }
       },
@@ -5596,6 +5873,341 @@
           });
           return found;
         }
+      },
+
+      mixmarkt: {
+        async _fetchViaProxy(targetUrl) {
+          const candidates = [];
+          if (DM_CUSTOM_PROXY) {
+            candidates.push(`${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(targetUrl)}`);
+          }
+          candidates.push(
+            `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+            `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+          );
+
+          let lastErr = null;
+          for (const url of candidates) {
+            try {
+              const resp = await fetch(url);
+              if (!resp.ok) throw new Error(`Mix Markt HTTP ${resp.status}`);
+              const text = await resp.text();
+              if (text && (text.includes('product-thumb') || text.includes('product-list') || text.trim().startsWith('[') || text.includes('mixmarkt-express'))) {
+                return text;
+              }
+              throw new Error('Empty or blocked response');
+            } catch (err) {
+              lastErr = err;
+            }
+          }
+          throw lastErr || new Error('Mix Markt unavailable');
+        },
+
+        _resolveUrl(raw) {
+          const s = String(raw || '').trim();
+          if (!s) return '';
+          if (s.startsWith('http://') || s.startsWith('https://')) return s;
+          if (s.startsWith('//')) return `https:${s}`;
+          return `https://www.mixmarkt-express.eu/${s.replace(/^\/+/, '')}`;
+        },
+
+        _splitContents(rawContents) {
+          const clean = String(rawContents || '')
+            .replace(/^Inhalt:\s*/i, '')
+            .replace(/\*/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!clean) return { salesUnit: '', basePriceText: '' };
+          const m = clean.match(/^([^(]+)\(([^)]+)\)/);
+          if (m) {
+            return {
+              salesUnit: m[1].trim(),
+              basePriceText: m[2].trim()
+            };
+          }
+          return { salesUnit: clean, basePriceText: '' };
+        },
+
+        _parseHtml(html, searchQuery = '', categoryLabel = '', isPromoPage = false) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const items = [];
+          const seenKeys = new Set();
+
+          const thumbs = Array.from(doc.querySelectorAll('#product-list .product-thumb, .product-thumb'));
+          thumbs.forEach((el, idx) => {
+            const nameEl = el.querySelector('.product-list-name, .product-list-title a, h4 a');
+            const name = (nameEl?.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!name) return;
+
+            const idInput = el.querySelector('input[name="product_id"]');
+            const formEl = el.querySelector('form[data-poroduct-id], form[data-product-id]');
+            const hrefRaw = nameEl?.getAttribute('href') || el.querySelector('.image a')?.getAttribute('href') || '';
+            const slugId = hrefRaw.split('/').filter(Boolean).slice(-2, -1)[0] || `mm_${idx}`;
+            const id = String(
+              idInput?.getAttribute('value') ||
+              formEl?.getAttribute('data-poroduct-id') ||
+              formEl?.getAttribute('data-product-id') ||
+              slugId
+            ).trim();
+
+            const priceWrap = el.querySelector('.price');
+            const newPriceEl = priceWrap?.querySelector('.price-new, .price-special, .special-price');
+            const oldPriceEl = priceWrap?.querySelector('.price-old, del, s');
+            const regPriceEl = priceWrap?.querySelector('.price-regular');
+
+            let price = 0;
+            let strikePrice = null;
+
+            if (newPriceEl) {
+              price = parseAnyPrice(newPriceEl.textContent);
+              const oldVal = oldPriceEl ? parseAnyPrice(oldPriceEl.textContent) : 0;
+              if (oldVal > price && price > 0) strikePrice = oldVal;
+            } else if (regPriceEl) {
+              price = parseAnyPrice(regPriceEl.textContent);
+              const oldVal = oldPriceEl ? parseAnyPrice(oldPriceEl.textContent) : 0;
+              if (oldVal > price && price > 0) strikePrice = oldVal;
+            } else if (priceWrap) {
+              const clone = priceWrap.cloneNode(true);
+              clone.querySelectorAll('.price-tax').forEach(n => n.remove());
+              price = parseAnyPrice(clone.textContent);
+            }
+
+            if (!(price > 0)) return;
+
+            const markers = Array.from(el.querySelectorAll('.marker_container .marker'));
+            let isCooling = false;
+            let isFreezing = false;
+            let extraBadge = '';
+            let markerDiscNum = 0;
+
+            markers.forEach(mk => {
+              const cls = (mk.className || '').toLowerCase();
+              const txt = (mk.textContent || '').replace(/\s+/g, ' ').trim();
+              if (cls.includes('info_cool') || /frische|kühl/i.test(txt)) isCooling = true;
+              if (cls.includes('freeze') || cls.includes('frozen') || /tiefkühl|tk/i.test(txt)) isFreezing = true;
+              const pctM = txt.match(/(\d+)\s*%/);
+              if (pctM) markerDiscNum = Math.max(markerDiscNum, Number(pctM[1]));
+              else if (/top/i.test(txt) && !extraBadge) extraBadge = 'Top';
+              else if (/neu/i.test(txt) && !extraBadge) extraBadge = 'NEU';
+            });
+
+            if (!isFreezing && /tiefgekühlt|tiefkühl|gefroren/i.test(`${name} ${categoryLabel}`)) {
+              isFreezing = true;
+            }
+
+            let discountNum = markerDiscNum;
+            if (!discountNum && strikePrice && strikePrice > price) {
+              discountNum = Math.round((1 - price / strikePrice) * 100);
+            }
+            const hasDiscount = discountNum > 0 || Boolean(strikePrice) || isPromoPage;
+
+            const subText = (el.querySelector('.sub-text')?.textContent || '').trim();
+            const { salesUnit, basePriceText } = this._splitContents(subText);
+
+            const pfandText = (el.querySelector('.pfand_str')?.textContent || '').trim();
+            const pfandMatch = pfandText.match(/(\d+[.,]\d{2})/);
+            const depositValue = pfandMatch ? parseGermanPrice(pfandMatch[1]) : 0;
+
+            const imgEl = el.querySelector('.image img');
+            const image = this._resolveUrl(imgEl?.getAttribute('src') || imgEl?.getAttribute('data-src') || '');
+            const productUrl = this._resolveUrl(hrefRaw) ||
+              `https://www.mixmarkt-express.eu/index.php?route=product/search&language=de-de&search=${encodeURIComponent(searchQuery || name)}`;
+
+            const lowerAll = `${name} ${categoryLabel}`.toLowerCase();
+            const isAlcohol = /wein|sekt|prosecco|bier|vodka|wodka|cognac|kognak|brandy|whisky|whiskey|rum|gin|likör|spirituose|glühwein/.test(lowerAll);
+            const isSoftDrink = /cola|limonade|wasser|saft|nektar|energy|sirup|brause|kwas|kvass|eistee/.test(lowerAll);
+            const isNonFood = /tabak|haushalt|geschenk|seife|shampoo|duschgel|reiniger|waschmittel|geschirr/.test(lowerAll);
+            const vatClass = (isAlcohol || isSoftDrink || isNonFood) ? 'B' : 'A';
+
+            const mapKey = makeProdMapKey('mixmarkt', id);
+            if (seenKeys.has(mapKey)) return;
+            seenKeys.add(mapKey);
+
+            const parsed = {
+              storeId: 'mixmarkt',
+              storeName: 'Mix Markt',
+              objectID: id,
+              mapKey,
+              productUrl,
+              name,
+              brandName: 'Mix Markt',
+              salesUnit,
+              price,
+              strikePrice,
+              strikeLabel: strikePrice ? 'Vorher' : '',
+              discountPct: discountNum > 0 ? `-${discountNum} %` : (hasDiscount ? 'აქცია' : null),
+              discountNum,
+              hasDiscount,
+              extraBadge,
+              isAngebote: hasDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'მიმდინარე აქციები Mix Markt-ში',
+              basePriceText,
+              depositValue,
+              vatClass,
+              isCooling,
+              isFreezing,
+              nutriScore: '',
+              shortDescription: '',
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: categoryLabel ? [categoryLabel] : [],
+              lvl1: categoryLabel ? [categoryLabel] : []
+            };
+
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          });
+
+          let nbPages = 1;
+          doc.querySelectorAll('.pagination-container .pagination-link, .pagination .page-link').forEach(a => {
+            const n = parseInt((a.textContent || '').trim(), 10);
+            if (Number.isFinite(n) && n > nbPages) nbPages = n;
+          });
+
+          return { items, nbPages };
+        },
+
+        _parseAutocompleteJson(rawText, searchQuery = '') {
+          let arr = [];
+          try {
+            arr = JSON.parse(rawText);
+          } catch (e) {
+            return [];
+          }
+          if (!Array.isArray(arr)) return [];
+
+          const items = [];
+          const seen = new Set();
+          arr.forEach((it, idx) => {
+            const name = String(it.name || '').replace(/\s+/g, ' ').trim();
+            if (!name) return;
+            const id = String(it.product_id || `mm_ac_${idx}`);
+            const regPrice = parseAnyPrice(it.price);
+            const specPrice = parseAnyPrice(it.special);
+            const price = specPrice > 0 ? specPrice : regPrice;
+            if (!(price > 0)) return;
+
+            const strikePrice = (specPrice > 0 && regPrice > specPrice) ? regPrice : null;
+            const pctMatch = String(it.percent || '').match(/(\d+)/);
+            const discountNum = pctMatch
+              ? Number(pctMatch[1])
+              : (strikePrice ? Math.round((1 - price / strikePrice) * 100) : 0);
+            const hasDiscount = discountNum > 0 || Boolean(strikePrice);
+
+            const { salesUnit, basePriceText } = this._splitContents(it.contents || '');
+            const image = this._resolveUrl(it.image || '');
+            const productUrl = this._resolveUrl(String(it.href || '').replace(/&amp;/g, '&')) ||
+              `https://www.mixmarkt-express.eu/index.php?route=product/search&language=de-de&search=${encodeURIComponent(searchQuery || name)}`;
+
+            const mapKey = makeProdMapKey('mixmarkt', id);
+            if (seen.has(mapKey)) return;
+            seen.add(mapKey);
+
+            const parsed = {
+              storeId: 'mixmarkt',
+              storeName: 'Mix Markt',
+              objectID: id,
+              mapKey,
+              productUrl,
+              name,
+              brandName: String(it.manufacturer_name || 'Mix Markt').trim(),
+              salesUnit,
+              price,
+              strikePrice,
+              strikeLabel: strikePrice ? 'Vorher' : '',
+              discountPct: discountNum > 0 ? `-${discountNum} %` : (hasDiscount ? 'აქცია' : null),
+              discountNum,
+              hasDiscount,
+              extraBadge: '',
+              isAngebote: hasDiscount,
+              validFromIso: '',
+              validUntilIso: '',
+              promoDateText: '',
+              promoDateKey: 'ongoing',
+              promoDateGroupTitle: 'მიმდინარე აქციები Mix Markt-ში',
+              basePriceText,
+              depositValue: 0,
+              vatClass: /wein|sekt|bier|vodka|wodka|cognac|brandy|whisky|rum|gin|likör|cola|saft|wasser|tabak/i.test(name) ? 'B' : 'A',
+              isCooling: false,
+              isFreezing: /tiefgekühlt|gefroren/i.test(name),
+              nutriScore: '',
+              shortDescription: '',
+              longDescription: '',
+              drainedWeight: '',
+              image,
+              gallery: image ? [image] : [],
+              seals: [],
+              lvl0: [],
+              lvl1: []
+            };
+            state.productMap.set(parsed.mapKey, parsed);
+            items.push(parsed);
+          });
+          return items;
+        },
+
+        async search(query, page = 0, hitsPerPage = 50) {
+          const q = (query || '').trim() || 'milch';
+          const ocPage = Math.max(1, Number(page) + 1);
+          const limit = hitsPerPage >= 50 ? 50 : 25;
+          const searchUrl = `https://www.mixmarkt-express.eu/index.php?route=product/search&language=de-de&search=${encodeURIComponent(q)}&limit=${limit}&page=${ocPage}`;
+
+          try {
+            const html = await this._fetchViaProxy(searchUrl);
+            const parsed = this._parseHtml(html, q, '', false);
+            if (parsed.items.length > 0 || ocPage > 1) {
+              return parsed;
+            }
+          } catch (err) {
+            if (ocPage > 1) throw err;
+          }
+
+          const acUrl = `https://www.mixmarkt-express.eu/index.php?route=product/search.autocomplete&language=de-de&search=${encodeURIComponent(q)}`;
+          const rawJson = await this._fetchViaProxy(acUrl);
+          return { items: this._parseAutocompleteJson(rawJson, q), nbPages: 1 };
+        },
+
+        async fetchCategory(cat) {
+          if (cat.mixUrl) {
+            const url = `${cat.mixUrl}?limit=50`;
+            const html = await this._fetchViaProxy(url);
+            const parsed = this._parseHtml(html, cat.searchTerm || '', cat.lvl0 || cat.label, false);
+            return parsed.items;
+          }
+          const q = cat.searchTerm || (cat.query || '').split(/[&,]/)[0].trim() || 'milch';
+          const res = await this.search(q, 0, 50);
+          return strictFilterCategoryItems(res.items, cat);
+        },
+
+        async fetchPromos() {
+          const url = 'https://www.mixmarkt-express.eu/angebot?limit=100';
+          const html = await this._fetchViaProxy(url);
+          const parsed = this._parseHtml(html, '', 'Angebote', true);
+          return parsed.items.map(p => {
+            p.promoCategoryLabel = inferPromoCategoryLabel(p);
+            return p;
+          });
+        },
+
+        async fetchByIds(ids) {
+          const found = new Map();
+          for (const id of ids) {
+            try {
+              const res = await this.search(String(id), 0, 10);
+              const exact = (res.items || []).find(p => String(p.objectID) === String(id));
+              if (exact) found.set(String(id), exact);
+            } catch (e) {}
+          }
+          return found;
+        }
       }
     };
 
@@ -5740,11 +6352,16 @@
       resetAndLoadAssortment();
     }
 
+    const DEFAULT_COMPARE_STORES = ['aldi_nord', 'lidl', 'edeka', 'rossmann'];
+
     // Compare Stores Popup (Opened BEFORE starting compare & anytime via Edit button)
     function openCompareStoresPickerModal(fromLanding = false) {
       const activeIds = STORES.filter(s => s.active && STORE_ADAPTERS[s.id]).map(s => s.id);
+      const defaultValid = DEFAULT_COMPARE_STORES.filter(id => activeIds.includes(id));
       const validCurrent = state.compareStores.filter(id => activeIds.includes(id));
-      state.tempCompareStores = validCurrent.length >= 2 ? [...validCurrent] : activeIds.slice(0, 3);
+      state.tempCompareStores = validCurrent.length >= 2
+        ? [...validCurrent]
+        : (defaultValid.length >= 2 ? [...defaultValid] : activeIds.slice(0, 4));
       state._compareModalFromLanding = fromLanding;
       renderComparePickerModalGrid();
       openModal('compareStoresModal');
@@ -5950,9 +6567,10 @@
     }
 
     // -------------------------------------------------------------------------
-    // SMART DOMAIN-AWARE & PRODUCT-TYPE MATCHING FOR COMPARE MODE
-    // (Matches similar products across stores regardless of weight/packaging,
-    //  while strictly separating incompatible domains like appliances vs food)
+    // SMART DOMAIN-AWARE & STRICT PRODUCT-TYPE MATCHING FOR COMPARE MODE
+    // (Compares genuinely identical or closely matching products across stores
+    //  regardless of weight/packaging, while NEVER mixing e.g. Milch with Sahne/Butter/Creme,
+    //  or Mandel Creme Cuisine with Schlagsahne, or food with appliances)
     // -------------------------------------------------------------------------
     const DOMAIN_RULES = [
       {
@@ -5961,7 +6579,7 @@
       },
       {
         domain: 'kitchenware_home',
-        re: /\b(kochtopf|bratpfanne|pfanne|topfset|bräter|wok|backform|auflaufform|küchenmesser|messerset|schneidebrett|rührschüssel|salatschüssel|geschirrset|essteller|suppenteller|kaffeetasse|kaffeebecher|thermobecher|isolierkanne|thermoskanne|trinkflasche|vorratsdose|frischhaltedose|brotdose|besteckset|sparschäler|küchenreibe|küchensieb|schuhregal|regal|kleiderschrank|kommode|gartenstuhl|klapptisch|matratze|kopfkissen|nackenkissen|steppdecke|kuscheldecke|bettwäsche|spannbettlaken|duschtuch|handtuch|geschirrtuch|tischdecke|teppich|gardine|vorhang|blumenvase|duftkerze|stumpkerze|teelichte|bilderrahmen|wandspiegel|wäschekorb|wäscheständer|kleiderbügel|aufbewahrungsbox|mülleimer)\b/i
+        re: /\b(kochtopf|kochtopfset|milchtopf|simmertopf|stieltopf|fleischtopf|bratentopf|bratpfanne|pfanne|topfset|topf-set|töpfe|kombiservice|geschirr|bräter|wok|backform|auflaufform|küchenmesser|messerset|schneidebrett|rührschüssel|salatschüssel|geschirrset|essteller|suppenteller|kaffeetasse|kaffeebecher|thermobecher|isolierkanne|thermoskanne|trinkflasche|vorratsdose|frischhaltedose|brotdose|besteckset|sparschäler|küchenreibe|küchensieb|schuhregal|regal|kleiderschrank|kommode|gartenstuhl|klapptisch|matratze|kopfkissen|nackenkissen|steppdecke|kuscheldecke|bettwäsche|spannbettlaken|duschtuch|handtuch|geschirrtuch|tischdecke|teppich|gardine|vorhang|blumenvase|duftkerze|stumpkerze|teelichte|bilderrahmen|wandspiegel|wäschekorb|wäscheständer|kleiderbügel|aufbewahrungsbox|mülleimer)\b/i
       },
       {
         domain: 'clothing',
@@ -5973,7 +6591,7 @@
       },
       {
         domain: 'cosmetic',
-        re: /\b(duschgel|cremedusche|duschbad|duschcreme|pflegedusche|shampoo|haarshampoo|haarspülung|spülung|haarkur|conditioner|haarspray|haargel|trockenshampoo|coloration|haarfärbung|zahnpasta|zahncreme|zahnbürste|mundspülung|zahnseide|deodorant|deospray|deoroller|antitranspirant|anti-transpirant|handseife|flüssigseife|stückseife|seife|waschlotion|waschgel|gesichtsreinigung|reinigungsmilch|körpermilch|bodylotion|body\s*milk|bodymilk|sonnenmilch|sonnencreme|sonnenspray|gesichtscreme|tagescreme|nachtcreme|augencreme|handcreme|fußcreme|lippenpflege|lippenbalsam|lippenstift|lipgloss|mascara|eyeliner|kajal|lidschatten|foundation|make-up|kompaktpuder|rouge|nagellack|parfüm|eau de toilette|eau de parfum|rasiergel|rasierschaum|rasierklingen|einwegrasierer|aftershave|gesichtsmaske|tuchmaske|peeling|gesichtsserum|badezusatz|badesalz|badeöl|schaumbad|feuchttücher|wattepads|wattestäbchen|damenbinden|tampons|slipeinlagen|babywindeln|windeln)\b/i
+        re: /\b(duschgel|cremedusche|duschbad|duschcreme|pflegedusche|shampoo|haarshampoo|haarspülung|spülung|haarkur|conditioner|haarspray|haargel|trockenshampoo|coloration|haarfärbung|zahnpasta|zahncreme|zahnbürste|mundspülung|zahnseide|deodorant|deospray|deoroller|antitranspirant|anti-transpirant|handseife|flüssigseife|stückseife|seife|waschlotion|waschgel|gesichtsreinigung|reinigungsmilch|körpermilch|bodylotion|body\s*milk|bodymilk|pflegemilch|sonnenmilch|sonnencreme|sonnenspray|gesichtscreme|tagescreme|nachtcreme|augencreme|handcreme|fußcreme|lippenpflege|lippenbalsam|lippenstift|lipgloss|mascara|eyeliner|kajal|lidschatten|foundation|make-up|kompaktpuder|rouge|nagellack|parfüm|eau de toilette|eau de parfum|rasiergel|rasierschaum|rasierklingen|einwegrasierer|aftershave|gesichtsmaske|tuchmaske|peeling|gesichtsserum|badezusatz|badesalz|badeöl|schaumbad|feuchttücher|wattepads|wattestäbchen|damenbinden|tampons|slipeinlagen|babywindeln|windeln)\b/i
       },
       {
         domain: 'household',
@@ -6004,7 +6622,7 @@
       { domain: 'cosmetic', type: 'zahnbuerste', label: 'Zahnbürste', re: /zahnbürste/i },
       { domain: 'cosmetic', type: 'mundspuelung', label: 'Mundspülung', re: /mundspülung/i },
       { domain: 'cosmetic', type: 'deodorant', label: 'Deodorant', re: /deodorant|deospray|deoroller|antitranspirant|anti-transpirant|\bdeo\b/i },
-      { domain: 'cosmetic', type: 'bodylotion', label: 'Bodylotion & Körpermilch', re: /bodylotion|körpermilch|body\s*milk|bodymilk/i },
+      { domain: 'cosmetic', type: 'bodylotion', label: 'Bodylotion & Körpermilch', re: /bodylotion|körpermilch|body\s*milk|bodymilk|pflegemilch/i },
       { domain: 'cosmetic', type: 'sonnenschutz', label: 'Sonnenschutz', re: /sonnenmilch|sonnencreme|sonnenspray/i },
       { domain: 'cosmetic', type: 'handcreme', label: 'Handcreme', re: /handcreme/i },
       { domain: 'cosmetic', type: 'gesichtscreme', label: 'Gesichtscreme & Pflege', re: /gesichtscreme|tagescreme|nachtcreme|augencreme|reinigungsmilch|gesichtsmaske|gesichtsserum/i },
@@ -6042,7 +6660,9 @@
       { domain: 'alcohol', type: 'rum', label: 'Rum', re: /\brum\b/i },
       { domain: 'alcohol', type: 'likoer', label: 'Likör & Aperitif', re: /likör|aperitif|aperol|campari/i },
 
-      // Food & Drink — Prepared / Composite / Dairy / Sweets FIRST
+      // Food & Drink — Baby formula & composite / distinct dairy items FIRST
+      { domain: 'food_drink', type: 'babymilch', label: 'Säuglings- & Folgemilch', re: /folgemilch|anfangsmilch|säuglingsmilch|kindermilch|pre\s*milch|pre-milch|milchnahrung|milchbrei|gute-nacht-brei|aptamil|bebivita|milupa/i },
+      { domain: 'food_drink', type: 'milchpulver', label: 'Milchpulver & Kaffeeweißer', re: /milchpulver|magermilchpulver|vollmilchpulver|kaffeeweißer/i },
       { domain: 'food_drink', type: 'pizza', label: 'Pizza', re: /pizza|flammkuchen/i },
       { domain: 'food_drink', type: 'fertiggericht', label: 'Fertiggerichte', re: /lasagne|fertiggericht|eintopf|tortellini|ravioli|gnocchi/i },
       { domain: 'food_drink', type: 'suppe', label: 'Suppe & Brühe', re: /suppe|brühe/i },
@@ -6057,27 +6677,38 @@
       { domain: 'food_drink', type: 'chips', label: 'Chips & Knabbereien', re: /kartoffelchips|chips|tortilla|nachos|flips|salzstangen|cracker|popcorn/i },
       { domain: 'food_drink', type: 'fruchtgummi', label: 'Fruchtgummi & Bonbons', re: /haribo|fruchtgummi|gummibär|weingummi|lakritz|bonbon|kaubonbon|kaugummi|mentos/i },
       { domain: 'food_drink', type: 'muesli', label: 'Müsli & Haferflocken', re: /müsli|granola|cornflakes|haferflocken|porridge|cerealien/i },
+      { domain: 'food_drink', type: 'milchreis', label: 'Milchreis & Grießbrei', re: /milchreis|grießbrei|grießpudding/i },
       { domain: 'food_drink', type: 'joghurt', label: 'Joghurt', re: /joghurt|jogurt|activia|almighurt/i },
       { domain: 'food_drink', type: 'skyr', label: 'Skyr', re: /\bskyr\b/i },
       { domain: 'food_drink', type: 'quark', label: 'Quark', re: /quark/i },
-      { domain: 'food_drink', type: 'pudding', label: 'Pudding & Dessert', re: /pudding|milchreis|grießbrei|mousse|tiramisu|panna cotta|danette/i },
-      { domain: 'food_drink', type: 'sahne', label: 'Sahne & Schmand', re: /schlagsahne|kochsahne|sahne|schmand|crème fraîche|creme fraiche|mascarpone|cremefine/i },
+      { domain: 'food_drink', type: 'pudding', label: 'Pudding & Dessert', re: /pudding|mousse|tiramisu|panna cotta|danette/i },
+
+      // Strictly separated creams & dairy fats (NEVER mix Mandel Creme Cuisine with Schlagsahne or Milch!)
+      { domain: 'food_drink', type: 'mandel_cuisine', label: 'Mandel Creme Cuisine', re: /mandel.*(cuisine|kochcreme|creme\s*cuisine)/i },
+      { domain: 'food_drink', type: 'hafer_cuisine', label: 'Hafer Cuisine / Kochcreme', re: /hafer.*(cuisine|kochcreme|creme\s*cuisine)/i },
+      { domain: 'food_drink', type: 'soja_cuisine', label: 'Soja Cuisine / Kochcreme', re: /soja.*(cuisine|kochcreme|creme\s*cuisine)/i },
+      { domain: 'food_drink', type: 'pflanzliche_cuisine', label: 'Pflanzliche Kochcreme / Cuisine', re: /creme\s*cuisine|kochcreme|kokos\s*cuisine|dinkel\s*cuisine|reis\s*cuisine|\bcuisine\b/i },
+      { domain: 'food_drink', type: 'schlagsahne', label: 'Schlagsahne', re: /schlagsahne|schlagrahm|sprühsahne|süße sahne/i },
+      { domain: 'food_drink', type: 'kochsahne', label: 'Kochsahne & Cremefine', re: /kochsahne|cremefine|sahne\s*zum\s*kochen|culinesse|kochcrème/i },
+      { domain: 'food_drink', type: 'schmand_creme_fraiche', label: 'Schmand & Crème fraîche', re: /schmand|crème fraîche|creme fraiche|saure sahne|sauerrahm/i },
+      { domain: 'food_drink', type: 'mascarpone', label: 'Mascarpone', re: /mascarpone/i },
       { domain: 'food_drink', type: 'kefir_buttermilch', label: 'Kefir & Buttermilch', re: /kefir|buttermilch|ayran/i },
-      { domain: 'food_drink', type: 'margarine', label: 'Margarine', re: /margarine|rama|becel|sanella|lätta|deli reform/i },
-      { domain: 'food_drink', type: 'butter', label: 'Butter', re: /butter(?!milch|keks|käse|toast)/i },
+      { domain: 'food_drink', type: 'margarine', label: 'Margarine', re: /margarine|rama(?!\s*cremefine)|becel|sanella|lätta|deli reform/i },
+      { domain: 'food_drink', type: 'kraeuterbutter', label: 'Kräuterbutter', re: /kräuterbutter|knoblauchbutter/i },
+      { domain: 'food_drink', type: 'butter', label: 'Butter', re: /butter(?!milch|keks|käse|toast|gemüse)/i },
       { domain: 'food_drink', type: 'frischkaese', label: 'Frischkäse', re: /frischkäse|philadelphia|exquisa|bresso|miree|hüttenkäse|körniger frischkäse/i },
       { domain: 'food_drink', type: 'mozzarella', label: 'Mozzarella', re: /mozzarella|burrata/i },
       { domain: 'food_drink', type: 'feta', label: 'Feta & Hirtenkäse', re: /feta|hirtenkäse|schafskäse/i },
       { domain: 'food_drink', type: 'camembert', label: 'Camembert & Weichkäse', re: /camembert|brie|géramont|gorgonzola|ziegenkäse/i },
       { domain: 'food_drink', type: 'parmesan', label: 'Parmesan & Hartkäse', re: /parmesan|parmigiano|grana padano|pecorino/i },
       { domain: 'food_drink', type: 'kaese', label: 'Käse', re: /käse|gouda|emmentaler|edamer|tilsiter|cheddar|maasdamer|bergkäse|leerdammer/i },
-      { domain: 'food_drink', type: 'kondensmilch', label: 'Kondensmilch & Kaffeesahne', re: /kondensmilch|kaffeesahne|kaffeemilch/i },
-      { domain: 'food_drink', type: 'haferdrink', label: 'Haferdrink', re: /haferdrink|hafermilch|oatly|hafer\s*barista/i },
-      { domain: 'food_drink', type: 'mandeldrink', label: 'Mandeldrink', re: /mandeldrink|mandelmilch/i },
-      { domain: 'food_drink', type: 'sojadrink', label: 'Sojadrink', re: /sojadrink|sojamilch/i },
-      { domain: 'food_drink', type: 'kokosmilch', label: 'Kokosmilch', re: /kokosmilch|kokosdrink/i },
-      { domain: 'food_drink', type: 'milchmischgetraenk', label: 'Kakao & Milchgetränk', re: /kakaodrink|schokomilch|müllermilch|eiskaffee|chocomel|trinkkakao|milchdrink/i },
-      { domain: 'food_drink', type: 'trinkmilch', label: 'Milch', re: /vollmilch|h-milch|frischmilch|frische milch|weidemilch|alpenmilch|fettarme milch|heumilch|landmilch|biomilch|bio-milch|laktosefreie milch|\bmilch\b/i },
+      { domain: 'food_drink', type: 'kondensmilch', label: 'Kondensmilch & Kaffeesahne', re: /kondensmilch|kaffeesahne|kaffeemilch|bärenmarke.*kaffee/i },
+      { domain: 'food_drink', type: 'kokosmilch', label: 'Kokosmilch', re: /kokosmilch|kokosnussmilch|kokosdrink/i },
+      { domain: 'food_drink', type: 'haferdrink', label: 'Haferdrink / Hafermilch', re: /haferdrink|hafermilch|oatly|hafer\s*barista|hafer\s*natur|hafer\s*drink/i },
+      { domain: 'food_drink', type: 'mandeldrink', label: 'Mandeldrink / Mandelmilch', re: /mandeldrink|mandelmilch|mandel\s*drink/i },
+      { domain: 'food_drink', type: 'sojadrink', label: 'Sojadrink / Sojamilch', re: /sojadrink|sojamilch|soja\s*drink/i },
+      { domain: 'food_drink', type: 'milchmischgetraenk', label: 'Kakao & Milchmischgetränk', re: /kakaodrink|schokomilch|müllermilch|eiskaffee|chocomel|trinkkakao|milchdrink|bananenmilch|erdbeermilch|vanillemilch/i },
+      { domain: 'food_drink', type: 'trinkmilch', label: 'Milch', re: /vollmilch|h-milch|frischmilch|frische\s+milch|haltbare\s+milch|weidemilch|alpenmilch|fettarme\s+milch|heumilch|landmilch|biomilch|bio-milch|laktosefreie\s+milch|bergbauernmilch|trinkmilch|milch\s+\d+[.,]\d+\s*%|\bmilch\b/i },
 
       // Drinks (BEFORE raw fruits so Apfelsaft != Apfel, Orangensaft != Orange)
       { domain: 'food_drink', type: 'kaffee_pads', label: 'Kaffeepads & Kapseln', re: /kaffeepads|kaffeekapseln|nespresso|senseo|dolce gusto|tassimo/i },
@@ -6185,13 +6816,16 @@
     const COMPARE_STOP_WORDS = new Set([
       'bio', 'dmbio', 'aldi', 'gut', 'guenstig', 'günstig', 'edeka', 'rewe', 'ja', 'k', 'classic', 'k-classic',
       'penny', 'netto', 'norma', 'lidl', 'milbona', 'milsani', 'müller', 'mueller', 'landliebe', 'weihenstephan',
-      'alnatura', 'rossmann', 'enerbio', 'action', 'original', 'frisch', 'frische', 'fein', 'feine', 'extra',
-      'natur', 'naturell', 'mild', 'milde', 'zart', 'zarte', 'lecker', 'beste', 'wahl', 'sorten', 'versch',
-      'verschiedene', 'packung', 'beutel', 'flasche', 'glas', 'dose', 'becher', 'karton', 'stück', 'stueck',
-      'schale', 'netz', 'bund', 'kg', 'ml', 'cl', 'dl', 'ca', 'ab', 'mit', 'ohne', 'und', 'oder', 'von',
-      'für', 'fuer', 'aus', 'im', 'in', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'zum', 'zur',
-      'pro', 'je', 'fett', 'laktosefrei', 'vegan', 'vegetarisch', 'deutschland', 'deutsche', 'deutscher',
-      'deutsches', 'qualität', 'qualitaet', 'kl', 'klasse', 'grün', 'gruen', 'rot', 'gelb', 'gold', 'weiß', 'weiss'
+      'alnatura', 'rossmann', 'enerbio', 'action', 'mixmarkt', 'original', 'frisch', 'frische', 'haltbar', 'haltbare',
+      'fein', 'feine', 'extra', 'natur', 'naturell', 'mild', 'milde', 'zart', 'zarte', 'lecker', 'beste',
+      'wahl', 'sorten', 'versch', 'verschiedene', 'packung', 'beutel', 'flasche', 'glas', 'dose', 'becher',
+      'karton', 'stück', 'stueck', 'schale', 'netz', 'bund', 'kg', 'ml', 'cl', 'dl', 'ca', 'ab', 'mit', 'ohne',
+      'und', 'oder', 'von', 'für', 'fuer', 'aus', 'im', 'in', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein',
+      'eine', 'zum', 'zur', 'pro', 'je', 'fett', 'fettarm', 'fettarme', 'laktosefrei', 'laktosefreie',
+      'vegan', 'vegane', 'vegetarisch', 'deutschland', 'deutsche', 'deutscher', 'deutsches', 'qualität',
+      'qualitaet', 'kl', 'klasse', 'grün', 'gruen', 'rot', 'gelb', 'gold', 'weiß', 'weiss', 'cremig', 'cremige',
+      'leicht', 'leichte', 'pur', 'reine', 'reines', 'feinste', 'genuss', 'spezial', 'premium', 'select',
+      'creme', 'crème', 'cuisine', 'mix', 'barista', 'ungesüßt', 'ungesuesst', 'gesüßt', 'gesuesst'
     ]);
 
     function normalizeGermanStem(word) {
@@ -6216,14 +6850,17 @@
 
     function classifyCompareProduct(prod) {
       const nameOnly = String(prod.name || '').trim();
-      const fullText = `${nameOnly} ${prod.shortDescription || ''} ${(prod.lvl0 || []).join(' ')} ${(prod.lvl1 || []).join(' ')}`;
+      const nonFoodContext = `${nameOnly} ${prod.shortDescription || ''}`;
 
+      // Detect domain from name first; only override food_drink -> non-food if shortDescription explicitly flags non-food
       let domain = detectProductDomain(nameOnly);
       if (domain === 'food_drink') {
-        const ctxDomain = detectProductDomain(fullText);
+        const ctxDomain = detectProductDomain(nonFoodContext);
         if (ctxDomain !== 'food_drink') domain = ctxDomain;
       }
 
+      // IMPORTANT: Detect specificType STRICTLY from product name (NEVER from shortDescription/lvl0,
+      // because descriptions like "Pflanzliche Sahne-Alternative" or category "Milchprodukte" cause false matches!)
       let specificType = '';
       let typeLabel = '';
       for (const pt of PRODUCT_TYPES) {
@@ -6231,15 +6868,6 @@
           specificType = pt.type;
           typeLabel = pt.label;
           break;
-        }
-      }
-      if (!specificType) {
-        for (const pt of PRODUCT_TYPES) {
-          if (pt.domain === domain && pt.re.test(fullText)) {
-            specificType = pt.type;
-            typeLabel = pt.label;
-            break;
-          }
         }
       }
 
@@ -6273,7 +6901,7 @@
       return shared / Math.max(1, Math.min(tokensA.length, tokensB.length));
     }
 
-    function buildCompareClusters(perStoreResults, translatedQuery, isUserExplicitQuery) {
+    function buildCompareClusters(perStoreResults, translatedQuery, enforceQueryFilter) {
       const qClean = (translatedQuery || '').trim();
       const qProfile = qClean ? classifyCompareProduct({ name: qClean }) : null;
       const qStems = qClean
@@ -6294,13 +6922,14 @@
             return;
           }
 
-          // When user explicitly searched a product (e.g. "Kiwi" or "Kartoffeln"),
-          // keep only items actually matching that product/family (no unrelated noise)
-          if (isUserExplicitQuery && qProfile) {
+          // Strict query filter: when searching a specific product (including default "Milch"),
+          // return ONLY genuinely matching products (e.g. "Milch" -> drinking milk & plant milk drinks ONLY,
+          // NEVER Sahne, Schlagsahne, Butter, Creme Cuisine, Joghurt, Schokolade, Milchreis, Babymilch!)
+          if (enforceQueryFilter && qProfile) {
             if (qProfile.specificType) {
               const typeMatches = meta.specificType === qProfile.specificType;
               const isMilchFamily = qProfile.specificType === 'trinkmilch' &&
-                ['trinkmilch', 'haferdrink', 'mandeldrink', 'sojadrink', 'kokosmilch', 'kondensmilch', 'milchmischgetraenk'].includes(meta.specificType);
+                ['trinkmilch', 'haferdrink', 'mandeldrink', 'sojadrink'].includes(meta.specificType);
               const isNudelnFamily = qProfile.specificType === 'nudeln' &&
                 ['nudeln', 'spaghetti', 'penne', 'fusilli'].includes(meta.specificType);
               const isKaffeeFamily = qProfile.specificType === 'kaffee' &&
@@ -6313,8 +6942,10 @@
                 ['brot', 'toastbrot', 'broetchen'].includes(meta.specificType);
               const isWurstFamily = qProfile.specificType === 'aufschnitt' &&
                 ['aufschnitt', 'salami', 'schinken', 'bacon', 'bratwurst', 'wiener_wuerstchen', 'leberwurst'].includes(meta.specificType);
+              const isCuisineFamily = qProfile.specificType === 'pflanzliche_cuisine' &&
+                ['pflanzliche_cuisine', 'mandel_cuisine', 'hafer_cuisine', 'soja_cuisine'].includes(meta.specificType);
 
-              if (!typeMatches && !isMilchFamily && !isNudelnFamily && !isKaffeeFamily && !isKaeseFamily && !isOelFamily && !isBrotFamily && !isWurstFamily) {
+              if (!typeMatches && !isMilchFamily && !isNudelnFamily && !isKaffeeFamily && !isKaeseFamily && !isOelFamily && !isBrotFamily && !isWurstFamily && !isCuisineFamily) {
                 return;
               }
             } else if (qStems.length > 0) {
@@ -6331,7 +6962,7 @@
         });
       });
 
-      // Group strictly by (domain + specificType), or for unlisted items by (domain + high stem similarity)
+      // Group strictly by (domain + specificType), or for unlisted items by (domain + strict core noun similarity >= 0.72)
       const typeBuckets = new Map();
       const untypedEntries = [];
 
@@ -6347,7 +6978,7 @@
             });
           }
           typeBuckets.get(bKey).items.push(entry);
-        } else {
+        } else if (entry.meta.tokens.length > 0) {
           untypedEntries.push(entry);
         }
       }
@@ -6362,7 +6993,7 @@
         for (const cl of untypedClusters) {
           if (cl.domain !== entry.meta.domain) continue;
           const sim = tokenSimilarity(entry.meta.tokens, cl.tokens);
-          if (sim > bestSim && sim >= 0.55) {
+          if (sim > bestSim && sim >= 0.72) {
             bestSim = sim;
             bestCl = cl;
           }
@@ -6512,7 +7143,8 @@
           if (s.status === 'fulfilled') perStore.push(s.value);
         });
 
-        state.flatHits = buildCompareClusters(perStore, q, Boolean(state.searchQuery.trim()));
+        const enforceStrictQuery = Boolean(state.searchQuery.trim()) || selectedCats.length === 0;
+        state.flatHits = buildCompareClusters(perStore, q, enforceStrictQuery);
       } catch (err) {
         console.error(err);
         if (reqId !== flatRequestId) return;
@@ -6687,7 +7319,7 @@
              <span>${inCart.qty}</span>
              <button data-inc="${escHtml(key)}" aria-label="გაზრდა">${getIconSvg('plus', 13)}</button>
            </div>`
-        : `<button class="add-btn" data-add="${escHtml(p.mapKey)}" title="დამატება" aria-label="დამატება">
+        : `<button class="add-btn" data-add="${escHtml(p.mapKey)}" title="ჩეკში დამატება" aria-label="ჩეკში დამატება">
              ${getIconSvg('basket', 17)}
            </button>`;
 
@@ -6994,7 +7626,7 @@
                <span>${inCart.qty}</span>
                <button data-inc="${escHtml(key)}" aria-label="გაზრდა">${getIconSvg('plus', 13)}</button>
              </div>`
-          : `<button class="add-btn" data-add="${escHtml(mapKey)}" title="დამატება" aria-label="დამატება">
+          : `<button class="add-btn" data-add="${escHtml(mapKey)}" title="ჩეკში დამატება" aria-label="ჩეკში დამატება">
                ${getIconSvg('basket', 17)}
              </button>`;
         priceBlock.insertAdjacentHTML('beforeend', actionHtml);
@@ -7471,6 +8103,7 @@
 
       const itemsArr = Object.values(list.items || {}).filter(Boolean);
       sortReceiptItems(itemsArr, true);
+      if (itemsArr.length > 0) preloadReceiptLogosInBackground(itemsArr);
 
       const calc = calculateReceiptTotals(itemsArr);
       document.getElementById('mobCartBadge').textContent = calc.totalQty;
@@ -7479,13 +8112,7 @@
       saveBtn.title = state.activeListId === '__draft__' ? `სიის შენახვა (${todayDateLabel()})` : 'ახალი სიის შექმნა';
 
       const dateDisplay = list.name || todayDateLabel();
-      const uniqueStoreIds = [...new Set(itemsArr.map(it => it.storeId || 'aldi_nord'))];
-      const showStoreLogos = state.appMode === 'compare' || state.appMode === 'all_search' || uniqueStoreIds.length > 1;
-      const receiptSubtitle = state.appMode === 'compare'
-        ? 'PREISVERGLEICH'
-        : state.appMode === 'all_search'
-          ? 'ALLE MÄRKTE'
-          : `${getStoreById(state.currentStoreId).name.toUpperCase()} PREISE`;
+      const showStoreLogos = true;
 
       if (itemsArr.length === 0) {
         paper.innerHTML = `
@@ -7493,7 +8120,6 @@
             <div class="receipt-store-title">ShogiLebensmittel</div>
             <div class="receipt-meta-line">
               <span>DATUM: ${escHtml(dateDisplay)}</span>
-              <span>EUR</span>
             </div>
           </div>
           <div class="state-box" style="margin:auto 0;">
@@ -7568,7 +8194,6 @@
           <div class="receipt-store-title">ShogiLebensmittel</div>
           <div class="receipt-meta-line">
             <span>DATUM: ${escHtml(dateDisplay)}</span>
-            <span>${escHtml(receiptSubtitle)}</span>
           </div>
         </div>
         <div class="receipt-col-head"><span>ARTIKEL</span><span>EUR / MWST</span></div>
@@ -7594,8 +8219,258 @@
 
     // =========================================================================
     // 10. AUTOMATIC GERMAN RECEIPT (KASSENBON) PDF GENERATOR
+    //     (Official Store Logos + Full Wrapped Product Names)
     // =========================================================================
-    function downloadReceiptPdf() {
+    const pdfLogoCache = new Map();
+    const pdfLogoInFlight = new Map();
+
+    function ensureSvgDimensions(svgText) {
+      return String(svgText || '').replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+        const hasW = /\bwidth\s*=/i.test(attrs);
+        const hasH = /\bheight\s*=/i.test(attrs);
+        if (hasW && hasH) return match;
+        let w = 240, h = 100;
+        const vb = attrs.match(/viewBox\s*=\s*["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["']/i);
+        if (vb) {
+          const vw = parseFloat(vb[1]) || 240;
+          const vh = parseFloat(vb[2]) || 100;
+          const scale = 240 / Math.max(vw, vh);
+          w = Math.max(20, Math.round(vw * scale));
+          h = Math.max(20, Math.round(vh * scale));
+        }
+        return `<svg${attrs}${hasW ? '' : ` width="${w}"`}${hasH ? '' : ` height="${h}"`}>`;
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('FileReader error'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function loadCanvasImage(src, useCors = false) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (useCors) img.crossOrigin = 'anonymous';
+        img.referrerPolicy = 'no-referrer';
+        const timer = setTimeout(() => reject(new Error('Image load timeout')), 6500);
+        img.onload = () => {
+          clearTimeout(timer);
+          if ((img.naturalWidth || img.width) > 0) resolve(img);
+          else reject(new Error('Empty image'));
+        };
+        img.onerror = () => {
+          clearTimeout(timer);
+          reject(new Error('Image load error'));
+        };
+        img.src = src;
+      });
+    }
+
+    function canDrawImageOnCanvas(img) {
+      try {
+        const testCanvas = document.createElement('canvas');
+        testCanvas.width = 4;
+        testCanvas.height = 4;
+        const tctx = testCanvas.getContext('2d');
+        tctx.drawImage(img, 0, 0, 4, 4);
+        testCanvas.toDataURL('image/png');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchImageAsSafeCanvasImg(imgUrl) {
+      if (!imgUrl) return null;
+      // Method A: fetch as Blob -> base64 dataURL (zero CORS taint on Chrome & Safari)
+      try {
+        const resp = await fetch(imgUrl, { mode: 'cors' });
+        if (resp.ok) {
+          const blob = await resp.blob();
+          if (blob && blob.size > 0 && /^image\//i.test(blob.type || '')) {
+            const dataUrl = await blobToDataUrl(blob);
+            const img = await loadCanvasImage(dataUrl, false);
+            if (canDrawImageOnCanvas(img)) return img;
+          }
+        }
+      } catch (e) {}
+
+      // Method B: direct Image with crossOrigin="anonymous"
+      try {
+        const img = await loadCanvasImage(imgUrl, true);
+        if (canDrawImageOnCanvas(img)) return img;
+      } catch (e) {}
+
+      return null;
+    }
+
+    async function loadStoreLogoForPdf(storeId) {
+      const sid = getStoreById(storeId).id;
+      if (pdfLogoCache.has(sid)) return pdfLogoCache.get(sid);
+      if (pdfLogoInFlight.has(sid)) return pdfLogoInFlight.get(sid);
+
+      const url = STORE_LOGO_URLS[sid];
+      if (!url) return null;
+
+      const task = (async () => {
+        // Strategy 0: Inline data URI (e.g. Mix Markt official SVG) — instant & 100% CORS-safe
+        if (url.startsWith('data:image/')) {
+          try {
+            const img = await loadCanvasImage(url, false);
+            if (canDrawImageOnCanvas(img)) {
+              pdfLogoCache.set(sid, img);
+              return img;
+            }
+          } catch (e) {}
+        }
+
+        let directSvgUrl = '';
+        let thumbPngUrl = '';
+
+        // Strategy 1: Resolve official Wikimedia Commons PNG thumbnail & direct upload.wikimedia.org URL via CORS-enabled API (origin=*)
+        const fpMatch = url.match(/Special:FilePath\/([^?#]+)/i);
+        if (fpMatch && fpMatch[1]) {
+          const fileName = decodeURIComponent(fpMatch[1]);
+          try {
+            const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(fileName)}&redirects=1&prop=imageinfo&iiprop=url&iiurlwidth=320&format=json&origin=*`;
+            const resp = await fetch(apiUrl);
+            if (resp.ok) {
+              const data = await resp.json();
+              const pages = Object.values(data?.query?.pages || {});
+              const info = pages[0]?.imageinfo?.[0];
+              if (info) {
+                thumbPngUrl = info.thumburl || '';
+                directSvgUrl = info.url || '';
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 1A: Crisp raster PNG thumbnail directly from upload.wikimedia.org (CORS-enabled & Safari-safe!)
+        if (thumbPngUrl) {
+          const img = await fetchImageAsSafeCanvasImg(thumbPngUrl);
+          if (img) {
+            pdfLogoCache.set(sid, img);
+            return img;
+          }
+        }
+
+        // 1B: Direct upload.wikimedia.org SVG fetched as text -> data URI
+        if (directSvgUrl) {
+          try {
+            const resp = await fetch(directSvgUrl, { mode: 'cors' });
+            if (resp.ok) {
+              const svgText = await resp.text();
+              if (svgText && svgText.includes('<svg')) {
+                const fixedSvg = ensureSvgDimensions(svgText);
+                const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fixedSvg);
+                const img = await loadCanvasImage(dataUrl, false);
+                if (canDrawImageOnCanvas(img)) {
+                  pdfLogoCache.set(sid, img);
+                  return img;
+                }
+              }
+            }
+          } catch (e) {}
+        }
+
+        // Strategy 2: CORS-safe PNG rasterization via wsrv.nl (works reliably for any Wikimedia URL)
+        const wsrvTargets = [directSvgUrl, url].filter(Boolean);
+        for (const target of wsrvTargets) {
+          const wsrvUrl = `https://wsrv.nl/?url=${encodeURIComponent(target)}&w=320&output=png`;
+          const img = await fetchImageAsSafeCanvasImg(wsrvUrl);
+          if (img) {
+            pdfLogoCache.set(sid, img);
+            return img;
+          }
+        }
+
+        // Strategy 3: Proxy SVG fetch fallback
+        const proxyCandidates = [
+          `https://corsproxy.io/?url=${encodeURIComponent(directSvgUrl || url)}`,
+          DM_CUSTOM_PROXY ? `${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(directSvgUrl || url)}` : ''
+        ].filter(Boolean);
+
+        for (const candidate of proxyCandidates) {
+          try {
+            const resp = await fetch(candidate);
+            if (!resp.ok) continue;
+            const text = await resp.text();
+            if (text && text.includes('<svg')) {
+              const fixedSvg = ensureSvgDimensions(text);
+              const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fixedSvg);
+              const img = await loadCanvasImage(dataUrl, false);
+              if (canDrawImageOnCanvas(img)) {
+                pdfLogoCache.set(sid, img);
+                return img;
+              }
+            }
+          } catch (e) {}
+        }
+
+        return null;
+      })();
+
+      pdfLogoInFlight.set(sid, task);
+      try {
+        return await task;
+      } finally {
+        pdfLogoInFlight.delete(sid);
+      }
+    }
+
+    function preloadReceiptLogosInBackground(itemsArr) {
+      const storeIds = [...new Set((itemsArr || []).map(it => it?.storeId || 'aldi_nord'))];
+      storeIds.forEach(sid => {
+        if (!pdfLogoCache.has(sid) && !pdfLogoInFlight.has(sid)) {
+          loadStoreLogoForPdf(sid).catch(() => {});
+        }
+      });
+    }
+
+    function wrapCanvasText(ctx, text, firstLineMaxW, nextLineMaxW) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [''];
+      const lines = [];
+      let current = '';
+      let maxW = Math.max(40, firstLineMaxW);
+
+      for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxW) {
+          current = candidate;
+        } else {
+          if (current) {
+            lines.push(current);
+            current = '';
+            maxW = Math.max(40, nextLineMaxW);
+          }
+          if (ctx.measureText(word).width <= maxW) {
+            current = word;
+          } else {
+            let chunk = '';
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width > maxW && chunk) {
+                lines.push(chunk);
+                chunk = ch;
+                maxW = Math.max(40, nextLineMaxW);
+              } else {
+                chunk += ch;
+              }
+            }
+            current = chunk;
+          }
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    async function downloadReceiptPdf() {
       const list = getActiveList();
       const itemsArr = Object.values(list?.items || {}).filter(Boolean);
 
@@ -7609,48 +8484,102 @@
         return;
       }
 
+      const printBtn = document.getElementById('printReceiptBtn');
+      if (printBtn) printBtn.disabled = true;
+
       try {
         sortReceiptItems(itemsArr, false);
         const calc = calculateReceiptTotals(itemsArr);
         const dateStr = list.name || todayDateLabel();
         const timeStr = currentTimeLabel();
         const uniqueStoreIds = [...new Set(itemsArr.map(it => it.storeId || 'aldi_nord'))];
-        const multiStore = uniqueStoreIds.length > 1;
-        const headerStoreLine = multiStore
-          ? 'PREISVERGLEICH SORTIMENT'
-          : `${getStoreById(uniqueStoreIds[0]).name.toUpperCase()} SORTIMENT & ANGEBOTE`;
+
+        // Preload official logos for all stores appearing on the receipt
+        const logoImgMap = new Map();
+        await Promise.all(uniqueStoreIds.map(async (sid) => {
+          const img = await loadStoreLogoForPdf(sid);
+          if (img) logoImgMap.set(sid, img);
+        }));
+
+        const widthPx = 380, padX = 20, padTop = 24, padBottom = 26;
+        const innerW = widthPx - padX * 2;
+        const monoFont = (size, bold = false) => `${bold ? '700' : '500'} ${size}px "JetBrains Mono", "Noto Sans Georgian", "Courier New", monospace`;
+
+        // Offscreen context for accurate text wrapping measurements
+        const mCanvas = document.createElement('canvas');
+        const mctx = mCanvas.getContext('2d');
 
         const rows = [];
         const addCenter = (text, bold = false, size = 12) => rows.push({ type: 'center', text, bold, size });
         const addDash = (char = '-') => rows.push({ type: 'dash', char });
-        const addLR = (left, right, bold = false, size = 11.5, color = '#111827', strike = '') => rows.push({ type: 'lr', left, right, bold, size, color, strike });
+        const addLR = (left, right, bold = false, size = 11.2, color = '#111827', strike = '') => rows.push({ type: 'lr', left, right, bold, size, color, strike });
+        const addLeftLine = (text, bold = false, size = 11, color = '#111827') => rows.push({ type: 'leftLine', text, bold, size, color });
         const addSpace = (h = 8) => rows.push({ type: 'space', h });
 
         addCenter('ShogiLebensmittel', true, 17);
         addCenter('EINKAUFSZETTEL / KASSENBON', true, 11);
-        addCenter(headerStoreLine, false, 10);
         addCenter(`DATUM: ${dateStr}   UHR: ${timeStr}`, false, 10.5);
         addSpace(4);
         addDash('=');
         addLR('ARTIKEL', 'EUR  ST', true, 10.5, '#475569');
         addDash('-');
 
-        itemsArr.forEach(it => {
+        itemsArr.forEach((it, idx) => {
           const q = Number(it.qty) || 1;
           const p = Number(it.price) || 0;
           const lineSum = p * q;
           const vat = it.vatClass === 'B' ? 'B' : 'A';
-          const storePrefix = multiStore ? `[${getStoreById(it.storeId || 'aldi_nord').name}] ` : '';
-          const label = (storePrefix + (it.brandName ? `${it.brandName} ` : '') + it.name).trim();
-          const truncated = label.length > 26 ? label.slice(0, 25) + '.' : label;
+          const sid = it.storeId || 'aldi_nord';
+          const storeObj = getStoreById(sid);
+          const fullTitle = ((it.brandName ? `${it.brandName} ` : '') + it.name).trim();
+          const rightText = `${fmtReceiptPrice(lineSum)}  ${vat}`;
           const strikeText = (it.strikePrice && it.strikePrice > p) ? fmtReceiptPrice(it.strikePrice * q) : '';
 
-          addLR(truncated, `${fmtReceiptPrice(lineSum)}  ${vat}`, true, 11.2, strikeText ? '#B91C1C' : '#111827', strikeText);
-          if (q > 1) addLR(`  ${q} x ${fmtReceiptPrice(p)} EUR`, it.salesUnit ? it.salesUnit.slice(0, 16) : '', false, 10, '#475569');
-          else if (it.salesUnit) addLR(`  ${it.salesUnit.slice(0, 32)}`, '', false, 9.8, '#475569');
+          // 1. Official store logo row (replaces "[მაღაზია]")
+          rows.push({
+            type: 'storeLogo',
+            storeId: sid,
+            storeName: storeObj.name,
+            img: logoImgMap.get(sid) || null
+          });
 
+          // 2. Measure right-side price column so product title wraps cleanly with ZERO truncation
+          mctx.font = monoFont(11.2, true);
+          let rightBlockW = mctx.measureText(rightText).width;
+          if (strikeText) {
+            mctx.font = monoFont(10, false);
+            rightBlockW += mctx.measureText(strikeText).width + 10;
+          }
+
+          mctx.font = monoFont(11.2, true);
+          const firstMaxW = Math.max(120, innerW - rightBlockW - 10);
+          const contMaxW = innerW - 4;
+          const titleLines = wrapCanvasText(mctx, fullTitle, firstMaxW, contMaxW);
+
+          addLR(titleLines[0], rightText, true, 11.2, strikeText ? '#B91C1C' : '#111827', strikeText);
+          for (let li = 1; li < titleLines.length; li++) {
+            addLeftLine(titleLines[li], true, 11.0, '#111827');
+          }
+
+          // 3. Quantity / salesUnit subline (wrapped cleanly if long)
+          if (q > 1) {
+            const unitTxt = it.salesUnit ? ` • ${it.salesUnit}` : '';
+            mctx.font = monoFont(9.8, false);
+            const subLines = wrapCanvasText(mctx, `${q} x ${fmtReceiptPrice(p)} EUR${unitTxt}`, innerW - 8, innerW - 8);
+            subLines.forEach(sl => addLeftLine(`  ${sl}`, false, 9.8, '#475569'));
+          } else if (it.salesUnit) {
+            mctx.font = monoFont(9.8, false);
+            const subLines = wrapCanvasText(mctx, it.salesUnit, innerW - 8, innerW - 8);
+            subLines.forEach(sl => addLeftLine(`  ${sl}`, false, 9.8, '#475569'));
+          }
+
+          // 4. Pfand line if applicable
           if (it.depositValue > 0) {
-            addLR(`  PFAND ${q > 1 ? `${q} x ${fmtReceiptPrice(it.depositValue)}` : '0,25 EUR'}`, `${fmtReceiptPrice(it.depositValue * q)}  B`, false, 10.5, '#0369A1');
+            addLR(`  PFAND ${q > 1 ? `${q} x ${fmtReceiptPrice(it.depositValue)}` : '0,25 EUR'}`, `${fmtReceiptPrice(it.depositValue * q)}  B`, false, 10.2, '#0369A1');
+          }
+
+          if (idx < itemsArr.length - 1) {
+            rows.push({ type: 'itemSep' });
           }
         });
 
@@ -7676,13 +8605,15 @@
         addCenter('VIELEN DANK FUER IHREN EINKAUF!', true, 10.5);
         rows.push({ type: 'barcode' });
 
-        const widthPx = 380, padX = 22, padTop = 26, padBottom = 26;
         let totalH = padTop + padBottom;
         rows.forEach(r => {
           if (r.type === 'space') totalH += r.h;
           else if (r.type === 'dash') totalH += 14;
+          else if (r.type === 'itemSep') totalH += 8;
+          else if (r.type === 'storeLogo') totalH += 22;
           else if (r.type === 'center') totalH += r.size + 8;
-          else if (r.type === 'lr') totalH += r.size + 7;
+          else if (r.type === 'lr') totalH += r.size + 6;
+          else if (r.type === 'leftLine') totalH += r.size + 5;
           else if (r.type === 'vatHead' || r.type === 'vatRow') totalH += 17;
           else if (r.type === 'barcode') totalH += 56;
         });
@@ -7696,20 +8627,65 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, widthPx, totalH);
 
-        const monoFont = (size, bold = false) => `${bold ? '700' : '500'} ${size}px "JetBrains Mono", "Noto Sans Georgian", "Courier New", monospace`;
         let y = padTop;
         rows.forEach(r => {
-          if (r.type === 'space') y += r.h;
-          else if (r.type === 'dash') {
-            ctx.font = monoFont(11, false); ctx.fillStyle = '#64748B'; ctx.textAlign = 'left';
-            ctx.fillText(r.char.repeat(44), padX, y + 10); y += 14;
+          if (r.type === 'space') {
+            y += r.h;
+          } else if (r.type === 'dash') {
+            ctx.font = monoFont(11, false);
+            ctx.fillStyle = '#64748B';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.char.repeat(44), padX, y + 10);
+            y += 14;
+          } else if (r.type === 'itemSep') {
+            ctx.save();
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 0.8;
+            ctx.setLineDash([2, 2]);
+            ctx.beginPath();
+            ctx.moveTo(padX, y + 4);
+            ctx.lineTo(widthPx - padX, y + 4);
+            ctx.stroke();
+            ctx.restore();
+            y += 8;
+          } else if (r.type === 'storeLogo') {
+            if (r.img) {
+              const natW = r.img.naturalWidth || r.img.width || 80;
+              const natH = r.img.naturalHeight || r.img.height || 32;
+              const maxH = 16;
+              const maxW = 68;
+              const ratio = Math.min(maxW / natW, maxH / natH);
+              const drawW = Math.max(10, natW * ratio);
+              const drawH = Math.max(7, natH * ratio);
+              ctx.drawImage(r.img, padX, y + 2 + (maxH - drawH) / 2, drawW, drawH);
+            } else {
+              ctx.font = monoFont(9, true);
+              ctx.fillStyle = '#475569';
+              ctx.textAlign = 'left';
+              ctx.fillText(r.storeName.toUpperCase(), padX, y + 14);
+            }
+            y += 22;
           } else if (r.type === 'center') {
-            ctx.font = monoFont(r.size, r.bold); ctx.fillStyle = '#0F172A'; ctx.textAlign = 'center';
-            ctx.fillText(r.text, widthPx / 2, y + r.size); y += r.size + 8;
+            ctx.font = monoFont(r.size, r.bold);
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'center';
+            ctx.fillText(r.text, widthPx / 2, y + r.size);
+            y += r.size + 8;
+          } else if (r.type === 'leftLine') {
+            ctx.font = monoFont(r.size, r.bold);
+            ctx.fillStyle = r.color || '#111827';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.text, padX, y + r.size);
+            y += r.size + 5;
           } else if (r.type === 'lr') {
-            ctx.font = monoFont(r.size, r.bold); ctx.fillStyle = r.color || '#111827';
-            ctx.textAlign = 'left'; ctx.fillText(r.left, padX, y + r.size);
-            ctx.textAlign = 'right'; ctx.fillText(r.right, widthPx - padX, y + r.size);
+            ctx.font = monoFont(r.size, r.bold);
+            ctx.fillStyle = '#111827';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.left, padX, y + r.size);
+
+            ctx.fillStyle = r.color || '#111827';
+            ctx.textAlign = 'right';
+            ctx.fillText(r.right, widthPx - padX, y + r.size);
             if (r.strike) {
               const rightW = ctx.measureText(r.right).width;
               ctx.font = monoFont(r.size - 1.2, false);
@@ -7724,20 +8700,30 @@
               ctx.lineTo(strikeX, y + r.size - 3.5);
               ctx.stroke();
             }
-            y += r.size + 7;
+            y += r.size + 6;
           } else if (r.type === 'vatHead') {
-            ctx.font = monoFont(10.5, true); ctx.fillStyle = '#334155';
-            ctx.textAlign = 'left'; ctx.fillText('MWST%', padX, y + 11);
-            ctx.textAlign = 'right'; ctx.fillText('NETTO', widthPx - padX - 135, y + 11);
-            ctx.fillText('MWST', widthPx - padX - 68, y + 11); ctx.fillText('BRUTTO', widthPx - padX, y + 11); y += 17;
+            ctx.font = monoFont(10.5, true);
+            ctx.fillStyle = '#334155';
+            ctx.textAlign = 'left';
+            ctx.fillText('MWST%', padX, y + 11);
+            ctx.textAlign = 'right';
+            ctx.fillText('NETTO', widthPx - padX - 135, y + 11);
+            ctx.fillText('MWST', widthPx - padX - 68, y + 11);
+            ctx.fillText('BRUTTO', widthPx - padX, y + 11);
+            y += 17;
           } else if (r.type === 'vatRow') {
-            ctx.font = monoFont(10.5, Boolean(r.bold)); ctx.fillStyle = '#0F172A';
-            ctx.textAlign = 'left'; ctx.fillText(r.cls, padX, y + 11);
-            ctx.textAlign = 'right'; ctx.fillText(r.net, widthPx - padX - 135, y + 11);
-            ctx.fillText(r.mwst, widthPx - padX - 68, y + 11); ctx.fillText(r.brut, widthPx - padX, y + 11); y += 17;
+            ctx.font = monoFont(10.5, Boolean(r.bold));
+            ctx.fillStyle = '#0F172A';
+            ctx.textAlign = 'left';
+            ctx.fillText(r.cls, padX, y + 11);
+            ctx.textAlign = 'right';
+            ctx.fillText(r.net, widthPx - padX - 135, y + 11);
+            ctx.fillText(r.mwst, widthPx - padX - 68, y + 11);
+            ctx.fillText(r.brut, widthPx - padX, y + 11);
+            y += 17;
           } else if (r.type === 'barcode') {
             const bcY = y + 10, bcH = 34; let bx = padX + 34;
-            const seed = (dateStr + String(calc.grandTotal)).replace(/\D/g, '') || '20261219';
+            const seed = (dateStr + String(calc.grandTotal)).replace(/\D/g, '') || '20261220';
             ctx.fillStyle = '#0F172A';
             for (let i = 0; i < 62; i++) {
               const code = seed.charCodeAt(i % seed.length) + i * 7;
@@ -7762,6 +8748,8 @@
       } catch (err) {
         console.error('PDF generation failed:', err);
         showErrorPopup('PDF-ის შეცდომა', 'ჩეკის PDF ფაილის გენერაცია ვერ მოხერხდა.');
+      } finally {
+        if (printBtn) printBtn.disabled = false;
       }
     }
 
@@ -7845,7 +8833,7 @@
             <div style="font-size:13px;line-height:1.68;color:#334155;overflow-wrap:anywhere;word-break:break-word;">${infoRows}</div>
             ${prod.shortDescription ? `<div style="font-size:13px;color:#0F172A;font-weight:500;">${escHtml(prod.shortDescription)}</div>` : ''}
             <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;">
-              <button class="btn-primary" id="modalAddBtn" style="flex:1;">${getIconSvg('basket', 16)} დამატება</button>
+              <button class="btn-primary" id="modalAddBtn" style="flex:1;">${getIconSvg('basket', 16)} ჩეკში დამატება</button>
               <a class="mini-btn" style="height:40px;text-decoration:none;padding:0 14px;" target="_blank" rel="noopener" href="${escHtml(productLink)}">საიტზე ნახვა</a>
             </div>
           </div>
@@ -7948,7 +8936,7 @@
             ${p.longDescription ? `<div class="detail-desc" style="font-size:12px;">${escHtml(p.longDescription)}</div>` : ''}
             <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;">
               <button class="btn-primary" data-compare-col-add="${escHtml(p.mapKey)}" style="flex:1;height:38px;font-size:12.5px;padding:0 12px;">
-                ${getIconSvg('basket', 15)} დამატება
+                ${getIconSvg('basket', 15)} ჩეკში დამატება
               </button>
               <a class="mini-btn" style="height:38px;text-decoration:none;padding:0 11px;" target="_blank" rel="noopener" href="${escHtml(productLink)}">საიტზე ნახვა</a>
             </div>
