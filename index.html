@@ -2,7 +2,7 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ShogiLebensmittel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,7 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       font-family: 'Noto Sans Georgian', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -114,15 +115,51 @@
       animation: basketItemPop3 2.0s ease-in-out 0.5s infinite;
     }
 
-    /* Real Transparent Store Logos (No White Background) */
+    /* Real Transparent Store Logos (No White Background & Strictly Non-Copyable) */
+    .no-copy-logo,
+    .store-real-logo,
+    .header-store-logo,
+    .card-corner-logo,
+    .compare-row-logo,
+    .r-store-logo,
+    .modal-title-logo,
+    .compare-col-logo,
+    .store-logo-fallback,
+    .landing-brand-header,
+    .brand-btn,
+    .collage-logo-tile,
+    .store-tile-btn,
+    .compare-picker-tile,
+    .compare-store-pill,
+    .r-store-logo-wrap,
+    .compare-col-head {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-user-drag: none !important;
+    }
+
+    img.no-copy-logo,
+    .store-real-logo,
+    .header-store-logo,
+    .card-corner-logo,
+    .compare-row-logo,
+    .r-store-logo,
+    .modal-title-logo,
+    .compare-col-logo,
+    .animated-basket-svg {
+      pointer-events: none !important;
+      -webkit-user-drag: none !important;
+    }
+
     .store-real-logo {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       background: transparent !important;
       display: block;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     .store-logo-fallback {
@@ -131,6 +168,7 @@
       color: var(--brand-dark);
       letter-spacing: 0.3px;
       white-space: nowrap;
+      pointer-events: none;
     }
 
     /* Top Header */
@@ -200,6 +238,16 @@
 
     .brand-name span {
       color: #38BDF8;
+    }
+
+    .brand-name .brand-full {
+      color: inherit;
+      display: inline;
+    }
+
+    .brand-name .brand-short {
+      color: inherit;
+      display: none;
     }
 
     .brand-store-sub {
@@ -364,7 +412,9 @@
     /* Main Workspace Edge-to-Edge */
     .workspace {
       width: 100%;
-      height: calc(100vh - var(--header-h));
+      flex: 1 1 auto;
+      min-height: 0;
+      height: calc(100dvh - var(--header-h));
       display: grid;
       grid-template-columns: 1fr var(--sidebar-w);
       overflow: hidden;
@@ -375,6 +425,8 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-height: 0;
+      min-width: 0;
       overflow: hidden;
       background: var(--bg);
     }
@@ -587,9 +639,13 @@
 
     /* Scroll Area */
     .products-scroll {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
-      padding: 16px 18px 32px;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 16px 18px 36px;
     }
 
     .section-block {
@@ -1020,6 +1076,8 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-height: 0;
+      min-width: 0;
       overflow: hidden;
     }
 
@@ -1121,9 +1179,13 @@
     }
 
     .receipt-scroll-wrap {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
-      padding: 14px;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 14px 14px 28px;
       display: block;
     }
 
@@ -1479,6 +1541,10 @@
       display: flex;
     }
 
+    .modal-backdrop.compare-backdrop {
+      padding: 1cm;
+    }
+
     .modal-card {
       background: #fff;
       border-radius: 16px;
@@ -1499,9 +1565,16 @@
     }
 
     .modal-card.compare-wide {
-      max-width: 1140px;
-      width: 96vw;
-      max-height: 90vh;
+      width: min(980px, calc(100vw - 2cm));
+      max-width: calc(100vw - 2cm);
+      max-height: calc(100vh - 2cm);
+    }
+
+    .modal-card.compare-wide.compare-full {
+      width: calc(100vw - 2cm);
+      height: calc(100vh - 2cm);
+      max-width: calc(100vw - 2cm);
+      max-height: calc(100vh - 2cm);
     }
 
     .modal-card.small {
@@ -1544,7 +1617,12 @@
 
     .modal-body {
       padding: 20px;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1794,10 +1872,25 @@
       border: 1px solid var(--border);
     }
 
-    /* Side-by-Side Compare Detail Columns */
+    .compare-picker-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .compare-picker-actions .mini-btn {
+      height: 34px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Side-by-Side Compare Detail Columns (Auto-Fill Max Columns per Row) */
     .compare-detail-columns {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
       align-items: stretch;
     }
@@ -1810,6 +1903,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      min-width: 0;
     }
 
     .compare-detail-col.cheapest {
@@ -1835,13 +1929,15 @@
 
     .compare-col-img {
       width: 100%;
-      height: 165px;
+      height: 185px;
       object-fit: contain;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
     }
+
+
 
     .compare-col-title {
       font-size: 14px;
@@ -2228,8 +2324,10 @@
     .app-shell {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     .app-shell.hidden {
@@ -2346,7 +2444,7 @@
 
     @media (max-width: 980px) {
       :root {
-        --header-h: 60px;
+        --header-h: 58px;
       }
 
       .topbar {
@@ -2355,7 +2453,7 @@
       }
 
       .brand-name {
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .brand-mark {
@@ -2374,16 +2472,27 @@
 
       .workspace {
         height: calc(100vh - var(--header-h) - 56px);
+        height: calc(100dvh - var(--header-h) - 56px - env(safe-area-inset-bottom, 0px));
         grid-template-columns: 1fr;
       }
 
       .catalog-pane, .list-pane {
         display: none;
         border-left: none;
+        height: 100%;
+        min-height: 0;
       }
 
       .catalog-pane.mobile-active, .list-pane.mobile-active {
         display: flex;
+      }
+
+      .receipt-scroll-wrap {
+        padding: 12px 12px 32px;
+      }
+
+      .receipt-paper {
+        min-height: auto;
       }
 
       .product-grid {
@@ -2403,18 +2512,58 @@
         grid-template-columns: 1fr;
       }
 
+      .detail-grid > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+
       .choice-grid.three-cols {
         grid-template-columns: 1fr;
       }
 
       .stores-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .store-tile-btn {
+        height: 92px;
+        padding: 14px 12px;
+        border-radius: 15px;
+      }
+
+      .store-tile-btn img {
+        max-height: 44px;
+      }
+
+      /* Keep all modals strictly inside screen on tablets & mobiles */
+      .modal-backdrop,
+      .modal-backdrop.compare-backdrop {
+        padding: 12px;
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+
+      .modal-card,
+      .modal-card.large,
+      .modal-card.small,
+      .modal-card.compare-wide,
+      .modal-card.compare-wide.compare-full {
+        width: 100%;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      }
+
+      .modal-card.compare-wide.compare-full {
+        height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       }
 
       .mobile-nav {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        height: 56px;
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
         background: #fff;
         border-top: 1px solid var(--border);
         position: fixed;
@@ -2462,6 +2611,543 @@
         font-weight: 800;
         padding: 2px 7px;
         border-radius: 99px;
+      }
+    }
+
+    /* Narrow Mobile Screens (e.g. iPhone 14 390px and similar phones) */
+    @media (max-width: 680px) {
+      :root {
+        --header-h: 56px;
+      }
+
+      /* Short brand name "ShogiL." on narrow screens to give Search more width */
+      .brand-name .brand-full {
+        display: none;
+      }
+      .brand-name .brand-short {
+        display: inline;
+      }
+
+      .topbar {
+        padding: 0 8px;
+        gap: 6px;
+      }
+
+      .home-switch-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .brand-btn {
+        padding: 4px 4px 4px 2px;
+        gap: 5px;
+      }
+
+      .brand-name {
+        font-size: 13.5px;
+      }
+
+      .brand-text-col {
+        gap: 2px;
+      }
+
+      .brand-store-sub {
+        min-height: 14px;
+        font-size: 9.5px;
+      }
+
+      .header-store-logo {
+        height: 14px;
+        max-width: 58px;
+      }
+
+      .search-group {
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .search-wrap svg.search-ico {
+        left: 9px;
+        width: 15px;
+        height: 15px;
+      }
+
+      .search-input {
+        height: 36px;
+        padding: 0 30px 0 31px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+
+      .search-clear {
+        right: 6px;
+        width: 20px;
+        height: 20px;
+      }
+
+      .promo-nav-btn,
+      .cat-trigger-btn {
+        height: 36px;
+        padding: 0 9px;
+        border-radius: 9px;
+      }
+
+      .topbar-right {
+        gap: 6px;
+      }
+
+      /* Landing screen & 3 stores per row on narrow screens */
+      .landing-screen {
+        padding: 20px 12px 34px;
+      }
+
+      .landing-brand-header {
+        margin-bottom: 14px;
+        gap: 9px;
+      }
+
+      .landing-brand-title {
+        font-size: 21px;
+      }
+
+      .landing-heading {
+        font-size: 19px;
+        margin-bottom: 22px;
+      }
+
+      .choice-card {
+        padding: 18px 16px;
+        gap: 13px;
+        border-radius: 18px;
+      }
+
+      .choice-visual {
+        min-height: 146px;
+        padding: 12px;
+      }
+
+      .collage-logo-tile {
+        height: 36px;
+      }
+
+      .collage-logo-tile img {
+        max-height: 27px;
+      }
+
+      .choice-title {
+        font-size: 16.5px;
+      }
+
+      .choice-sub {
+        font-size: 12px;
+      }
+
+      .picker-title {
+        font-size: 17px;
+      }
+
+      .stores-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .store-tile-btn {
+        height: 76px;
+        padding: 10px 9px;
+        border-radius: 13px;
+      }
+
+      .store-tile-btn img {
+        max-height: 34px;
+        max-width: 92%;
+      }
+
+      /* Slightly smaller texts after entering a store / compare / all-search */
+      .subbar {
+        padding: 7px 10px;
+        gap: 8px;
+      }
+
+      .results-meta {
+        font-size: 11.5px;
+        gap: 5px;
+      }
+
+      .active-cat-chip {
+        font-size: 10.5px;
+        padding: 2px 7px;
+      }
+
+      .sort-icon-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .sort-menu {
+        min-width: 195px;
+      }
+
+      .sort-option {
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+
+      .promo-filters-bar {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .filter-chip {
+        font-size: 11px;
+        padding: 4px 9px;
+      }
+
+      .compare-bar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .compare-store-pill {
+        height: 31px;
+        padding: 0 8px;
+        border-radius: 8px;
+      }
+
+      .compare-store-pill img {
+        height: 14px;
+        max-width: 44px;
+      }
+
+      .compare-edit-btn {
+        height: 31px;
+        padding: 0 10px;
+        font-size: 11.5px;
+        border-radius: 8px;
+      }
+
+      .products-scroll {
+        padding: 10px 10px 36px;
+      }
+
+      .section-block {
+        margin-bottom: 18px;
+      }
+
+      .section-header {
+        margin-bottom: 9px;
+        padding-bottom: 6px;
+        gap: 6px;
+      }
+
+      .section-title-wrap {
+        gap: 7px;
+        min-width: 0;
+      }
+
+      .section-icon {
+        width: 25px;
+        height: 25px;
+        border-radius: 7px;
+      }
+
+      .section-title {
+        font-size: 13.5px;
+        line-height: 1.25;
+      }
+
+      .section-count {
+        font-size: 10.5px;
+        padding: 2px 7px;
+      }
+
+      .promo-subcat-title {
+        font-size: 12px;
+        margin: 10px 0 8px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .card-img-box {
+        height: 122px;
+        padding: 9px;
+      }
+
+      .card-corner-logo {
+        max-height: 17px;
+        max-width: 50px;
+      }
+
+      .badge {
+        font-size: 9.5px;
+        padding: 2px 5px;
+      }
+
+      .card-body {
+        padding: 8px 9px 10px;
+        gap: 4px;
+      }
+
+      .card-title {
+        font-size: 12px;
+      }
+
+      .card-unit {
+        font-size: 10.5px;
+      }
+
+      .card-promo-date {
+        font-size: 9.5px;
+        padding: 2px 5px;
+      }
+
+      .price-current {
+        font-size: 15.5px;
+      }
+
+      .price-strike {
+        font-size: 10.5px;
+      }
+
+      .price-sub,
+      .pfand-note {
+        font-size: 9.5px;
+      }
+
+      .add-btn {
+        width: 34px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .qty-stepper {
+        height: 30px;
+      }
+
+      .qty-stepper button {
+        width: 24px;
+      }
+
+      .qty-stepper span {
+        min-width: 20px;
+        font-size: 12px;
+      }
+
+      .compare-price-row {
+        font-size: 11px;
+        min-height: 19px;
+      }
+
+      .compare-row-logo {
+        height: 13px;
+        max-width: 44px;
+      }
+
+      /* Receipt scrolling & compact spacing on mobile */
+      .list-toolbar {
+        padding: 9px 10px;
+      }
+
+      .receipt-scroll-wrap {
+        padding: 10px 10px 36px;
+      }
+
+      .receipt-paper {
+        padding: 13px 11px 18px;
+      }
+
+      /* ALL Modals strictly fit inside narrow mobile screens with internal scroll */
+      .modal-backdrop,
+      .modal-backdrop.compare-backdrop {
+        padding: 10px;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .modal-card,
+      .modal-card.large,
+      .modal-card.small,
+      .modal-card.compare-wide,
+      .modal-card.compare-wide.compare-full {
+        width: 100%;
+        max-width: calc(100vw - 20px);
+        height: auto;
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+        border-radius: 14px;
+      }
+
+      .modal-card.compare-wide.compare-full {
+        height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      }
+
+      .modal-head {
+        padding: 11px 13px;
+        gap: 8px;
+      }
+
+      .modal-head h2 {
+        font-size: 13.5px;
+        gap: 7px;
+        flex: 1;
+        min-width: 0;
+        flex-wrap: wrap;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+
+      .modal-title-logo {
+        height: 19px;
+        max-width: 60px;
+      }
+
+      .modal-body {
+        padding: 12px 13px;
+        gap: 11px;
+      }
+
+      .modal-foot {
+        padding: 10px 13px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .modal-foot-info {
+        font-size: 11.5px;
+        text-align: center;
+      }
+
+      .modal-foot > div:last-child {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .modal-foot > div:last-child button {
+        flex: 1;
+        height: 36px;
+        font-size: 12px;
+        padding: 0 10px;
+      }
+
+      /* Categories Popup compact 2 columns on mobile */
+      .cat-popup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .cat-popup-item {
+        padding: 9px 8px;
+        gap: 7px;
+        font-size: 11.5px;
+        border-radius: 10px;
+      }
+
+      .cat-popup-ico {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+      }
+
+      .cat-check-indicator {
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Compare Stores Picker Popup: 3 stores per row + slightly smaller logos */
+      .compare-picker-actions {
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .compare-picker-actions .mini-btn {
+        flex: 1;
+        justify-content: center;
+        height: 32px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+
+      .compare-picker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .compare-picker-tile {
+        height: 66px;
+        padding: 10px 8px;
+        border-radius: 11px;
+      }
+
+      .compare-picker-tile img {
+        max-height: 28px;
+        max-width: 78%;
+      }
+
+      .compare-tile-check {
+        top: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+      }
+
+      /* Single Product Detail & Side-by-Side Compare Detail Modals */
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .detail-main-img {
+        height: 160px;
+        padding: 8px;
+      }
+
+      .detail-desc {
+        font-size: 12px;
+        padding: 10px;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .compare-detail-columns {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .compare-detail-col {
+        padding: 12px;
+        gap: 9px;
+        max-width: 100%;
+      }
+
+      .compare-col-logo {
+        height: 20px;
+        max-width: 70px;
+      }
+
+      .compare-col-img {
+        height: 145px;
+        padding: 8px;
+      }
+
+      .compare-col-title {
+        font-size: 13px;
+        word-break: break-word;
+      }
+
+      .popup-actions {
+        flex-wrap: wrap;
+      }
+
+      .popup-actions button {
+        flex: 1;
+        height: 36px;
+        font-size: 12.5px;
       }
     }
   </style>
@@ -2630,7 +3316,7 @@
           </svg>
         </div>
         <div class="brand-text-col">
-          <div class="brand-name">Shogi<span>Lebensmittel</span></div>
+          <div class="brand-name"><span class="brand-full">Shogi<span>Lebensmittel</span></span><span class="brand-short">Shogi<span>L.</span></span></div>
           <div class="brand-store-sub" id="activeStoreSubtitle"></div>
         </div>
       </button>
@@ -2768,6 +3454,16 @@
         </button>
       </div>
       <div class="modal-body">
+        <div class="compare-picker-actions">
+          <button class="mini-btn" id="selectAllCompareStoresBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            ყველას მონიშვნა
+          </button>
+          <button class="mini-btn" id="deselectAllCompareStoresBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            მონიშვნის გაუქმება
+          </button>
+        </div>
         <div class="compare-picker-grid" id="comparePickerGrid"></div>
       </div>
       <div class="modal-foot">
@@ -2921,7 +3617,7 @@
       const store = getStoreById(storeId);
       const url = STORE_LOGO_URLS[store.id] || '';
       const safeName = escHtml(store.name);
-      return `<img class="${className}" src="${escHtml(url)}" alt="${safeName}" title="${safeName}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'store-logo-fallback\\'>${safeName}</span>'" />`;
+      return `<img class="no-copy-logo ${className}" src="${escHtml(url)}" alt="${safeName}" title="${safeName}" draggable="false" oncontextmenu="return false;" ondragstart="return false;" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'store-logo-fallback no-copy-logo\\'>${safeName}</span>'" />`;
     }
 
     // Strict non-food blocklist so clothing/tools/household NEVER leak into food categories
@@ -3511,17 +4207,27 @@
     const KA_TO_DE_DICT = {
       'პური': 'Brot', 'რძე': 'Milch', 'კარაქი': 'Butter', 'ყველი': 'Käse',
       'კვერცხი': 'Eier', 'წყალი': 'Wasser', 'ყავა': 'Kaffee', 'ჩაი': 'Tee',
-      'შაქარი': 'Zucker', 'მარილი': 'Salz', 'ზეთი': 'Öl', 'ფქვილი': 'Mehl',
-      'ბრინჯი': 'Reis', 'მაკარონი': 'Nudeln', 'ხორცი': 'Fleisch', 'ქათამი': 'Hähnchen',
-      'თევზი': 'Fisch', 'ვაშლი': 'Apfel', 'ბანანი': 'Banane', 'პომიდორი': 'Tomate',
-      'კიტრი': 'Gurke', 'კარტოფილი': 'Kartoffeln', 'ხახვი': 'Zwiebeln',
-      'ნიორი': 'Knoblauch', 'შოკოლადი': 'Schokolade', 'იოგურტი': 'Joghurt',
-      'არაჟანი': 'Sahne', 'წვენი': 'Saft', 'ლუდი': 'Bier', 'ღვინო': 'Wein',
-      'საპონი': 'Seife', 'შამპუნი': 'Shampoo', 'კბილის პასტა': 'Zahnpasta',
-      'ტუალეტის ქაღალდი': 'Toilettenpapier', 'შვრია': 'Hafer', 'თხილი': 'Nüsse',
+      'შაქარი': 'Zucker', 'მარილი': 'Salz', 'ზეთი': 'Öl', 'ზეითუნის ზეთი': 'Olivenöl', 'ფქვილი': 'Mehl',
+      'ბრინჯი': 'Reis', 'მაკარონი': 'Nudeln', 'სპაგეტი': 'Spaghetti', 'ხორცი': 'Fleisch', 'ქათამი': 'Hähnchen',
+      'თევზი': 'Fisch', 'ორაგული': 'Lachs', 'თინუსი': 'Thunfisch', 'კრევეტები': 'Garnelen',
+      'კივი': 'Kiwi', 'ვაშლი': 'Apfel', 'ბანანი': 'Banane', 'მსხალი': 'Birne', 'ფორთოხალი': 'Orange',
+      'მანდარინი': 'Mandarine', 'ლიმონი': 'Zitrone', 'მარწყვი': 'Erdbeeren', 'ჟოლო': 'Himbeeren',
+      'მოცვი': 'Heidelbeeren', 'ყურძენი': 'Trauben', 'მანგო': 'Mango', 'ავოკადო': 'Avocado',
+      'ანანასი': 'Ananas', 'საზამთრო': 'Melone', 'ატამი': 'Pfirsich', 'ალუბალი': 'Kirschen', 'ქლიავი': 'Pflaumen',
+      'პომიდორი': 'Tomaten', 'კიტრი': 'Gurke', 'კარტოფილი': 'Kartoffeln', 'ხახვი': 'Zwiebeln',
+      'ნიორი': 'Knoblauch', 'წიწაკა': 'Paprika', 'სტაფილო': 'Karotten', 'ბროკოლი': 'Brokkoli',
+      'ყვავილოვანი კომბოსტო': 'Blumenkohl', 'კომბოსტო': 'Kohl', 'ისპანახი': 'Spinat', 'სალათი': 'Salat',
+      'ყაბაყი': 'Zucchini', 'ბადრიჯანი': 'Aubergine', 'სოკო': 'Champignons', 'ჯანჯაფილი': 'Ingwer',
+      'შოკოლადი': 'Schokolade', 'ორცხობილა': 'Kekse', 'ჩიფსი': 'Chips', 'იოგურტი': 'Joghurt',
+      'ხაჭო': 'Quark', 'კეფირი': 'Kefir', 'არაჟანი': 'Sahne', 'ნაღები': 'Sahne', 'მარგარინი': 'Margarine',
+      'წვენი': 'Saft', 'კოლა': 'Cola', 'ლუდი': 'Bier', 'ღვინო': 'Wein',
+      'საპონი': 'Seife', 'შამპუნი': 'Shampoo', 'კბილის პასტა': 'Zahnpasta', 'დეოდორანტი': 'Deo',
+      'ტუალეტის ქაღალდი': 'Toilettenpapier', 'საფენი': 'Windeln', 'შვრია': 'Hafer', 'თხილი': 'Nüsse',
       'ნუში': 'Mandeln', 'თაფლი': 'Honig', 'ჯემი': 'Marmelade', 'მურაბა': 'Konfitüre',
-      'პიცა': 'Pizza', 'ძეხვი': 'Wurst', 'ლორი': 'Schinken', 'ნაყინი': 'Eis',
-      'სარეცხი': 'Waschmittel', 'დუშგელი': 'Duschgel', 'კრემი': 'Creme'
+      'პიცა': 'Pizza', 'ძეხვი': 'Wurst', 'სოსისი': 'Würstchen', 'სალამი': 'Salami', 'ლორი': 'Schinken',
+      'ნაყინი': 'Eis', 'კეტჩუპი': 'Ketchup', 'მაიონეზი': 'Mayonnaise', 'მდოგვი': 'Senf', 'ძმარი': 'Essig',
+      'სარეცხი': 'Waschmittel', 'დუშგელი': 'Duschgel', 'კრემი': 'Creme',
+      'კატის საჭმელი': 'Katzenfutter', 'ძაღლის საჭმელი': 'Hundefutter'
     };
 
     function hasGeorgianChars(text) {
@@ -5057,7 +5763,8 @@
           </button>`;
       }).join('');
 
-      info.innerHTML = `არჩეულია: <strong>${state.tempCompareStores.length}</strong> მაღაზია (მინიმუმ 2)`;
+      const activeCount = STORES.filter(s => s.active && STORE_ADAPTERS[s.id]).length;
+      info.innerHTML = `არჩეულია: <strong>${state.tempCompareStores.length} / ${activeCount}</strong> მაღაზია (მინიმუმ 2)`;
     }
 
     function enterCompareModeWithSelectedStores(selectedIds) {
@@ -5243,41 +5950,236 @@
     }
 
     // -------------------------------------------------------------------------
-    // SMART FUZZY / SEMANTIC PRODUCT MATCHING FOR COMPARE MODE
+    // SMART DOMAIN-AWARE & PRODUCT-TYPE MATCHING FOR COMPARE MODE
+    // (Matches similar products across stores regardless of weight/packaging,
+    //  while strictly separating incompatible domains like appliances vs food)
     // -------------------------------------------------------------------------
-    const SEMANTIC_SYNONYMS = [
-      { key: 'kartoffel', re: /kartoffel|speisekartoffel|drillinge|frühkartoffel|süßkartoffel|pommes/i },
-      { key: 'konfituere', re: /marmelade|konfitüre|fruchtaufstrich|gelee|schwartau|zentis|aufstrich.*frucht|erdbeer.*aufstrich/i },
-      { key: 'milch', re: /vollmilch|h-milch|frischmilch|weidemilch|alpenmilch|fettarme milch|laktosefreie milch|haferdrink|hafermilch|mandeldrink|sojadrink|milch/i },
-      { key: 'butter', re: /butter|süßrahmbutter|sauerrahmbutter|kerrygold|weihenstephan.*butter|margarine|rama/i },
-      { key: 'kaese', re: /käse|gouda|emmentaler|edamer|tilsiter|cheddar|mozzarella|frischkäse|feta|camembert|parmesan|bergkäse|butterkäse/i },
-      { key: 'joghurt', re: /joghurt|skyr|quark|kefir|buttermilch|sahne|schmand|creme fraiche|mascarpone/i },
-      { key: 'brot', re: /brot|toast|brötchen|baguette|ciabatta|vollkornbrot|mischbrot|knäckebrot|croissant/i },
-      { key: 'kaffee', re: /kaffee|espresso|cappuccino|caffè|crema|bohnen|filterkaffee|kaffeepads|kapseln/i },
-      { key: 'tee', re: /tee|früchtetee|kräutertee|schwarztee|grüntee|kamillentee|pfefferminztee/i },
-      { key: 'pasta', re: /nudeln|pasta|spaghetti|penne|fusilli|maccheroni|tagliatelle|rigatoni|farfalle|tortellini|lasagne/i },
-      { key: 'reis', re: /reis|basmati|jasminreis|langkornreis|risotto|milchreis/i },
-      { key: 'oel', re: /olivenöl|rapsöl|sonnenblumenöl|bratöl|speiseöl|leinöl|kokosöl/i },
-      { key: 'schokolade', re: /schokolade|tafel|milka|ritter sport|lindt|praline|nugat|nougat|riegel|keks|cookie/i },
-      { key: 'wurst', re: /salami|schinken|wurst|bratwurst|bockwurst|wiener|leberwurst|mortadella|lyoner|bacon|speck|aufschnitt/i },
-      { key: 'fleisch', re: /hähnchen|pute|schwein|rind|hackfleisch|filet|steak|schnitzel|braten|gulasch/i },
-      { key: 'fisch', re: /lachs|thunfisch|forelle|hering|makrele|seelachs|kabeljau|garnelen|fischstäbchen|schlemmerfilet/i },
-      { key: 'tomate', re: /tomate|tomaten|cherrytomaten|rispentomaten|passata|tomatenmark/i },
-      { key: 'apfel', re: /apfel|äpfel|elstar|braeburn|gala|jonagold|pink lady|apfelmus|apfelsaft/i },
-      { key: 'banane', re: /banane|bananen/i },
-      { key: 'honig', re: /honig|blütenhonig|waldhonig|imkerhonig/i },
-      { key: 'mehl', re: /mehl|weizenmehl|dinkelmehl|roggenmehl/i },
-      { key: 'zucker', re: /zucker|rohrzucker|puderzucker|gelierzucker/i },
-      { key: 'pizza', re: /pizza|steinofen|ofenfrische|flammkuchen/i },
-      { key: 'wasser', re: /mineralwasser|wasser|sprudel|still|medium|classic/i },
-      { key: 'saft', re: /orangensaft|apfelsaft|multivitamin|saft|nektar|smoothie/i },
-      { key: 'bier', re: /bier|pils|weizen|helles|radler|alkoholfrei/i },
-      { key: 'wein', re: /rotwein|weißwein|rosé|wein|sekt|prosecco/i },
-      { key: 'shampoo', re: /shampoo|spülung|haarkur|conditioner/i },
-      { key: 'duschgel', re: /duschgel|dusche|cremedusche|duschbad/i },
-      { key: 'zahnpasta', re: /zahnpasta|zahncreme|mundspülung/i },
-      { key: 'waschmittel', re: /waschmittel|vollwaschmittel|colorwaschmittel|weichspüler|waschkapseln|pods/i },
-      { key: 'toilettenpapier', re: /toilettenpapier|klopapier|küchentücher|küchenrolle/i }
+    const DOMAIN_RULES = [
+      {
+        domain: 'appliance',
+        re: /\b(kaffeemaschine|kaffeevollautomat|vollautomat|espressomaschine|filterkaffeemaschine|kapselmaschine|padmaschine|milchaufschäumer|aufschäumer|stabmixer|standmixer|handmixer|mixer|toaster|wasserkocher|airfryer|heißluftfritteuse|fritteuse|kontaktgrill|elektrogrill|staubsauger|saugroboter|dampfbügeleisen|bügeleisen|haartrockner|fön|rasierer|epilierer|küchenwaage|personenwaage|küchenmaschine|entsafter|waffeleisen|sandwichmaker|mikrowelle|minibackofen|kühlschrank|gefrierschrank|spülmaschine|waschmaschine|bohrmaschine|akkuschrauber|bohrschrauber|schlagschrauber|stichsäge|kreissäge|winkelschleifer|schleifer|smartphone|kopfhörer|lautsprecher|fernseher|monitor|drucker|ladegerät|powerbank|ladekabel|usb-kabel|verlängerungskabel|steckdosenleiste|tischlampe|stehlampe|deckenleuchte|led-leuchte|lichterkette|wetterstation|heizlüfter|ventilator|luftentfeuchter|blutdruckmessgerät|inhalator)\b/i
+      },
+      {
+        domain: 'kitchenware_home',
+        re: /\b(kochtopf|bratpfanne|pfanne|topfset|bräter|wok|backform|auflaufform|küchenmesser|messerset|schneidebrett|rührschüssel|salatschüssel|geschirrset|essteller|suppenteller|kaffeetasse|kaffeebecher|thermobecher|isolierkanne|thermoskanne|trinkflasche|vorratsdose|frischhaltedose|brotdose|besteckset|sparschäler|küchenreibe|küchensieb|schuhregal|regal|kleiderschrank|kommode|gartenstuhl|klapptisch|matratze|kopfkissen|nackenkissen|steppdecke|kuscheldecke|bettwäsche|spannbettlaken|duschtuch|handtuch|geschirrtuch|tischdecke|teppich|gardine|vorhang|blumenvase|duftkerze|stumpkerze|teelichte|bilderrahmen|wandspiegel|wäschekorb|wäscheständer|kleiderbügel|aufbewahrungsbox|mülleimer)\b/i
+      },
+      {
+        domain: 'clothing',
+        re: /\b(t-shirt|poloshirt|langarmshirt|sweatshirt|hoodie|kapuzenpullover|pullover|strickjacke|winterjacke|übergangsjacke|regenjacke|softshelljacke|fleecejacke|jacke|mantel|steppweste|jeans|cargohose|jogginghose|sporthose|leggings|shorts|sommerkleid|strickkleid|bluse|freizeithemd|pyjama|schlafanzug|bademantel|socken|sneakersocken|strumpfhose|unterhemd|boxershorts|panties|damenslip|bügel-bh|sneaker|laufschuhe|winterschuhe|stiefel|sandalen|hausschuhe|strickmütze|beanie|baseballcap|schal|handschuhe|ledergürtel|rucksack|umhängetasche|handtasche|reisekoffer|trolley)\b/i
+      },
+      {
+        domain: 'pet',
+        re: /\b(katzenfutter|hundefutter|katzenmilch|katzensnack|hundesnack|katzenstreu|vogelfutter|kleintierfutter|tierfutter|nassfutter|trockenfutter|hundenapf|katzennapf|kratzbaum|hundeleine|katzenspielzeug|hundespielzeug|für katzen|für hunde)\b/i
+      },
+      {
+        domain: 'cosmetic',
+        re: /\b(duschgel|cremedusche|duschbad|duschcreme|pflegedusche|shampoo|haarshampoo|haarspülung|spülung|haarkur|conditioner|haarspray|haargel|trockenshampoo|coloration|haarfärbung|zahnpasta|zahncreme|zahnbürste|mundspülung|zahnseide|deodorant|deospray|deoroller|antitranspirant|anti-transpirant|handseife|flüssigseife|stückseife|seife|waschlotion|waschgel|gesichtsreinigung|reinigungsmilch|körpermilch|bodylotion|body\s*milk|bodymilk|sonnenmilch|sonnencreme|sonnenspray|gesichtscreme|tagescreme|nachtcreme|augencreme|handcreme|fußcreme|lippenpflege|lippenbalsam|lippenstift|lipgloss|mascara|eyeliner|kajal|lidschatten|foundation|make-up|kompaktpuder|rouge|nagellack|parfüm|eau de toilette|eau de parfum|rasiergel|rasierschaum|rasierklingen|einwegrasierer|aftershave|gesichtsmaske|tuchmaske|peeling|gesichtsserum|badezusatz|badesalz|badeöl|schaumbad|feuchttücher|wattepads|wattestäbchen|damenbinden|tampons|slipeinlagen|babywindeln|windeln)\b/i
+      },
+      {
+        domain: 'household',
+        re: /\b(scheuermilch|waschmittel|vollwaschmittel|colorwaschmittel|feinwaschmittel|wollwaschmittel|weichspüler|waschkapseln|waschpods|fleckentferner|spülmittel|handspülmittel|geschirrspültabs|spülmaschinentabs|klarspüler|spülmaschinensalz|allzweckreiniger|badreiniger|glasreiniger|küchenreiniger|wc-reiniger|wc-gel|wc-stein|rohrreiniger|backofenreiniger|bodenreiniger|holzreiniger|entkalker|desinfektionsspray|hygienespüler|toilettenpapier|klopapier|küchentücher|küchenrolle|taschentücher|papiertaschentücher|servietten|müllbeutel|gefrierbeutel|alufolie|backpapier|frischhaltefolie|spülschwamm|putztuch|mikrofasertuch|alkaline-batterien|batterien|feuerwerk|silvesterraketen|böller)\b/i
+      },
+      {
+        domain: 'alcohol',
+        re: /\b(rotwein|weißwein|roséwein|landwein|riesling|chardonnay|merlot|primitivo|cabernet|pinot|sauvignon|grauburgunder|spätburgunder|wein(?!gummi|traube|essig|blätter)|sekt|prosecco|champagner|champagne|cava|glühwein|pils|pilsener|weizenbier|weißbier|helles|exportbier|radler|altbier|kölsch|bier(?!hefe|wurst|schinken)|vodka|wodka|whisky|whiskey|bourbon|scotch|rum|gin|tequila|brandy|cognac|weinbrand|likör|eierlikör|kräuterlikör|aperitif|aperol|campari|grappa|ouzo|schnaps|doppelkorn|spirituose)\b/i
+      }
+    ];
+
+    const PRODUCT_TYPES = [
+      // Appliance
+      { domain: 'appliance', type: 'kaffeemaschine', label: 'Kaffeemaschine', re: /kaffeemaschine|kaffeevollautomat|vollautomat|espressomaschine|kapselmaschine|padmaschine/i },
+      { domain: 'appliance', type: 'milchaufschaeumer', label: 'Milchaufschäumer', re: /milchaufschäumer|aufschäumer/i },
+      { domain: 'appliance', type: 'wasserkocher', label: 'Wasserkocher', re: /wasserkocher/i },
+      { domain: 'appliance', type: 'toaster', label: 'Toaster', re: /toaster/i },
+      { domain: 'appliance', type: 'mixer', label: 'Mixer', re: /mixer|pürierstab/i },
+      { domain: 'appliance', type: 'airfryer', label: 'Heißluftfritteuse', re: /airfryer|heißluftfritteuse|fritteuse/i },
+      { domain: 'appliance', type: 'staubsauger', label: 'Staubsauger', re: /staubsauger|saugroboter/i },
+
+      // Cosmetic
+      { domain: 'cosmetic', type: 'shampoo', label: 'Shampoo', re: /shampoo|trockenshampoo/i },
+      { domain: 'cosmetic', type: 'haarspuelung', label: 'Spülung & Haarkur', re: /haarspülung|spülung|haarkur|conditioner/i },
+      { domain: 'cosmetic', type: 'duschgel', label: 'Duschgel', re: /duschgel|cremedusche|duschbad|duschcreme|pflegedusche/i },
+      { domain: 'cosmetic', type: 'seife', label: 'Seife', re: /seife|handseife|flüssigseife/i },
+      { domain: 'cosmetic', type: 'zahnpasta', label: 'Zahnpasta', re: /zahnpasta|zahncreme/i },
+      { domain: 'cosmetic', type: 'zahnbuerste', label: 'Zahnbürste', re: /zahnbürste/i },
+      { domain: 'cosmetic', type: 'mundspuelung', label: 'Mundspülung', re: /mundspülung/i },
+      { domain: 'cosmetic', type: 'deodorant', label: 'Deodorant', re: /deodorant|deospray|deoroller|antitranspirant|anti-transpirant|\bdeo\b/i },
+      { domain: 'cosmetic', type: 'bodylotion', label: 'Bodylotion & Körpermilch', re: /bodylotion|körpermilch|body\s*milk|bodymilk/i },
+      { domain: 'cosmetic', type: 'sonnenschutz', label: 'Sonnenschutz', re: /sonnenmilch|sonnencreme|sonnenspray/i },
+      { domain: 'cosmetic', type: 'handcreme', label: 'Handcreme', re: /handcreme/i },
+      { domain: 'cosmetic', type: 'gesichtscreme', label: 'Gesichtscreme & Pflege', re: /gesichtscreme|tagescreme|nachtcreme|augencreme|reinigungsmilch|gesichtsmaske|gesichtsserum/i },
+      { domain: 'cosmetic', type: 'windeln', label: 'Windeln', re: /windeln|babywindeln/i },
+
+      // Household
+      { domain: 'household', type: 'scheuermilch', label: 'Scheuermilch', re: /scheuermilch/i },
+      { domain: 'household', type: 'waschmittel', label: 'Waschmittel', re: /waschmittel|waschkapseln|waschpods/i },
+      { domain: 'household', type: 'weichspueler', label: 'Weichspüler', re: /weichspüler/i },
+      { domain: 'household', type: 'geschirrspueltabs', label: 'Geschirrspültabs', re: /geschirrspültabs|spülmaschinentabs/i },
+      { domain: 'household', type: 'spuelmittel', label: 'Spülmittel', re: /spülmittel/i },
+      { domain: 'household', type: 'wc_reiniger', label: 'WC-Reiniger', re: /wc-reiniger|wc-gel|wc-stein/i },
+      { domain: 'household', type: 'reiniger', label: 'Reiniger', re: /allzweckreiniger|badreiniger|glasreiniger|küchenreiniger|bodenreiniger|backofenreiniger|reiniger/i },
+      { domain: 'household', type: 'toilettenpapier', label: 'Toilettenpapier', re: /toilettenpapier|klopapier/i },
+      { domain: 'household', type: 'kuechentuecher', label: 'Küchentücher', re: /küchentücher|küchenrolle/i },
+      { domain: 'household', type: 'taschentuecher', label: 'Taschentücher', re: /taschentücher/i },
+      { domain: 'household', type: 'muellbeutel', label: 'Müllbeutel', re: /müllbeutel/i },
+
+      // Pet
+      { domain: 'pet', type: 'katzenmilch', label: 'Katzenmilch', re: /katzenmilch/i },
+      { domain: 'pet', type: 'katzenfutter', label: 'Katzenfutter', re: /katzenfutter|katzensnack|für katzen/i },
+      { domain: 'pet', type: 'hundefutter', label: 'Hundefutter', re: /hundefutter|hundesnack|für hunde/i },
+      { domain: 'pet', type: 'katzenstreu', label: 'Katzenstreu', re: /katzenstreu/i },
+
+      // Alcohol
+      { domain: 'alcohol', type: 'sekt_prosecco', label: 'Sekt & Prosecco', re: /sekt|prosecco|champagner|champagne|cava/i },
+      { domain: 'alcohol', type: 'rotwein', label: 'Rotwein', re: /rotwein|merlot|primitivo|cabernet|spätburgunder/i },
+      { domain: 'alcohol', type: 'weisswein', label: 'Weißwein', re: /weißwein|riesling|chardonnay|grauburgunder|sauvignon|pinot grigio/i },
+      { domain: 'alcohol', type: 'rosewein', label: 'Roséwein', re: /roséwein|rosé/i },
+      { domain: 'alcohol', type: 'wein', label: 'Wein', re: /wein|glühwein/i },
+      { domain: 'alcohol', type: 'bier', label: 'Bier', re: /bier|pils|weizen|helles|radler|kölsch|altbier/i },
+      { domain: 'alcohol', type: 'vodka', label: 'Vodka', re: /vodka|wodka/i },
+      { domain: 'alcohol', type: 'whisky', label: 'Whisky', re: /whisky|whiskey|bourbon|scotch/i },
+      { domain: 'alcohol', type: 'gin', label: 'Gin', re: /\bgin\b/i },
+      { domain: 'alcohol', type: 'rum', label: 'Rum', re: /\brum\b/i },
+      { domain: 'alcohol', type: 'likoer', label: 'Likör & Aperitif', re: /likör|aperitif|aperol|campari/i },
+
+      // Food & Drink — Prepared / Composite / Dairy / Sweets FIRST
+      { domain: 'food_drink', type: 'pizza', label: 'Pizza', re: /pizza|flammkuchen/i },
+      { domain: 'food_drink', type: 'fertiggericht', label: 'Fertiggerichte', re: /lasagne|fertiggericht|eintopf|tortellini|ravioli|gnocchi/i },
+      { domain: 'food_drink', type: 'suppe', label: 'Suppe & Brühe', re: /suppe|brühe/i },
+      { domain: 'food_drink', type: 'eis', label: 'Eis', re: /eiscreme|speiseeis|stieleis|sorbet|magnum|häagen|ben\s*&\s*jerry|\beis\b/i },
+      { domain: 'food_drink', type: 'kuchen', label: 'Kuchen & Gebäck', re: /kuchen|torte|muffin|brownie|donut|croissant|zimtschnecke|berliner/i },
+      { domain: 'food_drink', type: 'konfituere', label: 'Marmelade & Konfitüre', re: /konfitüre|marmelade|fruchtaufstrich|gelee/i },
+      { domain: 'food_drink', type: 'nuss_nougat', label: 'Nuss-Nougat-Creme', re: /nutella|nuss-?nougat|schokocreme|haselnusscreme/i },
+      { domain: 'food_drink', type: 'erdnussbutter', label: 'Erdnussbutter', re: /erdnussbutter|erdnussmus/i },
+      { domain: 'food_drink', type: 'honig', label: 'Honig', re: /honig/i },
+      { domain: 'food_drink', type: 'schokolade', label: 'Schokolade', re: /schokolade|milchschokolade|zartbitter|vollmilchschokolade|milka|ritter sport|lindt|praline|schokoriegel|milchschnitte|kinder\s*(pingui|bueno|riegel|schokolade|überraschung)|hanuta|duplo|knoppers|toffifee|ferrero|mars|snickers|twix/i },
+      { domain: 'food_drink', type: 'kekse', label: 'Kekse & Waffeln', re: /keks|kekse|cookie|butterkeks|prinzenrolle|oreo|waffeln|leibniz/i },
+      { domain: 'food_drink', type: 'chips', label: 'Chips & Knabbereien', re: /kartoffelchips|chips|tortilla|nachos|flips|salzstangen|cracker|popcorn/i },
+      { domain: 'food_drink', type: 'fruchtgummi', label: 'Fruchtgummi & Bonbons', re: /haribo|fruchtgummi|gummibär|weingummi|lakritz|bonbon|kaubonbon|kaugummi|mentos/i },
+      { domain: 'food_drink', type: 'muesli', label: 'Müsli & Haferflocken', re: /müsli|granola|cornflakes|haferflocken|porridge|cerealien/i },
+      { domain: 'food_drink', type: 'joghurt', label: 'Joghurt', re: /joghurt|jogurt|activia|almighurt/i },
+      { domain: 'food_drink', type: 'skyr', label: 'Skyr', re: /\bskyr\b/i },
+      { domain: 'food_drink', type: 'quark', label: 'Quark', re: /quark/i },
+      { domain: 'food_drink', type: 'pudding', label: 'Pudding & Dessert', re: /pudding|milchreis|grießbrei|mousse|tiramisu|panna cotta|danette/i },
+      { domain: 'food_drink', type: 'sahne', label: 'Sahne & Schmand', re: /schlagsahne|kochsahne|sahne|schmand|crème fraîche|creme fraiche|mascarpone|cremefine/i },
+      { domain: 'food_drink', type: 'kefir_buttermilch', label: 'Kefir & Buttermilch', re: /kefir|buttermilch|ayran/i },
+      { domain: 'food_drink', type: 'margarine', label: 'Margarine', re: /margarine|rama|becel|sanella|lätta|deli reform/i },
+      { domain: 'food_drink', type: 'butter', label: 'Butter', re: /butter(?!milch|keks|käse|toast)/i },
+      { domain: 'food_drink', type: 'frischkaese', label: 'Frischkäse', re: /frischkäse|philadelphia|exquisa|bresso|miree|hüttenkäse|körniger frischkäse/i },
+      { domain: 'food_drink', type: 'mozzarella', label: 'Mozzarella', re: /mozzarella|burrata/i },
+      { domain: 'food_drink', type: 'feta', label: 'Feta & Hirtenkäse', re: /feta|hirtenkäse|schafskäse/i },
+      { domain: 'food_drink', type: 'camembert', label: 'Camembert & Weichkäse', re: /camembert|brie|géramont|gorgonzola|ziegenkäse/i },
+      { domain: 'food_drink', type: 'parmesan', label: 'Parmesan & Hartkäse', re: /parmesan|parmigiano|grana padano|pecorino/i },
+      { domain: 'food_drink', type: 'kaese', label: 'Käse', re: /käse|gouda|emmentaler|edamer|tilsiter|cheddar|maasdamer|bergkäse|leerdammer/i },
+      { domain: 'food_drink', type: 'kondensmilch', label: 'Kondensmilch & Kaffeesahne', re: /kondensmilch|kaffeesahne|kaffeemilch/i },
+      { domain: 'food_drink', type: 'haferdrink', label: 'Haferdrink', re: /haferdrink|hafermilch|oatly|hafer\s*barista/i },
+      { domain: 'food_drink', type: 'mandeldrink', label: 'Mandeldrink', re: /mandeldrink|mandelmilch/i },
+      { domain: 'food_drink', type: 'sojadrink', label: 'Sojadrink', re: /sojadrink|sojamilch/i },
+      { domain: 'food_drink', type: 'kokosmilch', label: 'Kokosmilch', re: /kokosmilch|kokosdrink/i },
+      { domain: 'food_drink', type: 'milchmischgetraenk', label: 'Kakao & Milchgetränk', re: /kakaodrink|schokomilch|müllermilch|eiskaffee|chocomel|trinkkakao|milchdrink/i },
+      { domain: 'food_drink', type: 'trinkmilch', label: 'Milch', re: /vollmilch|h-milch|frischmilch|frische milch|weidemilch|alpenmilch|fettarme milch|heumilch|landmilch|biomilch|bio-milch|laktosefreie milch|\bmilch\b/i },
+
+      // Drinks (BEFORE raw fruits so Apfelsaft != Apfel, Orangensaft != Orange)
+      { domain: 'food_drink', type: 'kaffee_pads', label: 'Kaffeepads & Kapseln', re: /kaffeepads|kaffeekapseln|nespresso|senseo|dolce gusto|tassimo/i },
+      { domain: 'food_drink', type: 'cappuccino_instant', label: 'Cappuccino & Instantkaffee', re: /cappuccino|latte macchiato|löslicher kaffee|instantkaffee|nescafé/i },
+      { domain: 'food_drink', type: 'espresso', label: 'Espresso', re: /espresso/i },
+      { domain: 'food_drink', type: 'kaffee', label: 'Kaffee', re: /kaffee|caffè|crema|jacobs|tchibo|lavazza|dallmayr|melitta|eduscho/i },
+      { domain: 'food_drink', type: 'eistee', label: 'Eistee', re: /eistee|ice\s*tea|fuze\s*tea|lipton/i },
+      { domain: 'food_drink', type: 'tee', label: 'Tee', re: /\btee\b|früchtetee|kräutertee|schwarztee|grüntee|kamillentee|pfefferminztee|messmer|teekanne/i },
+      { domain: 'food_drink', type: 'orangensaft', label: 'Orangensaft', re: /orangensaft|o-saft/i },
+      { domain: 'food_drink', type: 'apfelsaft', label: 'Apfelsaft & Schorle', re: /apfelsaft|apfelschorle/i },
+      { domain: 'food_drink', type: 'saft', label: 'Saft & Smoothie', re: /saft|nektar|smoothie|schorle/i },
+      { domain: 'food_drink', type: 'cola', label: 'Cola', re: /coca-?cola|\bcola\b|pepsi/i },
+      { domain: 'food_drink', type: 'limonade', label: 'Limonade', re: /fanta|sprite|mezzo mix|spezi|limonade|orangina|schweppes|tonic|bitter lemon/i },
+      { domain: 'food_drink', type: 'energydrink', label: 'Energydrink', re: /red bull|monster energy|rockstar|energydrink|energy drink/i },
+      { domain: 'food_drink', type: 'mineralwasser', label: 'Mineralwasser', re: /mineralwasser|tafelwasser|quellwasser|sprudel|gerolsteiner|volvic|vittel|apollinaris|\bwasser\b/i },
+
+      // Bakery & Pantry
+      { domain: 'food_drink', type: 'toastbrot', label: 'Toastbrot', re: /toastbrot|buttertoast|vollkorntoast|sandwichtoast|\btoast\b/i },
+      { domain: 'food_drink', type: 'broetchen', label: 'Brötchen & Baguette', re: /brötchen|baguette/i },
+      { domain: 'food_drink', type: 'brot', label: 'Brot', re: /brot|ciabatta|knäckebrot|zwieback/i },
+      { domain: 'food_drink', type: 'spaghetti', label: 'Spaghetti', re: /spaghetti/i },
+      { domain: 'food_drink', type: 'penne', label: 'Penne', re: /\bpenne\b/i },
+      { domain: 'food_drink', type: 'fusilli', label: 'Fusilli', re: /fusilli|spirali/i },
+      { domain: 'food_drink', type: 'nudeln', label: 'Nudeln & Pasta', re: /nudeln|pasta|maccheroni|tagliatelle|rigatoni|farfalle|spätzle|barilla/i },
+      { domain: 'food_drink', type: 'reis', label: 'Reis', re: /basmati|jasminreis|langkornreis|parboiled|risotto|naturreis|\breis\b/i },
+      { domain: 'food_drink', type: 'olivenoel', label: 'Olivenöl', re: /olivenöl/i },
+      { domain: 'food_drink', type: 'rapsoel', label: 'Rapsöl', re: /rapsöl/i },
+      { domain: 'food_drink', type: 'sonnenblumenoel', label: 'Sonnenblumenöl', re: /sonnenblumenöl/i },
+      { domain: 'food_drink', type: 'speiseoel', label: 'Speiseöl', re: /speiseöl|bratöl|leinöl|kokosöl|sesamöl|kürbiskernöl/i },
+      { domain: 'food_drink', type: 'essig', label: 'Essig & Balsamico', re: /balsamico|essig/i },
+      { domain: 'food_drink', type: 'mehl', label: 'Mehl', re: /mehl/i },
+      { domain: 'food_drink', type: 'zucker', label: 'Zucker', re: /zucker/i },
+      { domain: 'food_drink', type: 'salz', label: 'Salz', re: /speisesalz|meersalz|jodsalz|\bsalz\b/i },
+      { domain: 'food_drink', type: 'pesto', label: 'Pesto', re: /pesto/i },
+      { domain: 'food_drink', type: 'tomatensauce', label: 'Tomatensauce & Passata', re: /tomatensauce|tomatensoße|passata|passierte tomaten|geschälte tomaten|tomatenmark|bolognese|arrabbiata/i },
+      { domain: 'food_drink', type: 'ketchup', label: 'Ketchup', re: /ketchup/i },
+      { domain: 'food_drink', type: 'mayonnaise', label: 'Mayonnaise & Remoulade', re: /mayonnaise|\bmayo\b|remoulade/i },
+      { domain: 'food_drink', type: 'senf', label: 'Senf', re: /\bsenf\b/i },
+      { domain: 'food_drink', type: 'pommes', label: 'Pommes & Kroketten', re: /pommes|kroketten|rösti|wedges/i },
+
+      // Eggs, Meat & Fish
+      { domain: 'food_drink', type: 'eier', label: 'Eier', re: /\beier\b|freilandeier|bio-eier|bodenhaltung/i },
+      { domain: 'food_drink', type: 'salami', label: 'Salami', re: /salami|chorizo|cervelat/i },
+      { domain: 'food_drink', type: 'schinken', label: 'Schinken', re: /schinken/i },
+      { domain: 'food_drink', type: 'bacon', label: 'Bacon & Speck', re: /bacon|speck/i },
+      { domain: 'food_drink', type: 'bratwurst', label: 'Bratwurst', re: /bratwurst|rostbratwurst|salsiccia/i },
+      { domain: 'food_drink', type: 'wiener_wuerstchen', label: 'Wiener & Bockwurst', re: /wiener|würstchen|bockwurst|frankfurter|cabanossi|knacker/i },
+      { domain: 'food_drink', type: 'leberwurst', label: 'Leberwurst & Mettwurst', re: /leberwurst|teewurst|mettwurst/i },
+      { domain: 'food_drink', type: 'aufschnitt', label: 'Wurst & Aufschnitt', re: /lyoner|mortadella|fleischwurst|jagdwurst|aufschnitt|wurst/i },
+      { domain: 'food_drink', type: 'hackfleisch', label: 'Hackfleisch', re: /hackfleisch|rinderhack|schweinehack|\bmett\b/i },
+      { domain: 'food_drink', type: 'haehnchen', label: 'Hähnchen', re: /hähnchen|hühnchen|hähnchenbrust|nuggets/i },
+      { domain: 'food_drink', type: 'pute', label: 'Pute', re: /pute|putenbrust|putenschnitzel/i },
+      { domain: 'food_drink', type: 'schweinefleisch', label: 'Schweinefleisch', re: /schwein|schnitzel|kotelett|nackensteak/i },
+      { domain: 'food_drink', type: 'rindfleisch', label: 'Rindfleisch', re: /rind|rumpsteak|roastbeef|entrecote|steak/i },
+      { domain: 'food_drink', type: 'lachs', label: 'Lachs', re: /lachs/i },
+      { domain: 'food_drink', type: 'thunfisch', label: 'Thunfisch', re: /thunfisch/i },
+      { domain: 'food_drink', type: 'garnelen', label: 'Garnelen', re: /garnelen|shrimps|scampi|krabben/i },
+      { domain: 'food_drink', type: 'fischstaebchen', label: 'Fischstäbchen & Schlemmerfilet', re: /fischstäbchen|schlemmerfilet|backfisch/i },
+      { domain: 'food_drink', type: 'fisch', label: 'Fisch', re: /forelle|hering|makrele|seelachs|kabeljau|matjes|tilapia|\bfisch\b/i },
+
+      // Fresh Fruits & Vegetables
+      { domain: 'food_drink', type: 'kiwi', label: 'Kiwi', re: /\bkiwis?\b|goldkiwi|kiwi\s*(grün|gold)/i },
+      { domain: 'food_drink', type: 'banane', label: 'Bananen', re: /banane/i },
+      { domain: 'food_drink', type: 'apfel', label: 'Äpfel', re: /apfel|äpfel|elstar|braeburn|pink lady|jonagold|boskoop|granny smith/i },
+      { domain: 'food_drink', type: 'birne', label: 'Birnen', re: /birne/i },
+      { domain: 'food_drink', type: 'orange', label: 'Orangen', re: /orange/i },
+      { domain: 'food_drink', type: 'mandarine', label: 'Mandarinen & Clementinen', re: /mandarine|clementine|satsuma/i },
+      { domain: 'food_drink', type: 'zitrone', label: 'Zitronen & Limetten', re: /zitrone|limette/i },
+      { domain: 'food_drink', type: 'erdbeere', label: 'Erdbeeren', re: /erdbeer/i },
+      { domain: 'food_drink', type: 'himbeere', label: 'Himbeeren', re: /himbeer/i },
+      { domain: 'food_drink', type: 'heidelbeere', label: 'Heidelbeeren', re: /heidelbeer|blaubeer/i },
+      { domain: 'food_drink', type: 'brombeere', label: 'Brombeeren', re: /brombeer/i },
+      { domain: 'food_drink', type: 'traube', label: 'Trauben', re: /traube|weintraube/i },
+      { domain: 'food_drink', type: 'mango', label: 'Mango', re: /\bmangos?\b/i },
+      { domain: 'food_drink', type: 'avocado', label: 'Avocado', re: /avocado/i },
+      { domain: 'food_drink', type: 'ananas', label: 'Ananas', re: /ananas/i },
+      { domain: 'food_drink', type: 'melone', label: 'Melone', re: /melone/i },
+      { domain: 'food_drink', type: 'pfirsich', label: 'Pfirsich & Nektarine', re: /pfirsich|nektarine/i },
+      { domain: 'food_drink', type: 'kirsche', label: 'Kirschen', re: /kirsch/i },
+      { domain: 'food_drink', type: 'pflaume', label: 'Pflaumen', re: /pflaume|zwetschge/i },
+      { domain: 'food_drink', type: 'suesskartoffel', label: 'Süßkartoffeln', re: /süßkartoffel/i },
+      { domain: 'food_drink', type: 'kartoffel', label: 'Kartoffeln', re: /kartoffel|drillinge/i },
+      { domain: 'food_drink', type: 'tomate', label: 'Tomaten', re: /tomate/i },
+      { domain: 'food_drink', type: 'gurke', label: 'Gurken', re: /gurke/i },
+      { domain: 'food_drink', type: 'paprika', label: 'Paprika', re: /paprika/i },
+      { domain: 'food_drink', type: 'zwiebel', label: 'Zwiebeln', re: /zwiebel|schalotte/i },
+      { domain: 'food_drink', type: 'knoblauch', label: 'Knoblauch', re: /knoblauch/i },
+      { domain: 'food_drink', type: 'karotte', label: 'Karotten & Möhren', re: /karotte|möhre/i },
+      { domain: 'food_drink', type: 'brokkoli', label: 'Brokkoli', re: /brokkoli/i },
+      { domain: 'food_drink', type: 'blumenkohl', label: 'Blumenkohl', re: /blumenkohl/i },
+      { domain: 'food_drink', type: 'spinat', label: 'Spinat', re: /spinat/i },
+      { domain: 'food_drink', type: 'salat', label: 'Salat', re: /eisbergsalat|kopfsalat|feldsalat|rucola|romana|salatmix|blattsalat|chicorée|endivie|\bsalat\b/i },
+      { domain: 'food_drink', type: 'zucchini', label: 'Zucchini', re: /zucchini/i },
+      { domain: 'food_drink', type: 'aubergine', label: 'Aubergine', re: /aubergine/i },
+      { domain: 'food_drink', type: 'champignon', label: 'Champignons & Pilze', re: /champignon|pilze|pfifferling/i },
+      { domain: 'food_drink', type: 'kohl', label: 'Kohl & Kohlrabi', re: /weißkohl|rotkohl|wirsing|grünkohl|rosenkohl|chinakohl|spitzkohl|kohlrabi/i },
+      { domain: 'food_drink', type: 'lauch', label: 'Lauch & Porree', re: /\blauch\b|porree/i },
+      { domain: 'food_drink', type: 'ingwer', label: 'Ingwer', re: /ingwer/i },
+      { domain: 'food_drink', type: 'nuesse', label: 'Nüsse & Mandeln', re: /walnuss|walnüsse|haselnuss|haselnüsse|mandeln|cashew|pistazien|erdnüsse|studentenfutter|nussmix|nüsse/i },
+      { domain: 'food_drink', type: 'tofu', label: 'Tofu', re: /tofu/i },
+      { domain: 'food_drink', type: 'hummus', label: 'Hummus', re: /hummus/i },
+      { domain: 'food_drink', type: 'oliven', label: 'Oliven', re: /\boliven\b/i }
     ];
 
     const COMPARE_STOP_WORDS = new Set([
@@ -5286,29 +6188,14 @@
       'alnatura', 'rossmann', 'enerbio', 'action', 'original', 'frisch', 'frische', 'fein', 'feine', 'extra',
       'natur', 'naturell', 'mild', 'milde', 'zart', 'zarte', 'lecker', 'beste', 'wahl', 'sorten', 'versch',
       'verschiedene', 'packung', 'beutel', 'flasche', 'glas', 'dose', 'becher', 'karton', 'stück', 'stueck',
-      'kg', 'ml', 'cl', 'dl', 'ca', 'ab', 'mit', 'ohne', 'und', 'oder', 'von', 'für', 'fuer', 'aus', 'im', 'in',
-      'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'zum', 'zur', 'pro', 'je', 'fett', 'laktosefrei',
-      'vegan', 'vegetarisch', 'deutschland', 'deutsche', 'deutscher', 'deutsches', 'qualität', 'qualitaet'
+      'schale', 'netz', 'bund', 'kg', 'ml', 'cl', 'dl', 'ca', 'ab', 'mit', 'ohne', 'und', 'oder', 'von',
+      'für', 'fuer', 'aus', 'im', 'in', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'zum', 'zur',
+      'pro', 'je', 'fett', 'laktosefrei', 'vegan', 'vegetarisch', 'deutschland', 'deutsche', 'deutscher',
+      'deutsches', 'qualität', 'qualitaet', 'kl', 'klasse', 'grün', 'gruen', 'rot', 'gelb', 'gold', 'weiß', 'weiss'
     ]);
 
-    const FLAVOR_OR_SUBTYPE_WORDS = [
-      'erdbeer', 'himbeer', 'aprikose', 'kirsch', 'sauerkirsch', 'johannisbeer', 'pflaume', 'waldbeer', 'orange', 'mango', 'pfirsich',
-      'festkochend', 'vorwiegend', 'mehlig', 'drillinge', 'süßkartoffel', 'bio',
-      'hafer', 'mandel', 'soja', 'kokos', 'vollmilch', 'fettarm', 'h-milch', 'frischmilch', 'kakao', 'vanille', 'schoko', 'haselnuss',
-      'vollkorn', 'dinkel', 'weizen', 'roggen', 'toast', 'ciabatta', 'baguette',
-      'spaghetti', 'penne', 'fusilli', 'tagliatelle', 'rigatoni', 'tortellini',
-      'basmati', 'jasmin', 'langkorn', 'risotto',
-      'oliven', 'raps', 'sonnenblumen', 'kokos',
-      'espresso', 'crema', 'pads', 'kapseln', 'entkoffeiniert',
-      'gouda', 'emmentaler', 'mozzarella', 'cheddar', 'feta', 'frischkäse', 'camembert', 'parmesan',
-      'salami', 'schinken', 'lyoner', 'leberwurst', 'bratwurst', 'bockwurst', 'bacon',
-      'rotwein', 'weißwein', 'rosé', 'sekt', 'prosecco', 'pils', 'weizen', 'helles',
-      'still', 'medium', 'classic', 'sprudel',
-      'color', 'vollwasch', 'sensitiv', 'feinwasch'
-    ];
-
     function normalizeGermanStem(word) {
-      let w = word.toLowerCase()
+      let w = String(word || '').toLowerCase()
         .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
         .replace(/[^a-z0-9]/g, '');
       if (w.length > 5 && (w.endsWith('en') || w.endsWith('er') || w.endsWith('es'))) {
@@ -5319,45 +6206,52 @@
       return w;
     }
 
-    function extractCompareMeta(prod, queryNorm) {
-      const rawText = `${prod.name || ''} ${prod.shortDescription || ''}`;
-      const lower = rawText.toLowerCase();
+    function detectProductDomain(text) {
+      const lower = String(text || '').toLowerCase();
+      for (const rule of DOMAIN_RULES) {
+        if (rule.re.test(lower)) return rule.domain;
+      }
+      return 'food_drink';
+    }
 
-      // 1. Primary semantic concept
-      let concept = '';
-      for (const s of SEMANTIC_SYNONYMS) {
-        if (s.re.test(lower)) {
-          concept = s.key;
+    function classifyCompareProduct(prod) {
+      const nameOnly = String(prod.name || '').trim();
+      const fullText = `${nameOnly} ${prod.shortDescription || ''} ${(prod.lvl0 || []).join(' ')} ${(prod.lvl1 || []).join(' ')}`;
+
+      let domain = detectProductDomain(nameOnly);
+      if (domain === 'food_drink') {
+        const ctxDomain = detectProductDomain(fullText);
+        if (ctxDomain !== 'food_drink') domain = ctxDomain;
+      }
+
+      let specificType = '';
+      let typeLabel = '';
+      for (const pt of PRODUCT_TYPES) {
+        if (pt.domain === domain && pt.re.test(nameOnly)) {
+          specificType = pt.type;
+          typeLabel = pt.label;
           break;
         }
       }
-
-      // 2. Subtype / flavor tag if present
-      let subtype = '';
-      for (const sub of FLAVOR_OR_SUBTYPE_WORDS) {
-        if (lower.includes(sub)) {
-          subtype = sub;
-          break;
+      if (!specificType) {
+        for (const pt of PRODUCT_TYPES) {
+          if (pt.domain === domain && pt.re.test(fullText)) {
+            specificType = pt.type;
+            typeLabel = pt.label;
+            break;
+          }
         }
       }
 
-      // 3. Meaningful normalized word tokens (ignoring weights/units/brands/stopwords)
-      const cleaned = lower
-        .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|mg|l|ml|cl|dl|%|stück|stk|er|x)\b/gi, ' ')
+      const cleaned = nameOnly.toLowerCase()
+        .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|mg|l|ml|cl|dl|%|stück|stk|er|x|watt|w|cm|mm)\b/gi, ' ')
         .replace(/\b\d+(?:[.,]\d+)?\b/g, ' ')
         .replace(/[^a-zäöüß\s-]/gi, ' ');
 
       const rawTokens = cleaned.split(/[\s-]+/).filter(t => t.length >= 3 && !COMPARE_STOP_WORDS.has(t));
       const tokens = [...new Set(rawTokens.map(normalizeGermanStem).filter(t => t.length >= 3))];
 
-      if (!concept && queryNorm) {
-        concept = queryNorm;
-      }
-      if (!concept && tokens.length > 0) {
-        concept = tokens[0];
-      }
-
-      return { concept, subtype, tokens };
+      return { domain, specificType, typeLabel, tokens };
     }
 
     function tokenSimilarity(tokensA, tokensB) {
@@ -5366,9 +6260,8 @@
       let shared = 0;
       for (const a of tokensA) {
         if (setB.has(a)) {
-          shared++;
+          shared += 1;
         } else {
-          // Substring stem match for German compound words (e.g. "speisekartoffel" <-> "kartoffel")
           for (const b of tokensB) {
             if (a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a))) {
               shared += 0.85;
@@ -5377,144 +6270,172 @@
           }
         }
       }
-      const denom = Math.max(1, Math.min(tokensA.length, tokensB.length));
-      return shared / denom;
+      return shared / Math.max(1, Math.min(tokensA.length, tokensB.length));
     }
 
-    function buildCompareClusters(perStoreResults, translatedQuery) {
-      const qLower = (translatedQuery || '').toLowerCase().trim();
-      let queryConcept = '';
-      for (const s of SEMANTIC_SYNONYMS) {
-        if (s.re.test(qLower)) {
-          queryConcept = s.key;
-          break;
-        }
-      }
-      if (!queryConcept && qLower) {
-        queryConcept = normalizeGermanStem(qLower.split(/\s+/)[0]);
-      }
+    function buildCompareClusters(perStoreResults, translatedQuery, isUserExplicitQuery) {
+      const qClean = (translatedQuery || '').trim();
+      const qProfile = qClean ? classifyCompareProduct({ name: qClean }) : null;
+      const qStems = qClean
+        ? qClean.toLowerCase().split(/[\s-]+/).map(normalizeGermanStem).filter(s => s.length >= 3)
+        : [];
 
-      // Annotate every product with semantic metadata
-      const allEntries = [];
+      const entries = [];
       perStoreResults.forEach(({ storeId, items }) => {
-        // Keep only items with valid price > 0
-        const valid = (items || []).filter(p => p && p.price > 0);
-        valid.forEach(prod => {
-          const meta = extractCompareMeta(prod, queryConcept);
-          allEntries.push({ storeId, prod, meta });
-        });
-      });
+        (items || []).forEach(prod => {
+          if (!prod || !(prod.price > 0)) return;
+          const meta = classifyCompareProduct(prod);
 
-      // Greedy semantic clustering across distinct stores
-      const clusters = [];
+          // Strict domain guard: food/drink searches NEVER mix with appliances, cosmetics, household, clothing, or pet food
+          if (qProfile && qProfile.domain === 'food_drink' && meta.domain !== 'food_drink') {
+            return;
+          }
+          if (qProfile && qProfile.domain !== 'food_drink' && meta.domain !== qProfile.domain) {
+            return;
+          }
 
-      // Pass 1: Match by exact concept + subtype OR strong token/compound similarity (>= 0.45)
-      for (const entry of allEntries) {
-        let bestCluster = null;
-        let bestScore = 0;
+          // When user explicitly searched a product (e.g. "Kiwi" or "Kartoffeln"),
+          // keep only items actually matching that product/family (no unrelated noise)
+          if (isUserExplicitQuery && qProfile) {
+            if (qProfile.specificType) {
+              const typeMatches = meta.specificType === qProfile.specificType;
+              const isMilchFamily = qProfile.specificType === 'trinkmilch' &&
+                ['trinkmilch', 'haferdrink', 'mandeldrink', 'sojadrink', 'kokosmilch', 'kondensmilch', 'milchmischgetraenk'].includes(meta.specificType);
+              const isNudelnFamily = qProfile.specificType === 'nudeln' &&
+                ['nudeln', 'spaghetti', 'penne', 'fusilli'].includes(meta.specificType);
+              const isKaffeeFamily = qProfile.specificType === 'kaffee' &&
+                ['kaffee', 'espresso', 'kaffee_pads', 'cappuccino_instant'].includes(meta.specificType);
+              const isKaeseFamily = qProfile.specificType === 'kaese' &&
+                ['kaese', 'frischkaese', 'mozzarella', 'feta', 'camembert', 'parmesan'].includes(meta.specificType);
+              const isOelFamily = qProfile.specificType === 'speiseoel' &&
+                ['speiseoel', 'olivenoel', 'rapsoel', 'sonnenblumenoel'].includes(meta.specificType);
+              const isBrotFamily = qProfile.specificType === 'brot' &&
+                ['brot', 'toastbrot', 'broetchen'].includes(meta.specificType);
+              const isWurstFamily = qProfile.specificType === 'aufschnitt' &&
+                ['aufschnitt', 'salami', 'schinken', 'bacon', 'bratwurst', 'wiener_wuerstchen', 'leberwurst'].includes(meta.specificType);
 
-        for (const cl of clusters) {
-          if (cl.byStore.has(entry.storeId)) continue;
-
-          let score = 0;
-          const sim = tokenSimilarity(entry.meta.tokens, cl.tokens);
-
-          if (entry.meta.concept && cl.concept && entry.meta.concept === cl.concept) {
-            score += 0.5;
-            if (entry.meta.subtype && cl.subtype && entry.meta.subtype === cl.subtype) {
-              score += 0.45;
-            } else if (!entry.meta.subtype && !cl.subtype) {
-              score += 0.2;
-            } else if (entry.meta.subtype && cl.subtype && entry.meta.subtype !== cl.subtype) {
-              // Different specific flavor/subtype -> lower priority in Pass 1
-              score -= 0.15;
+              if (!typeMatches && !isMilchFamily && !isNudelnFamily && !isKaffeeFamily && !isKaeseFamily && !isOelFamily && !isBrotFamily && !isWurstFamily) {
+                return;
+              }
+            } else if (qStems.length > 0) {
+              const nameStemText = normalizeGermanStem(prod.name || '');
+              const stemMatch = qStems.some(qs =>
+                meta.tokens.some(t => t === qs || (t.length >= 4 && (t.includes(qs) || qs.includes(t)))) ||
+                nameStemText.includes(qs)
+              );
+              if (!stemMatch) return;
             }
           }
 
-          score += sim * 0.65;
+          entries.push({ storeId, prod, meta });
+        });
+      });
 
-          if (score > bestScore && score >= 0.48) {
-            bestScore = score;
-            bestCluster = cl;
+      // Group strictly by (domain + specificType), or for unlisted items by (domain + high stem similarity)
+      const typeBuckets = new Map();
+      const untypedEntries = [];
+
+      for (const entry of entries) {
+        if (entry.meta.specificType) {
+          const bKey = `${entry.meta.domain}::${entry.meta.specificType}`;
+          if (!typeBuckets.has(bKey)) {
+            typeBuckets.set(bKey, {
+              domain: entry.meta.domain,
+              specificType: entry.meta.specificType,
+              label: entry.meta.typeLabel,
+              items: []
+            });
+          }
+          typeBuckets.get(bKey).items.push(entry);
+        } else {
+          untypedEntries.push(entry);
+        }
+      }
+
+      const clusters = Array.from(typeBuckets.values());
+
+      const untypedClusters = [];
+      for (const entry of untypedEntries) {
+        let bestCl = null;
+        let bestSim = 0;
+
+        for (const cl of untypedClusters) {
+          if (cl.domain !== entry.meta.domain) continue;
+          const sim = tokenSimilarity(entry.meta.tokens, cl.tokens);
+          if (sim > bestSim && sim >= 0.55) {
+            bestSim = sim;
+            bestCl = cl;
           }
         }
 
-        if (bestCluster) {
-          bestCluster.byStore.set(entry.storeId, entry.prod);
+        if (bestCl) {
+          bestCl.items.push(entry);
           entry.meta.tokens.forEach(t => {
-            if (!bestCluster.tokens.includes(t)) bestCluster.tokens.push(t);
+            if (!bestCl.tokens.includes(t)) bestCl.tokens.push(t);
           });
         } else {
-          clusters.push({
-            concept: entry.meta.concept,
-            subtype: entry.meta.subtype,
+          untypedClusters.push({
+            domain: entry.meta.domain,
+            specificType: '',
+            label: entry.prod.name,
             tokens: [...entry.meta.tokens],
-            byStore: new Map([[entry.storeId, entry.prod]])
+            items: [entry]
           });
         }
       }
 
-      // Pass 2: Pair leftover single-store items that share the same main concept (or search query concept)
-      // so e.g. Kartoffeln / Marmelade / Milch from Store A and Store B ALWAYS compare even if wordings differ!
-      const multiStoreClusters = clusters.filter(c => c.byStore.size >= 2);
-      const singles = clusters.filter(c => c.byStore.size === 1);
+      clusters.push(...untypedClusters);
 
-      const mergedSingles = [];
-      for (const sc of singles) {
-        const [[sid, prod]] = Array.from(sc.byStore.entries());
-        let placed = false;
-
-        // Try to join an existing single-merge bucket that doesn't have this store yet and shares concept or queryConcept
-        for (const target of mergedSingles) {
-          if (target.byStore.has(sid)) continue;
-          const sameConcept = sc.concept && target.concept && sc.concept === target.concept;
-          const bothMatchQuery = queryConcept && (
-            (sc.concept === queryConcept || sc.tokens.some(t => t.includes(queryConcept) || queryConcept.includes(t))) &&
-            (target.concept === queryConcept || target.tokens.some(t => t.includes(queryConcept) || queryConcept.includes(t)))
-          );
-          if (sameConcept || bothMatchQuery) {
-            target.byStore.set(sid, prod);
-            placed = true;
-            break;
-          }
-        }
-        if (!placed) {
-          mergedSingles.push(sc);
-        }
-      }
-
-      const finalClusters = [
-        ...multiStoreClusters,
-        ...mergedSingles.filter(c => c.byStore.size >= 2)
-      ];
-
-      // Convert clusters into displayable compare card objects
+      // Build compare cards ONLY for groups available in >= 2 distinct stores
       state.compareGroupMap.clear();
-      return finalClusters.map((cl, idx) => {
-        const entries = Array.from(cl.byStore.entries()).map(([storeId, prod]) => ({
-          storeId,
-          storeName: getStoreById(storeId).name,
-          price: prod.price,
-          mapKey: prod.mapKey,
-          prod
-        }));
-        entries.sort((a, b) => a.price - b.price);
+      const results = [];
 
-        const cheapest = entries[0].prod;
+      clusters.forEach((cl, idx) => {
+        const distinctStores = new Set(cl.items.map(e => e.storeId));
+        if (distinctStores.size < 2) return;
+
+        const uniqueProdMap = new Map();
+        cl.items.forEach(({ prod }) => {
+          if (!uniqueProdMap.has(prod.mapKey)) uniqueProdMap.set(prod.mapKey, prod);
+        });
+        const allMatchedProducts = Array.from(uniqueProdMap.values()).sort((a, b) => a.price - b.price);
+
+        const bestByStore = new Map();
+        allMatchedProducts.forEach(prod => {
+          if (!bestByStore.has(prod.storeId)) {
+            bestByStore.set(prod.storeId, prod);
+          }
+        });
+
+        const storePrices = Array.from(bestByStore.entries())
+          .map(([storeId, prod]) => ({
+            storeId,
+            storeName: getStoreById(storeId).name,
+            price: prod.price,
+            mapKey: prod.mapKey,
+            prod
+          }))
+          .sort((a, b) => a.price - b.price);
+
+        const cheapest = allMatchedProducts[0];
         const groupId = `cmp_${idx}_${cheapest.mapKey}`;
 
         const compareCard = {
           ...cheapest,
           compareGroupId: groupId,
+          groupLabel: cl.label || cheapest.name,
           cheapestStoreId: cheapest.storeId,
-          storePrices: entries,
-          price: entries[0].price,
-          discountNum: Math.max(...entries.map(e => e.prod.discountNum || 0))
+          storePrices,
+          matchedProducts: allMatchedProducts,
+          price: cheapest.price,
+          discountNum: Math.max(...allMatchedProducts.map(p => p.discountNum || 0))
         };
 
         state.compareGroupMap.set(groupId, compareCard);
-        return compareCard;
+        results.push(compareCard);
       });
+
+      return results;
     }
 
     let flatRequestId = 0;
@@ -5591,7 +6512,7 @@
           if (s.status === 'fulfilled') perStore.push(s.value);
         });
 
-        state.flatHits = buildCompareClusters(perStore, q);
+        state.flatHits = buildCompareClusters(perStore, q, Boolean(state.searchQuery.trim()));
       } catch (err) {
         console.error(err);
         if (reqId !== flatRequestId) return;
@@ -6868,8 +7789,10 @@
       }
 
       const store = getStoreById(prod.storeId);
+      const modalBackdrop = document.getElementById('detailModal');
       const modalCard = document.getElementById('detailModalCard');
-      modalCard.classList.remove('compare-wide');
+      modalBackdrop.classList.remove('compare-backdrop');
+      modalCard.classList.remove('compare-wide', 'compare-full');
 
       // Real Store Logo right in front of the product name at the top header
       document.getElementById('detailModalTitle').innerHTML = `
@@ -6919,9 +7842,9 @@
               <span style="font-size:28px;font-weight:800;color:${prod.hasDiscount ? 'var(--promo-red)' : 'var(--brand-dark)'};">${fmtEuro(prod.price)}</span>
               ${prod.strikePrice ? `<span style="font-size:15px;color:var(--text-muted);text-decoration:line-through;">${fmtEuro(prod.strikePrice)} ${escHtml(prod.strikeLabel)}</span>` : ''}
             </div>
-            <div style="font-size:13px;line-height:1.68;color:#334155;">${infoRows}</div>
+            <div style="font-size:13px;line-height:1.68;color:#334155;overflow-wrap:anywhere;word-break:break-word;">${infoRows}</div>
             ${prod.shortDescription ? `<div style="font-size:13px;color:#0F172A;font-weight:500;">${escHtml(prod.shortDescription)}</div>` : ''}
-            <div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">
+            <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;">
               <button class="btn-primary" id="modalAddBtn" style="flex:1;">${getIconSvg('basket', 16)} ჩეკში დამატება</button>
               <a class="mini-btn" style="height:40px;text-decoration:none;padding:0 14px;" target="_blank" rel="noopener" href="${escHtml(productLink)}">საიტზე ნახვა</a>
             </div>
@@ -6945,51 +7868,85 @@
       openModal('detailModal');
     }
 
-    // Side-by-Side Compare Detail Modal (All matched stores opened side-by-side)
+    // Side-by-Side Compare Detail Modal (Maximized to 1cm margins + FULL product details)
     function openCompareGroupDetail(groupId) {
       const group = state.compareGroupMap.get(groupId);
-      if (!group || !Array.isArray(group.storePrices) || group.storePrices.length === 0) return;
+      if (!group) return;
 
+      const allProds = (Array.isArray(group.matchedProducts) && group.matchedProducts.length > 0)
+        ? [...group.matchedProducts]
+        : (Array.isArray(group.storePrices) ? group.storePrices.map(e => e.prod) : []);
+      if (allProds.length === 0) return;
+
+      allProds.sort((a, b) => a.price - b.price);
+      const minPrice = allProds[0].price;
+
+      const modalBackdrop = document.getElementById('detailModal');
       const modalCard = document.getElementById('detailModalCard');
+      modalBackdrop.classList.add('compare-backdrop');
       modalCard.classList.add('compare-wide');
+      modalCard.classList.toggle('compare-full', allProds.length >= 3);
 
       document.getElementById('detailModalTitle').innerHTML = `
-        <span>ფასების შედარება — ${escHtml(group.name)}</span>`;
+        <span>ფასების შედარება — ${escHtml(group.groupLabel || group.name)}</span>
+        <span class="section-count" style="margin-left:4px;">${allProds.length} პროდუქტი</span>`;
 
-      const sorted = [...group.storePrices].sort((a, b) => a.price - b.price);
-      const minPrice = sorted[0].price;
-
-      const colsHtml = sorted.map((entry, idx) => {
-        const p = entry.prod;
+      const colsHtml = allProds.map((p, idx) => {
         const st = getStoreById(p.storeId);
         const isBest = p.price === minPrice;
         const productLink = p.productUrl || (st.siteSearchBase + encodeURIComponent(p.objectID));
+
+        const thumbsHtml = Array.isArray(p.gallery) && p.gallery.length > 1
+          ? `<div class="detail-thumbs">${p.gallery.map((u, tIdx) => `<img src="${escHtml(thumbUrl(u))}" data-col-thumb="${idx}" data-full="${escHtml(u)}" class="${tIdx === 0 ? 'active' : ''}" />`).join('')}</div>`
+          : '';
+
+        const sealsHtml = Array.isArray(p.seals) && p.seals.length > 0
+          ? `<div class="detail-seals">${p.seals.map(u => `<img src="${escHtml(u)}" alt="" />`).join('')}</div>`
+          : '';
+
+        const badgesHtml = [
+          p.discountPct ? `<span class="badge badge-discount">${escHtml(p.discountPct)}</span>` : '',
+          p.promoDateText ? `<span class="badge badge-offer">${escHtml(p.promoDateText)}</span>` : '',
+          p.extraBadge ? `<span class="badge badge-highlight">${escHtml(p.extraBadge)}</span>` : '',
+          p.nutriScore ? `<span class="nutri-badge nutri-${escHtml(p.nutriScore)}">Nutri-Score ${escHtml(p.nutriScore)}</span>` : ''
+        ].filter(Boolean).join('');
 
         const infoRows = [
           `<strong>მაღაზია:</strong> ${escHtml(st.name)}`,
           p.brandName ? `<strong>მწარმოებელი:</strong> ${escHtml(p.brandName)}` : '',
           p.salesUnit ? `<strong>შეფუთვა / წონა:</strong> ${escHtml(p.salesUnit)}` : '',
+          p.drainedWeight ? `<strong>წმინდა წონა:</strong> ${escHtml(p.drainedWeight)}` : '',
           p.basePriceText ? `<strong>ერთეულის ფასი:</strong> ${escHtml(p.basePriceText)}` : '',
           `<strong>დღგ:</strong> ${p.vatClass === 'B' ? '19% (B)' : '7% (A)'}`,
           p.depositValue > 0 ? `<strong>Pfand:</strong> +${fmtEuro(p.depositValue)}` : '',
-          p.promoDateText ? `<strong>აქცია:</strong> ${escHtml(p.promoDateText)}` : ''
+          p.isCooling ? `<strong>შენახვა:</strong> სამაცივრე` : '',
+          p.isFreezing ? `<strong>შენახვა:</strong> გაყინული პროდუქტი` : '',
+          Array.isArray(p.lvl1) && p.lvl1.length > 0 ? `<strong>კატეგორია:</strong> ${escHtml(p.lvl1[p.lvl1.length - 1])}` : ''
         ].filter(Boolean).join('<br>');
 
         return `
-          <div class="compare-detail-col ${isBest ? 'cheapest' : ''}">
+          <div class="compare-detail-col ${isBest ? 'cheapest' : ''}" data-cmp-col-idx="${idx}">
             <div class="compare-col-head">
               ${getStoreLogoHtml(st.id, 'compare-col-logo')}
-              <span style="display:inline-flex;align-items:center;gap:5px;font-size:20px;font-weight:800;color:${isBest ? 'var(--green)' : 'var(--brand-dark)'};">
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:21px;font-weight:800;color:${isBest ? 'var(--green)' : (p.hasDiscount ? 'var(--promo-red)' : 'var(--brand-dark)')};">
                 ${isBest ? `<span class="compare-down-arrow" title="ყველაზე დაბალი ფასი">${getIconSvg('arrowDown', 16)}</span>` : ''}
                 ${fmtEuro(p.price)}
               </span>
             </div>
-            ${p.image ? `<img class="compare-col-img" src="${escHtml(p.image)}" alt="${escHtml(p.name)}" />` : ''}
+            <div class="detail-gallery">
+              ${p.image
+                ? `<img class="compare-col-img" src="${escHtml(p.image)}" alt="${escHtml(p.name)}" />`
+                : `<div class="compare-col-img" style="display:grid;place-items:center;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>`}
+              ${thumbsHtml}
+              ${sealsHtml}
+            </div>
+            ${badgesHtml ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${badgesHtml}</div>` : ''}
             <div class="compare-col-title">${escHtml(p.name)}</div>
-            ${p.strikePrice ? `<div style="font-size:12.5px;color:var(--text-muted);text-decoration:line-through;margin-top:-6px;">${fmtEuro(p.strikePrice)}</div>` : ''}
-            <div style="font-size:12.5px;line-height:1.65;color:#334155;">${infoRows}</div>
-            ${p.shortDescription ? `<div style="font-size:12px;color:#0F172A;font-weight:500;">${escHtml(p.shortDescription)}</div>` : ''}
-            <div style="margin-top:auto;display:flex;gap:8px;padding-top:10px;">
+            ${p.strikePrice ? `<div style="font-size:13px;color:var(--text-muted);text-decoration:line-through;margin-top:-6px;">${fmtEuro(p.strikePrice)} ${escHtml(p.strikeLabel || '')}</div>` : ''}
+            <div style="font-size:12.5px;line-height:1.65;color:#334155;overflow-wrap:anywhere;word-break:break-word;">${infoRows}</div>
+            ${p.shortDescription ? `<div style="font-size:12.5px;color:#0F172A;font-weight:500;">${escHtml(p.shortDescription)}</div>` : ''}
+            ${p.longDescription ? `<div class="detail-desc" style="font-size:12px;">${escHtml(p.longDescription)}</div>` : ''}
+            <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;">
               <button class="btn-primary" data-compare-col-add="${escHtml(p.mapKey)}" style="flex:1;height:38px;font-size:12.5px;padding:0 12px;">
                 ${getIconSvg('basket', 15)} ჩეკში დამატება
               </button>
@@ -7000,6 +7957,17 @@
 
       const body = document.getElementById('detailModalBody');
       body.innerHTML = `<div class="compare-detail-columns">${colsHtml}</div>`;
+
+      body.querySelectorAll('[data-col-thumb]').forEach(img => {
+        img.addEventListener('click', () => {
+          const col = img.closest('.compare-detail-col');
+          if (!col) return;
+          const mainImg = col.querySelector('.compare-col-img');
+          if (mainImg && mainImg.tagName === 'IMG') mainImg.src = img.dataset.full;
+          col.querySelectorAll('.detail-thumbs img').forEach(i => i.classList.remove('active'));
+          img.classList.add('active');
+        });
+      });
 
       body.querySelectorAll('[data-compare-col-add]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -7055,6 +8023,16 @@
       const idx = state.tempCompareStores.indexOf(sid);
       if (idx >= 0) state.tempCompareStores.splice(idx, 1);
       else state.tempCompareStores.push(sid);
+      renderComparePickerModalGrid();
+    });
+
+    document.getElementById('selectAllCompareStoresBtn').addEventListener('click', () => {
+      state.tempCompareStores = STORES.filter(s => s.active && STORE_ADAPTERS[s.id]).map(s => s.id);
+      renderComparePickerModalGrid();
+    });
+
+    document.getElementById('deselectAllCompareStoresBtn').addEventListener('click', () => {
+      state.tempCompareStores = [];
       renderComparePickerModalGrid();
     });
 
@@ -7299,6 +8277,28 @@
       mobCatalogBtn.classList.remove('active');
       listPane.classList.add('mobile-active');
       catalogPane.classList.remove('mobile-active');
+    });
+
+    // Prevent copying, dragging, or right-click saving any store/brand logo anywhere
+    const LOGO_PROTECT_SELECTOR = '.no-copy-logo, .store-real-logo, .header-store-logo, .card-corner-logo, .compare-row-logo, .r-store-logo, .modal-title-logo, .compare-col-logo, .store-logo-fallback, .collage-logo-tile, .store-tile-btn, .compare-picker-tile, .compare-store-pill, .landing-brand-header, .brand-btn, .r-store-logo-wrap, .animated-basket-svg';
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target && e.target.closest && e.target.closest(LOGO_PROTECT_SELECTOR)) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.closest && e.target.closest(LOGO_PROTECT_SELECTOR)) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('copy', (e) => {
+      const sel = window.getSelection();
+      if (sel && sel.anchorNode) {
+        const el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        if (el && el.closest && el.closest(LOGO_PROTECT_SELECTOR)) {
+          e.preventDefault();
+        }
+      }
     });
 
     // Boot Application
