@@ -584,6 +584,59 @@
       color: var(--brand-primary);
     }
 
+.special-promo-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+  color: var(--brand-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.special-promo-btn:hover {
+  background: #DBEAFE;
+  border-color: var(--brand-primary);
+}
+
+.special-promo-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+.card-added-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1E40AF;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 3px 7px;
+  border-radius: 6px;
+  margin-top: 2px;
+  width: fit-content;
+}
+
+.badge-new-offer {
+  background: var(--green);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
     /* Promo Page Filter Bar */
     .promo-filters-bar {
       background: var(--surface);
@@ -3818,6 +3871,7 @@
       promoLoadedOnce: false,
       promoSelectedDate: 'all',
       promoSelectedCat: 'all',
+      promoOnlySpecial: false,
 
       productMap: new Map(),
       compareGroupMap: new Map(),
@@ -4061,6 +4115,77 @@
       return items;
     }
 
+const ALDI_SPECIAL_SEEN_KEY = 'shogi_aldi_special_seen_v1';
+let aldiSpecialSeenCache = null;
+
+// ALDI-ს მუდმივი ასორტიმენტის (Sortiment) ოფიციალური Algolia lvl0 კატეგორიები
+const ALDI_SORTIMENT_LVL0_SET = new Set(
+  CATEGORY_PROFILES.supermarket
+    .map(c => c.lvl0)
+    .filter(Boolean)
+    .map(l => l.trim().toLowerCase())
+);
+
+function getAldiSpecialSeenMap() {
+  if (aldiSpecialSeenCache) return aldiSpecialSeenCache;
+  try {
+    aldiSpecialSeenCache = JSON.parse(localStorage.getItem(ALDI_SPECIAL_SEEN_KEY) || '{}') || {};
+  } catch (e) {
+    aldiSpecialSeenCache = {};
+  }
+  return aldiSpecialSeenCache;
+}
+
+function trackAldiSpecialDate(objectID, validFromIso) {
+  const map = getAldiSpecialSeenMap();
+  const key = String(objectID);
+
+  if (!map[key]) {
+    map[key] = { ts: Date.now(), dateLabel: todayDateLabel() };
+    try {
+      localStorage.setItem(ALDI_SPECIAL_SEEN_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  if (validFromIso) {
+    const isoTs = Date.parse(validFromIso + 'T00:00:00');
+    if (Number.isFinite(isoTs)) {
+      const parts = validFromIso.split('-');
+      const fullDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : validFromIso;
+      const isNew = (Date.now() - map[key].ts) < 48 * 3600 * 1000 && (Date.now() - isoTs) < 5 * 86400 * 1000;
+      return { ts: isoTs, dateLabel: fullDate, isNew };
+    }
+  }
+
+  const isNew = (Date.now() - map[key].ts) < 48 * 3600 * 1000;
+  return { ts: map[key].ts, dateLabel: map[key].dateLabel, isNew };
+}
+
+function classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot) {
+  // 1. აუცილებლად უნდა ეკუთვნოდეს ALDI-ს Angebote-ს
+  if (!isExplicitAngebot) return false;
+
+  // 2. არ უნდა ეკუთვნოდეს მუდმივ ასორტიმენტს (Sortiment)
+  const mainCat = String(hit.mainCategoryID || '').trim().toLowerCase();
+  const catIds = (Array.isArray(hit.categoryIDs) ? hit.categoryIDs : []).map(c => String(c).trim().toLowerCase());
+  const lvl0 = (parsed.lvl0 || []).map(l => String(l).trim().toLowerCase());
+
+  const isInSortiment = mainCat === 'sortiment'
+    || catIds.includes('sortiment')
+    || lvl0.some(l => ALDI_SORTIMENT_LVL0_SET.has(l));
+
+  if (isInSortiment) return false;
+
+  // 3. თუ ჩვეულებრივი ფასდაკლებაა (არა UVP), მაშინ ფასდაკლებული საქონელია და არა დროებითი შეთავაზება
+  const isUvp = /uvp/i.test(parsed.strikeLabel || '');
+  const hasOwnPriceDrop = (Boolean(parsed.strikePrice) && !isUvp)
+    || (Array.isArray(hit.promotionPrices) && hit.promotionPrices.length > 0 && !isUvp);
+
+  if (hasOwnPriceDrop) return false;
+
+  return true;
+}
+
     function parseAldiNordProduct(hit) {
       const cp = hit.currentPrice || {};
       const price = typeof cp.priceValue === 'number' ? cp.priceValue : 0;
@@ -4086,11 +4211,18 @@
         || (Array.isArray(hit.categoryIDs) && hit.categoryIDs.includes('Angebote'))
         || promoArr.length > 0;
 
+const isExplicitAngebot = hit.mainCategoryID === 'Angebote'
+        || (Array.isArray(hit.categoryIDs) && hit.categoryIDs.includes('Angebote'));
+
       let validFromIso = promoInfo?.validFromLocalDate || '';
       let validUntilIso = promoInfo?.validUntilLocalDate || '';
-      if (!validFromIso && !validUntilIso && hasDiscount && cp.validFrom && cp.validUntil && (cp.validUntil - cp.validFrom) <= 45 * 86400) {
+      if (!validFromIso && cp.validFrom && cp.validFrom > 1577836800 && cp.validFrom < 1860000000) {
         validFromIso = unixToIso(cp.validFrom);
-        validUntilIso = unixToIso(cp.validUntil);
+      }
+      if (!validUntilIso && (hasDiscount || isAngebote) && cp.validUntil && cp.validUntil > 1577836800 && cp.validUntil < 1860000000) {
+        if (!cp.validFrom || (cp.validUntil - cp.validFrom) <= 90 * 86400) {
+          validUntilIso = unixToIso(cp.validUntil);
+        }
       }
 
       const promoDateText = formatPromoDateText(validFromIso, validUntilIso);
@@ -4144,6 +4276,17 @@
         lvl1: hit.hierarchicalCategories?.lvl1 || []
       };
 
+parsed.isSpecialOffer = classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot);
+      if (parsed.isSpecialOffer) {
+        const tracked = trackAldiSpecialDate(parsed.objectID, validFromIso);
+        parsed.specialAddedTs = tracked.ts;
+        parsed.specialAddedDateLabel = tracked.dateLabel;
+        parsed.isNewSpecialOffer = tracked.isNew;
+      } else {
+        parsed.specialAddedTs = 0;
+        parsed.specialAddedDateLabel = '';
+        parsed.isNewSpecialOffer = false;
+      }
       state.productMap.set(parsed.mapKey, parsed);
       return parsed;
     }
@@ -4976,16 +5119,18 @@
           const hits = strictFilterCategoryItems((res.hits || []).map(parseAldiNordProduct), cat);
           return { items: hits, hasMore: (page + 1) < (res.nbPages || 1) && page < 5 };
         },
-        async fetchPromos() {
+async fetchPromos() {
           const data = await algoliaMultiQuery([
             { indexName: ALGOLIA.indexName, query: 'Angebote', hitsPerPage: 1000 },
-            { indexName: ALGOLIA.indexName, query: '', hitsPerPage: 1000 }
+            { indexName: ALGOLIA.indexName, query: '', facetFilters: [['categoryIDs:Angebote']], hitsPerPage: 1000 },
+            { indexName: ALGOLIA.indexName, query: '', hitsPerPage: 1000, page: 0 },
+            { indexName: ALGOLIA.indexName, query: '', hitsPerPage: 1000, page: 1 }
           ]);
           const combinedMap = new Map();
           (data.results || []).forEach(res => {
             (res.hits || []).forEach(h => {
               const p = parseAldiNordProduct(h);
-              if (p.hasDiscount && !combinedMap.has(p.mapKey)) {
+              if ((p.hasDiscount || p.isAngebote) && !combinedMap.has(p.mapKey)) {
                 p.promoCategoryLabel = inferPromoCategoryLabel(p);
                 combinedMap.set(p.mapKey, p);
               }
@@ -7650,6 +7795,7 @@
       state.sortBy = 'relevance';
       state.promoLoadedOnce = false;
       state.promoItems = [];
+state.promoOnlySpecial = false;
 
       document.getElementById('searchInput').value = '';
       document.getElementById('searchClear').classList.remove('visible');
@@ -8761,6 +8907,12 @@
             <div class="card-title" ${detailAttr}>${escHtml(p.name)}</div>
             <div class="card-unit">${escHtml(p.salesUnit)}${p.shortDescription ? (p.salesUnit ? ' • ' : '') + escHtml(p.shortDescription.split('\n')[0]) : ''}</div>
             ${p.promoDateText && !isCompareCard ? `<div class="card-promo-date">${escHtml(p.promoDateText)}</div>` : ''}
+            ${state.viewMode === 'promos' && state.promoOnlySpecial && p.specialAddedDateLabel
+  ? `<div class="card-added-date">
+       დაემატა: ${escHtml(p.specialAddedDateLabel)}
+       ${p.isNewSpecialOffer ? '<span class="badge-new-offer">ახალი</span>' : ''}
+     </div>`
+  : ''}
             ${priceBlockHtml}
           </div>
         </article>`;
@@ -8869,14 +9021,32 @@
       const dateChipsEl = document.getElementById('promoDateChips');
       const catChipsEl = document.getElementById('promoCatChips');
 
-      promoBar.style.display = 'flex';
+const isAldi = state.currentStoreId === 'aldi_nord';
+      const specialCount = isAldi ? state.promoItems.filter(p => p.isSpecialOffer).length : 0;
+
+      promoBar.style.display = (isAldi && state.promoOnlySpecial) ? 'none' : 'flex';
       meta.innerHTML = `
         <button class="back-btn" id="backFromPromosBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           უკან
-        </button>`;
+        </button>
+        ${isAldi ? `
+          <button class="special-promo-btn ${state.promoOnlySpecial ? 'active' : ''}" id="aldiSpecialPromosBtn">
+            ${getIconSvg('sparkle', 14)}
+            სააქციო პროდუქტი${specialCount > 0 ? ` (${specialCount})` : ''}
+          </button>
+        ` : ''}`;
+
       document.getElementById('backFromPromosBtn').onclick = () => setViewMode('catalog');
 
+      const specialBtn = document.getElementById('aldiSpecialPromosBtn');
+      if (specialBtn) {
+        specialBtn.onclick = () => {
+          state.promoOnlySpecial = !state.promoOnlySpecial;
+          document.getElementById('productsScroll').scrollTop = 0;
+          renderPromotionsPage();
+        };
+      }
       if (state.promoLoading) {
         dateChipsEl.innerHTML = '';
         catChipsEl.innerHTML = '';
@@ -8887,6 +9057,35 @@
 
       const q = state.searchQuery.trim().toLowerCase();
       let pool = state.promoItems.filter(p => !q || `${p.name} ${p.brandName} ${p.shortDescription} ${p.promoCategoryLabel}`.toLowerCase().includes(q));
+
+if (isAldi && state.promoOnlySpecial) {
+        const specialPool = pool.filter(p => p.isSpecialOffer);
+
+        if (state.sortBy === 'relevance') {
+          specialPool.sort((a, b) => (b.specialAddedTs || 0) - (a.specialAddedTs || 0));
+        } else {
+          sortProductsArray(specialPool);
+        }
+
+        if (specialPool.length === 0) {
+          container.innerHTML = `<div class="state-box">${getIconSvg('sparkle', 40)}<div><strong>სააქციო პროდუქტები ვერ მოიძებნა</strong></div></div>`;
+        } else {
+          container.innerHTML = `
+            <div class="section-block">
+              <div class="section-header">
+                <div class="section-title-wrap">
+                  <div class="section-icon">${getIconSvg('sparkle', 16)}</div>
+                  <h2 class="section-title">სააქციო პროდუქტები (უახლესიდან ძველისკენ)</h2>
+                </div>
+                <span class="section-count">${specialPool.length} პროდუქტი</span>
+              </div>
+              <div class="product-grid">${specialPool.map(renderProductCardHtml).join('')}</div>
+            </div>`;
+        }
+
+        document.getElementById('scrollSentinel').innerHTML = '';
+        return;
+      }
 
       const dateGroupMap = new Map();
       pool.forEach(p => {
@@ -9094,6 +9293,7 @@
         document.getElementById('productsScroll').scrollTop = 0;
         loadPromotionsPage();
       } else {
+        state.promoOnlySpecial = false;
         promoBtn.classList.remove('active');
         promoBar.style.display = 'none';
         document.getElementById('productsScroll').scrollTop = 0;
