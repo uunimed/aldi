@@ -3212,6 +3212,266 @@
         font-size: 12.5px;
       }
     }
+
+    /* =====================================================================
+       YUKA HEALTH & INGREDIENTS SCORE
+    ===================================================================== */
+    .yuka-score-slot {
+      display: flex;
+      align-items: center;
+      margin: 2px 0;
+    }
+
+    .yuka-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .yuka-score-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .yuka-score-pill.loading {
+      cursor: default;
+      pointer-events: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .yuka-score-pill.unavailable {
+      cursor: default;
+      pointer-events: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+    }
+
+    .yuka-pill-num {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.2px;
+    }
+
+    .yuka-pill-num span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .yuka-pill-label {
+      font-size: 12px;
+      font-weight: 700;
+      padding-left: 8px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .yuka-pill-arrow {
+      color: var(--text-muted);
+      display: inline-flex;
+      margin-left: 2px;
+    }
+
+    /* Yuka Analysis Modal (opens on top of Product Detail Modal) */
+    #yukaModal {
+      z-index: 150;
+    }
+
+    .yuka-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .yuka-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .yuka-ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .yuka-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .yuka-ring-score {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .yuka-ring-max {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .yuka-hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .yuka-verdict {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .yuka-source-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .yuka-weights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .yuka-weight-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .yuka-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .yuka-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .yuka-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .yuka-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .yuka-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .yuka-row-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .yuka-row-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .yuka-row-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .yuka-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .yuka-row-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .yuka-risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .yuka-ingredients-box {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #475569;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
@@ -3597,6 +3857,19 @@
         </div>
         <div class="popup-actions" id="sysPopupActions"></div>
       </div>
+    </div>
+  </div>
+
+<!-- Yuka Health & Ingredients Breakdown Modal -->
+  <div class="modal-backdrop" id="yukaModal">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <h2 id="yukaModalTitle">შემადგენლობის ანალიზი</h2>
+        <button class="icon-btn" id="closeYukaModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="yukaModalBody"></div>
     </div>
   </div>
 
@@ -4434,6 +4707,7 @@ parsed.isSpecialOffer = classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot)
         storeId: 'dm',
         storeName: 'dm',
         objectID: dan,
+        ean: String(raw.gtin || td.gtin || '').replace(/\D/g, ''),
         mapKey: makeProdMapKey('dm', dan),
         productUrl: td.self ? `https://www.dm.de${td.self}` : `https://www.dm.de/search?query=${encodeURIComponent(dan)}`,
         name: (raw.title || td.title?.tileHeadline || 'უცნობი პროდუქტი').trim(),
@@ -5758,6 +6032,7 @@ async fetchPromos() {
             storeId: 'rossmann',
             storeName: 'ROSSMANN',
             objectID: id,
+            ean: String(raw.ean || '').replace(/\D/g, ''),
             mapKey: makeProdMapKey('rossmann', id),
             productUrl,
             name: fullName,
@@ -10447,6 +10722,812 @@ if (isAldi && state.promoOnlySpecial) {
       }
     }
 
+// =========================================================================
+    // 10.5 YUKA-STYLE HEALTH & INGREDIENTS ANALYZER (Open Food / Beauty Facts)
+    // =========================================================================
+    const yukaAnalysisCache = new Map();
+    let yukaDetailReqId = 0;
+
+    // E-დანამატების ცნობარი (რისკის დონეები Yuka/EFSA კლასიფიკაციით)
+    const YUKA_ADDITIVES_DB = {
+      // მაღალი რისკი (წითელი — ქულას ზღუდავს მაქსიმუმ 49-მდე)
+      e102: { name: 'ტარტრაზინი', risk: 'high', note: 'სინთეზური საღებავი (ჰიპერაქტიურობის რისკი)' },
+      e104: { name: 'ქინოლინის ყვითელი', risk: 'high', note: 'სინთეზური საღებავი' },
+      e110: { name: 'მზის ჩასვლის ყვითელი', risk: 'high', note: 'სინთეზური საღებავი' },
+      e122: { name: 'აზორუბინი', risk: 'high', note: 'სინთეზური საღებავი' },
+      e124: { name: 'პონსო 4R', risk: 'high', note: 'სინთეზური საღებავი' },
+      e129: { name: 'ალურა წითელი', risk: 'high', note: 'სინთეზური საღებავი' },
+      e133: { name: 'ბრილიანტის ლურჯი', risk: 'high', note: 'სინთეზური საღებავი' },
+      e150c: { name: 'ამიაკის კარამელი', risk: 'high', note: 'შეიცავს 4-MEI მინარევს' },
+      e150d: { name: 'სულფიტ-ამიაკის კარამელი', risk: 'high', note: 'შეიცავს 4-MEI მინარევს' },
+      e171: { name: 'ტიტანის დიოქსიდი', risk: 'high', note: 'აკრძალულია ევროკავშირში საკვებში' },
+      e210: { name: 'ბენზოის მჟავა', risk: 'high', note: 'კონსერვანტი (ალერგიული რეაქციის რისკი)' },
+      e211: { name: 'ნატრიუმის ბენზოატი', risk: 'high', note: 'კონსერვანტი (C ვიტამინთან ბენზოლის რისკი)' },
+      e220: { name: 'გოგირდის დიოქსიდი', risk: 'high', note: 'სულფიტი — ალერგენი' },
+      e249: { name: 'კალიუმის ნიტრიტი', risk: 'high', note: 'ნიტრიტი — ნიტროზამინების წარმოქმნის რისკი' },
+      e250: { name: 'ნატრიუმის ნიტრიტი', risk: 'high', note: 'ნიტრიტი — კანცეროგენული ნიტროზამინების რისკი' },
+      e251: { name: 'ნატრიუმის ნიტრატი', risk: 'high', note: 'ნიტრატი — გადამუშავებულ ხორცში' },
+      e252: { name: 'კალიუმის ნიტრატი', risk: 'high', note: 'ნიტრატი' },
+      e320: { name: 'ბუტილჰიდროქსიანიზოლი (BHA)', risk: 'high', note: 'ენდოკრინული დარღვევის რისკი' },
+      e321: { name: 'ბუტილჰიდროქსიტოლუოლი (BHT)', risk: 'high', note: 'ანტიოქსიდანტი მაღალი რისკით' },
+      e407: { name: 'კარაგენანი', risk: 'high', note: 'შესაძლო ნაწლავური ანთების რისკი' },
+      e433: { name: 'პოლისორბატი 80', risk: 'high', note: 'ემულგატორი (მიკრობიომზე ზემოქმედება)' },
+      e450: { name: 'დიფოსფატები', risk: 'high', note: 'ფოსფატების სიჭარბის რისკი' },
+      e451: { name: 'ტრიფოსფატები', risk: 'high', note: 'ფოსფატების სიჭარბის რისკი' },
+      e452: { name: 'პოლიფოსფატები', risk: 'high', note: 'ფოსფატების სიჭარბის რისკი' },
+      e621: { name: 'ნატრიუმის გლუტამატი', risk: 'high', note: 'გემოს გამაძლიერებელი' },
+      e950: { name: 'აცესულფამ K', risk: 'high', note: 'ხელოვნური დამატკბობელი' },
+      e951: { name: 'ასპარტამი', risk: 'high', note: 'ხელოვნური დამატკბობელი' },
+      e952: { name: 'ციკლამატი', risk: 'high', note: 'ხელოვნური დამატკბობელი' },
+      e954: { name: 'საქარინი', risk: 'high', note: 'ხელოვნური დამატკბობელი' },
+      e955: { name: 'სუკრალოზა', risk: 'high', note: 'ხელოვნური დამატკბობელი' },
+
+      // საშუალო რისკი (ნარინჯისფერი — ქულას ზღუდავს მაქსიმუმ 74-მდე)
+      e120: { name: 'კარმინი', risk: 'moderate', note: 'ბუნებრივი საღებავი (ალერგიის რისკი)' },
+      e150a: { name: 'კარამელი', risk: 'moderate', note: 'საღებავი' },
+      e160b: { name: 'ანატო', risk: 'moderate', note: 'საღებავი (მგრძნობელობის რისკი)' },
+      e200: { name: 'სორბინის მჟავა', risk: 'moderate', note: 'კონსერვანტი' },
+      e202: { name: 'კალიუმის სორბატი', risk: 'moderate', note: 'კონსერვანტი' },
+      e282: { name: 'კალციუმის პროპიონატი', risk: 'moderate', note: 'კონსერვანტი ცომეულში' },
+      e338: { name: 'ფოსფორმჟავა', risk: 'moderate', note: 'მჟავიანობის რეგულატორი (ფოსფატი)' },
+      e339: { name: 'ნატრიუმის ფოსფატები', risk: 'moderate', note: 'ფოსფატური სტაბილიზატორი' },
+      e340: { name: 'კალიუმის ფოსფატები', risk: 'moderate', note: 'ფოსფატური სტაბილიზატორი' },
+      e341: { name: 'კალციუმის ფოსფატები', risk: 'moderate', note: 'ფოსფატური დანამატი' },
+      e466: { name: 'კარბოქსიმეთილცელულოზა', risk: 'moderate', note: 'შემასქელებელი (მიკრობიომზე გავლენა)' },
+      e471: { name: 'ცხიმოვანი მჟავების მონო- და დიგლიცერიდები', risk: 'moderate', note: 'ემულგატორი' },
+      e472e: { name: 'DATEM ემულგატორი', risk: 'moderate', note: 'საცხობი ემულგატორი' },
+      e476: { name: 'პოლიგლიცეროლ პოლირიცინოლეატი', risk: 'moderate', note: 'ემულგატორი შოკოლადში' },
+      e965: { name: 'მალტიტოლი', risk: 'moderate', note: 'შაქრის შემცვლელი (შებერილობის რისკი)' },
+
+      // დაბალი რისკი (ყვითელი)
+      e160a: { name: 'კაროტინი', risk: 'low', note: 'ბუნებრივი საღებავი' },
+      e270: { name: 'რძემჟავა', risk: 'low', note: 'მჟავიანობის რეგულატორი' },
+      e296: { name: 'ვაშლის მჟავა', risk: 'low', note: 'მჟავიანობის რეგულატორი' },
+      e322: { name: 'ლეციტინი', risk: 'low', note: 'ემულგატორი (სოიოს ან მზესუმზირის)' },
+      e330: { name: 'ლიმონმჟავა', risk: 'low', note: 'მჟავიანობის რეგულატორი' },
+      e331: { name: 'ნატრიუმის ციტრატი', risk: 'low', note: 'სტაბილიზატორი' },
+      e410: { name: 'კერატის ხის ფისი', risk: 'low', note: 'ბუნებრივი შემასქელებელი' },
+      e412: { name: 'გუარის ფისი', risk: 'low', note: 'ბუნებრივი შემასქელებელი' },
+      e414: { name: 'გუმიარაბიკი', risk: 'low', note: 'ბუნებრივი შემასქელებელი' },
+      e415: { name: 'ქსანთანის ფისი', risk: 'low', note: 'შემასქელებელი' },
+      e422: { name: 'გლიცერინი', risk: 'low', note: 'ტენიანობის შემანარჩუნებელი' },
+      e440: { name: 'პექტინი', risk: 'low', note: 'მცენარეული შემასქელებელი' },
+      e500: { name: 'ნატრიუმის კარბონატი (სოდა)', risk: 'low', note: 'გამაფხვიერებელი' },
+      e503: { name: 'ამონიუმის კარბონატი', risk: 'low', note: 'გამაფხვიერებელი' },
+      e960: { name: 'სტევიოლის გლიკოზიდები', risk: 'low', note: 'ბუნებრივი დამატკბობელი' },
+
+      // უსაფრთხო (მწვანე)
+      e100: { name: 'კურკუმინი', risk: 'safe', note: 'ბუნებრივი საღებავი კურკუმადან' },
+      e101: { name: 'რიბოფლავინი (ვიტ. B2)', risk: 'safe', note: 'უსაფრთხო საღებავი / ვიტამინი' },
+      e140: { name: 'ქლოროფილი', risk: 'safe', note: 'ბუნებრივი მწვანე საღებავი' },
+      e160c: { name: 'პაპრიკის ექსტრაქტი', risk: 'safe', note: 'ბუნებრივი საღებავი' },
+      e162: { name: 'ჭარხლის წითელი', risk: 'safe', note: 'ბუნებრივი საღებავი' },
+      e163: { name: 'ანტოციანები', risk: 'safe', note: 'ბუნებრივი მცენარეული საღებავი' },
+      e170: { name: 'კალციუმის კარბონატი', risk: 'safe', note: 'მინერალური დანამატი' },
+      e260: { name: 'ძმარმჟავა', risk: 'safe', note: 'ბუნებრივი მჟავიანობის რეგულატორი' },
+      e290: { name: 'ნახშირორჟანგი', risk: 'safe', note: 'გაზირების აირი' },
+      e300: { name: 'ასკორბინის მჟავა (ვიტ. C)', risk: 'safe', note: 'უსაფრთხო ანტიოქსიდანტი' },
+      e306: { name: 'ტოკოფეროლი (ვიტ. E)', risk: 'safe', note: 'უსაფრთხო ანტიოქსიდანტი' },
+      e406: { name: 'აგარ-აგარი', risk: 'safe', note: 'მცენარეული ჟელირების საშუალება' }
+    };
+
+    // კოსმეტიკის INCI ნივთიერებების რისკ-ბაზა (dm, Rossmann)
+    const YUKA_COSMETIC_RISKS = [
+      { re: /\b(propylparaben|butylparaben|isobutylparaben|methylparaben|ethylparaben)\b/i, name: 'პარაბენები (Parabens)', risk: 'high', note: 'ენდოკრინული დარღვევის პოტენციური რისკი' },
+      { re: /\b(triclosan|triclocarban)\b/i, name: 'ტრიკლოზანი', risk: 'high', note: 'ენდოკრინული და ანტიბაქტერიული რისკი' },
+      { re: /\b(bht|butylated hydroxytoluene|bha)\b/i, name: 'BHT / BHA', risk: 'high', note: 'სინთეზური ანტიოქსიდანტი (ჰორმონალური რისკი)' },
+      { re: /\b(methylisothiazolinone|methylchloroisothiazolinone)\b/i, name: 'იზოთიაზოლინონი (MI/MCI)', risk: 'high', note: 'ძლიერი კონტაქტური ალერგენი' },
+      { re: /\b(dmdm hydantoin|imidazolidinyl urea|diazolidinyl urea|quaternium-15)\b/i, name: 'ფორმალდეჰიდის დონორი', risk: 'high', note: 'კონსერვანტი გაღიზიანების მაღალი რისკით' },
+      { re: /\b(benzophenone-3|oxybenzone|ethylhexyl methoxycinnamate|octocrylene|homosalate)\b/i, name: 'ქიმიური UV ფილტრი', risk: 'high', note: 'ენდოკრინული ზემოქმედების რისკი' },
+      { re: /\b(cyclopentasiloxane|cyclotetrasiloxane)\b/i, name: 'ციკლური სილიკონი (D4/D5)', risk: 'high', note: 'ბიოაკუმულაციისა და გარემოს რისკი' },
+      { re: /\b(sodium lauryl sulfate)\b/i, name: 'Sodium Lauryl Sulfate (SLS)', risk: 'moderate', note: 'გამწმენდი აგენტი — აშრობს და აღიზიანებს კანს' },
+      { re: /\b(sodium laureth sulfate)\b/i, name: 'Sodium Laureth Sulfate (SLES)', risk: 'moderate', note: 'სულფატი — მგრძნობიარე კანის გაღიზიანების რისკი' },
+      { re: /\b(phenoxyethanol)\b/i, name: 'ფენოქსიეთანოლი', risk: 'moderate', note: 'კონსერვანტი (განსაკუთრებით არასასურველია ჩვილებისთვის)' },
+      { re: /\b(paraffinum liquidum|petrolatum|mineral oil|cera microcristallina)\b/i, name: 'მინერალური ზეთი / პარაფინი', risk: 'moderate', note: 'ნავთობპროდუქტი — არ კვებავს კანს' },
+      { re: /\b(peg-\d+|ppg-\d+|polysorbate)\b/i, name: 'PEG / PPG ნაერთები', risk: 'moderate', note: 'ეთოქსილირებული ემულგატორი' },
+      { re: /\b(dimethicone|amodimethicone)\b/i, name: 'სილიკონი (Dimethicone)', risk: 'low', note: 'გარემოში ძნელად იშლება' },
+      { re: /\b(parfum|fragrance|limonene|linalool|geraniol|citronellol|coumarin|eugenol)\b/i, name: 'სურნელი / არომატიზატორი', risk: 'low', note: 'შესაძლო ალერგენი მგრძნობიარე კანისთვის' },
+      { re: /\b(alcohol denat)\b/i, name: 'დენატურირებული სპირტი', risk: 'low', note: 'შეიძლება გამოაშროს კანი' },
+      { re: /\b(tetrasodium edta|disodium edta)\b/i, name: 'EDTA', risk: 'low', note: 'სტაბილიზატორი (გარემოს დაბინძურების რისკი)' }
+    ];
+
+    function getYukaStyleForScore(score) {
+      if (score >= 75) return { color: '#15803D', bg: '#DCFCE7', border: '#86EFAC', label: 'შესანიშნავი' };
+      if (score >= 50) return { color: '#65A30D', bg: '#ECFCCB', border: '#BEF264', label: 'კარგი' };
+      if (score >= 25) return { color: '#EA580C', bg: '#FFEDD5', border: '#FDBA74', label: 'საშუალო' };
+      return { color: '#DC2626', bg: '#FEE2E2', border: '#FCA5A5', label: 'დაბალი' };
+    }
+
+    function getYukaRiskMeta(risk) {
+      if (risk === 'high') return { color: '#DC2626', bg: '#FEE2E2', label: 'მაღალი რისკი' };
+      if (risk === 'moderate') return { color: '#EA580C', bg: '#FFEDD5', label: 'საშუალო რისკი' };
+      if (risk === 'low') return { color: '#CA8A04', bg: '#FEF9C3', label: 'დაბალი რისკი' };
+      return { color: '#15803D', bg: '#DCFCE7', label: 'უსაფრთხო' };
+    }
+
+    function getYukaDotSvg(color, size = 20) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="${color}" fill-opacity="0.16"/>
+        <circle cx="12" cy="12" r="6.2" fill="${color}"/>
+        <circle cx="10.2" cy="10.2" r="1.6" fill="#FFFFFF" fill-opacity="0.65"/>
+      </svg>`;
+    }
+const YUKA_STORE_TAGS = {
+      aldi_nord: ['aldi', 'aldi-nord', 'aldi nord'],
+      dm: ['dm', 'dm-drogerie-markt'],
+      lidl: ['lidl'],
+      rewe: ['rewe'],
+      edeka: ['edeka'],
+      kaufland: ['kaufland'],
+      penny: ['penny', 'penny-markt'],
+      rossmann: ['rossmann'],
+      norma: ['norma'],
+      netto: ['netto', 'netto-marken-discount'],
+      mixmarkt: ['mix-markt', 'mix markt']
+    };
+
+    const YUKA_GENERIC_BRANDS = new Set([
+      'aldi nord', 'aldi', 'lidl', 'rewe', 'edeka', 'kaufland', 'penny',
+      'netto', 'norma', 'norma24', 'norma filiale', 'dm', 'rossmann', 'action', 'mix markt',
+      'angebote', 'kuhlregal', 'kühlregal', 'tiefkuhl', 'tiefkühl', 'obst & gemuse', 'obst & gemüse'
+    ]);
+
+    const YUKA_NOISE_WORDS = new Set([
+      'frisch', 'frische', 'frischer', 'haltbar', 'haltbare', 'fett', 'fettarm', 'fettarme',
+      'fettstufe', 'fein', 'feine', 'feiner', 'lecker', 'leckere', 'original', 'classic', 'klassik',
+      'natur', 'naturell', 'mild', 'milde', 'jung', 'zart', 'zarte', 'extra', 'feinste', 'beste',
+      'versch', 'verschiedene', 'sorten', 'aktion', 'angebot', 'neu', 'xxl', 'fairtrade', 'deutsch',
+      'deutsche', 'deutscher', 'scheiben', 'stuck', 'stueck', 'stk', 'gerieben', 'geschnitten',
+      'packung', 'beutel', 'flasche', 'glas', 'dose', 'becher', 'karton', 'schale', 'netz', 'bund',
+      'festkochend', 'vorwiegend', 'mehlig', 'lose', 'rot', 'rote', 'grun', 'grune', 'gelb', 'gelbe',
+      'ca', 'je', 'ab', 'mit', 'ohne', 'und', 'oder', 'fur', 'fuer', 'aus', 'im', 'in',
+      'der', 'die', 'das', 'zum', 'zur', 'von', 'pro', 'bio'
+    ]);
+
+    const YUKA_PARENT_TYPES = {
+      nudeln: ['spaghetti', 'penne', 'fusilli'],
+      brot: ['toastbrot', 'broetchen'],
+      saft: ['orangensaft', 'apfelsaft'],
+      wein: ['rotwein', 'weisswein', 'rosewein'],
+      speiseoel: ['olivenoel', 'rapsoel', 'sonnenblumenoel'],
+      aufschnitt: ['salami', 'schinken', 'bacon', 'bratwurst', 'wiener_wuerstchen', 'leberwurst'],
+      kaffee: ['espresso', 'cappuccino_instant', 'kaffee_pads']
+    };
+
+    function areYukaTypesCompatible(t1, t2) {
+      if (!t1 || !t2 || t1 === t2) return true;
+      if (YUKA_PARENT_TYPES[t1]?.includes(t2)) return true;
+      if (YUKA_PARENT_TYPES[t2]?.includes(t1)) return true;
+      return false;
+    }
+
+    function normalizeYukaText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
+        .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function extractYukaCoreTokens(str) {
+      const cleaned = normalizeYukaText(
+        String(str || '').replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|mg|ml|cl|dl|l|liter|stk|stück|er|pack|x|%)\b/gi, ' ')
+      );
+      const filtered = cleaned.split(' ').filter(t => t.length >= 3 && !/^\d+$/.test(t) && !YUKA_NOISE_WORDS.has(t));
+      if (filtered.length > 0) return [...new Set(filtered)];
+      return [...new Set(cleaned.split(' ').filter(t => t.length >= 3 && !/^\d+$/.test(t)))];
+    }
+
+    function extractPercentValues(str) {
+      const matches = String(str || '').match(/\d+(?:[.,]\d+)?\s*%/g) || [];
+      return matches.map(m => m.replace(/\s+/g, '').replace(',', '.'));
+    }
+
+    function extractNormalizedUnitGrams(str) {
+      const m = String(str || '').toLowerCase().match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|cl|dl|l|liter)\b/);
+      if (!m) return null;
+      const val = parseFloat(m[1].replace(',', '.'));
+      if (!Number.isFinite(val)) return null;
+      const u = m[2];
+      if (u === 'kg' || u === 'l' || u === 'liter') return Math.round(val * 1000);
+      if (u === 'dl') return Math.round(val * 100);
+      if (u === 'cl') return Math.round(val * 10);
+      return Math.round(val);
+    }
+
+    function getSpecificBrand(prod) {
+      const b = String(prod.brandName || '').replace(/[®™]/g, '').trim();
+      if (!b) return '';
+      const lower = b.toLowerCase();
+      if (YUKA_GENERIC_BRANDS.has(lower)) return '';
+      if (prod.storeId === 'penny' && Array.isArray(prod.lvl0) && prod.lvl0[0] && prod.lvl0[0].toLowerCase() === lower) {
+        return '';
+      }
+      return b;
+    }
+
+    function cleanProductQueryForYuka(prod, includeBrand = true) {
+      const brand = includeBrand ? getSpecificBrand(prod) : '';
+      const useBrand = brand && !prod.name.toLowerCase().includes(brand.toLowerCase());
+      const raw = `${useBrand ? brand + ' ' : ''}${prod.name || ''}`;
+      return raw
+        .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|g|mg|ml|cl|dl|l|liter|stück|stk|er|%|pack|x)\b/gi, ' ')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 65);
+    }
+
+    function buildYukaSearchQueries(prod) {
+      const queries = [];
+      const pushQ = (q) => {
+        const clean = String(q || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 65);
+        if (clean.length >= 2 && !queries.some(x => x.toLowerCase() === clean.toLowerCase())) {
+          queries.push(clean);
+        }
+      };
+
+      const brand = getSpecificBrand(prod);
+      const storeHint = (YUKA_STORE_TAGS[prod.storeId] || [])[0] || '';
+      const rawCleanName = cleanProductQueryForYuka(prod, false);
+      const words = rawCleanName.split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w));
+      const coreWords = words.filter(w => !YUKA_NOISE_WORDS.has(normalizeYukaText(w)));
+      const topWords = (coreWords.length > 0 ? coreWords : words).slice(0, 2);
+      const shortName = topWords.join(' ') || rawCleanName;
+      const brandNoSpace = brand.includes(' ') ? brand.replace(/\s+/g, '') : '';
+
+      // 1. ზუსტი ბრენდი + 2 ძირითადი სიტყვა (მაგ. "MILSANI Vollmilch")
+      if (brand && shortName) pushQ(`${brand} ${shortName}`);
+      // 2. შეერთებული ბრენდი (მაგ. "GUTBIO Haferdrink")
+      if (brandNoSpace && shortName) pushQ(`${brandNoSpace} ${shortName}`);
+      // 3. ძირითადი სახელი + მაღაზია (მაგ. "Vollmilch aldi")
+      if (storeHint && shortName) pushQ(`${shortName} ${storeHint}`);
+      // 4. მხოლოდ ძირითადი სახელი (მაგ. "Vollmilch", "Gouda", "Bananen")
+      if (shortName) pushQ(shortName);
+
+      return queries.slice(0, 4);
+    }
+
+    async function fetchYukaJson(url, timeoutMs = 6500) {
+      try {
+        const resp = await fetchWithTimeout(url, { headers: { 'Accept': 'application/json' } }, timeoutMs);
+        if (resp.ok) return await resp.json();
+        if (resp.status === 400 || resp.status === 404 || resp.status === 422) return null;
+      } catch (e) {}
+
+      const proxyUrls = [];
+      if (DM_CUSTOM_PROXY) {
+        proxyUrls.push(`${DM_CUSTOM_PROXY}${DM_CUSTOM_PROXY.includes('?') ? '&' : '?'}format=text&url=${encodeURIComponent(url)}`);
+      }
+      proxyUrls.push(
+        `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+      );
+
+      const tryProxyAt = async (idx) => {
+        if (idx >= proxyUrls.length) return null;
+        try {
+          const resp = await fetchWithTimeout(proxyUrls[idx], {}, timeoutMs + 2000);
+          if (resp.ok) {
+            const text = await resp.text();
+            if (text && text.trim().startsWith('{')) return JSON.parse(text);
+          }
+        } catch (e) {}
+        return tryProxyAt(idx + 1);
+      };
+
+      return tryProxyAt(0);
+    }
+
+    function pickBestOffMatch(prod, candidates) {
+      if (!Array.isArray(candidates) || candidates.length === 0) return null;
+
+      const specificBrand = getSpecificBrand(prod);
+      const brandNorm = normalizeYukaText(specificBrand);
+      const brandNoSpace = brandNorm.replace(/\s+/g, '');
+      const brandTokens = brandNorm.split(' ').filter(t => t.length >= 3);
+
+      const nameTokens = extractYukaCoreTokens(prod.name);
+      const prodPcts = extractPercentValues(`${prod.name} ${prod.shortDescription}`);
+      const prodQty = extractNormalizedUnitGrams(`${prod.salesUnit} ${prod.name}`);
+      const prodClass = classifyCompareProduct(prod);
+      const expectedStores = YUKA_STORE_TAGS[prod.storeId] || [];
+
+      let best = null;
+      let bestScore = -1;
+
+      for (const c of candidates) {
+        if (!c || typeof c !== 'object') continue;
+        const brandsStr = Array.isArray(c.brands) ? c.brands.join(' ') : String(c.brands || '');
+        const cTitle = String(c.product_name_de || c.product_name || c.generic_name_de || c.generic_name || '').trim();
+        if (!cTitle) continue;
+
+        const cFullNorm = normalizeYukaText(`${brandsStr} ${cTitle}`);
+        const cFullNoSpace = cFullNorm.replace(/\s+/g, '');
+
+        // 1. პროდუქტის ტიპის დაცვა (რძე არ აირიოს ყველში ან შოკოლადში)
+        const cClass = classifyCompareProduct({ name: cTitle });
+        if (!areYukaTypesCompatible(prodClass.specificType, cClass.specificType)) {
+          continue;
+        }
+
+        // 2. ცხიმიანობის / პროცენტის დაცვა (3,5% არ აირიოს 1,5%-ში)
+        if (prodPcts.length > 0) {
+          const cPcts = extractPercentValues(cTitle);
+          if (cPcts.length > 0 && !prodPcts.some(p => cPcts.includes(p))) {
+            continue;
+          }
+        }
+
+        // 3. დასახელების ძირითადი სიტყვების დამთხვევა
+        let matchedTokens = 0;
+        for (const t of nameTokens) {
+          const stem = t.length > 5 ? t.slice(0, -1) : t;
+          const shortStem = t.length > 6 ? t.slice(0, -2) : stem;
+          if (
+            cFullNorm.includes(t) ||
+            cFullNoSpace.includes(t) ||
+            (stem.length >= 4 && cFullNorm.includes(stem)) ||
+            (shortStem.length >= 5 && cFullNorm.includes(shortStem))
+          ) {
+            matchedTokens++;
+          }
+        }
+
+        if (nameTokens.length > 0 && matchedTokens === 0) continue;
+        const coverage = nameTokens.length > 0 ? matchedTokens / nameTokens.length : 0.5;
+        if (coverage < 0.5) continue;
+
+        // 4. ბრენდისა და მაღაზიის შემოწმება (უპირატესობა, მაგრამ არ კლავს ALDI-ს იმ პროდუქტებს, სადაც ბაზაში უბრალოდ "Aldi" წერია)
+        let brandMatched = false;
+        if (brandNoSpace.length >= 3) {
+          brandMatched = cFullNoSpace.includes(brandNoSpace)
+            || brandTokens.some(bt => bt.length >= 4 && cFullNorm.includes(bt));
+        }
+
+        const cStores = (Array.isArray(c.stores_tags) ? c.stores_tags : []).map(s => String(s).toLowerCase());
+        const storeMatch = expectedStores.some(es =>
+          cStores.some(cs => cs.includes(es)) || cFullNorm.includes(es.replace(/-/g, ' '))
+        );
+        const isGermany = Array.isArray(c.countries_tags) && c.countries_tags.includes('en:germany');
+        const cQty = extractNormalizedUnitGrams(c.quantity || cTitle);
+        const qtyMatch = prodQty && cQty && Math.abs(prodQty - cQty) <= Math.max(15, prodQty * 0.08);
+
+        let score = coverage * 2.0;
+        if (brandMatched) score += 2.4;
+        if (storeMatch) score += 1.2;
+        if (isGermany) score += 0.5;
+        if (qtyMatch) score += 0.45;
+        if (c.nutriments && Object.keys(c.nutriments).length > 3) score += 0.6;
+        if (c.ingredients_text_de || c.ingredients_text) score += 0.35;
+        if (c.nutriscore_grade || typeof c.nutriscore_score === 'number') score += 0.25;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      }
+
+      return best;
+    }
+
+    function extractAdditivesList(offProd, localText = '') {
+      const codes = new Set();
+      (Array.isArray(offProd?.additives_tags) ? offProd.additives_tags : []).forEach(tag => {
+        const m = String(tag).toLowerCase().match(/e\d{3,4}[a-z]?/);
+        if (m) codes.add(m[0]);
+      });
+
+      const rawIng = `${offProd?.ingredients_text_de || offProd?.ingredients_text || ''} ${localText}`;
+      const re = /\bE\s?(\d{3,4}[a-z]?)\b/gi;
+      let match;
+      while ((match = re.exec(rawIng)) !== null) {
+        codes.add(`e${match[1].toLowerCase()}`);
+      }
+
+      const riskOrder = { high: 0, moderate: 1, low: 2, safe: 3 };
+      return Array.from(codes).map(code => {
+        const baseCode = code.replace(/[a-z]+$/, '');
+        const info = YUKA_ADDITIVES_DB[code] || YUKA_ADDITIVES_DB[baseCode] || {
+          name: 'საკვები დანამატი',
+          risk: 'low',
+          note: 'E-დანამატი (EFSA ნებართვით)'
+        };
+        return {
+          code: code.toUpperCase(),
+          name: info.name,
+          risk: info.risk,
+          note: info.note
+        };
+      }).sort((a, b) => riskOrder[a.risk] - riskOrder[b.risk]);
+    }
+
+    function computeYukaFoodAnalysis(prod, offProd) {
+      const n = offProd?.nutriments || {};
+      const isDrink = /(wasser|saft|cola|fanta|sprite|limonade|eistee|energy|drink|milch|bier|wein|sekt|nektar|smoothie|schorle)/i.test(`${prod.name} ${offProd?.categories || ''}`);
+
+      const kcal = Number(n['energy-kcal_100g'] ?? (n['energy-kj_100g'] ? n['energy-kj_100g'] / 4.184 : NaN));
+      const satFat = Number(n['saturated-fat_100g']);
+      const sugars = Number(n['sugars_100g']);
+      const salt = Number(n['salt_100g'] ?? (Number.isFinite(Number(n['sodium_100g'])) ? Number(n['sodium_100g']) * 2.5 : NaN));
+      const protein = Number(n['proteins_100g']);
+      const fiber = Number(n['fiber_100g']);
+      const fruitVeg = Number(n['fruits-vegetables-nuts-estimate-from-ingredients_100g'] ?? n['fruits-vegetables-nuts_100g']);
+
+      const positives = [];
+      const negatives = [];
+
+      // 1. კვებითი ღირებულების ქულა (მაქს. 60)
+      let nutriPts = 36;
+      const gradeMap = { a: 55, b: 44, c: 31, d: 18, e: 8 };
+      const grade = String(offProd?.nutriscore_grade || prod.nutriScore || '').toLowerCase();
+
+      if (typeof offProd?.nutriscore_score === 'number' && Number.isFinite(offProd.nutriscore_score)) {
+        const ns = offProd.nutriscore_score;
+        if (ns <= -1) nutriPts = Math.min(60, 48 + Math.round((-1 - ns) * 0.85));
+        else if (ns <= 2) nutriPts = 46 - ns * 3;
+        else if (ns <= 10) nutriPts = 36 - Math.round((ns - 3) * 1.8);
+        else if (ns <= 18) nutriPts = 21 - Math.round((ns - 11) * 1.4);
+        else nutriPts = Math.max(0, 9 - Math.round((ns - 19) * 0.45));
+      } else if (gradeMap[grade] !== undefined) {
+        nutriPts = gradeMap[grade];
+      } else if (Number.isFinite(kcal) || Number.isFinite(sugars) || Number.isFinite(satFat) || Number.isFinite(salt)) {
+        let est = 42;
+        if (Number.isFinite(sugars)) est -= sugars > 22 ? 16 : (sugars > 12 ? 9 : (sugars < 4 ? -5 : 0));
+        if (Number.isFinite(satFat)) est -= satFat > 6 ? 14 : (satFat > 3 ? 7 : (satFat < 1.5 ? -4 : 0));
+        if (Number.isFinite(salt)) est -= salt > 1.5 ? 12 : (salt > 0.8 ? 6 : 0);
+        if (Number.isFinite(kcal)) est -= kcal > 420 ? 10 : (kcal > 280 ? 4 : 0);
+        if (Number.isFinite(protein) && protein >= 8) est += 6;
+        if (Number.isFinite(fiber) && fiber >= 3.5) est += 6;
+        nutriPts = Math.max(0, Math.min(60, est));
+      }
+
+      // დეტალური დადებითი/უარყოფითი ფაქტორები
+      if (Number.isFinite(kcal) && kcal >= 0) {
+        const valStr = `${Math.round(kcal)} კკალ`;
+        if (kcal >= (isDrink ? 45 : 360)) negatives.push({ title: 'კალორიულობა', sub: 'მაღალი ენერგეტიკული ღირებულება', value: valStr, risk: kcal >= (isDrink ? 70 : 480) ? 'high' : 'moderate' });
+        else if (kcal <= (isDrink ? 20 : 160)) positives.push({ title: 'კალორიულობა', sub: 'დაბალი კალორიულობა (100გ-ზე)', value: valStr, risk: 'safe' });
+      }
+
+      if (Number.isFinite(sugars) && sugars >= 0) {
+        const valStr = `${sugars.toFixed(1).replace('.', ',')} გ`;
+        if (sugars >= (isDrink ? 7 : 15)) negatives.push({ title: 'შაქარი', sub: sugars >= (isDrink ? 10 : 25) ? 'ძალიან მაღალი შემცველობა' : 'მომატებული შაქარი', value: valStr, risk: sugars >= (isDrink ? 10 : 25) ? 'high' : 'moderate' });
+        else if (sugars <= (isDrink ? 2.5 : 5)) positives.push({ title: 'შაქარი', sub: 'დაბალი შაქრის შემცველობა', value: valStr, risk: 'safe' });
+      }
+
+      if (Number.isFinite(satFat) && satFat >= 0) {
+        const valStr = `${satFat.toFixed(1).replace('.', ',')} გ`;
+        if (satFat >= 5) negatives.push({ title: 'ნაჯერი ცხიმები', sub: satFat >= 9 ? 'ძალიან მაღალი შემცველობა' : 'მომატებული ნაჯერი ცხიმი', value: valStr, risk: satFat >= 9 ? 'high' : 'moderate' });
+        else if (satFat <= 1.5) positives.push({ title: 'ნაჯერი ცხიმები', sub: 'დაბალი შემცველობა', value: valStr, risk: 'safe' });
+      }
+
+      if (Number.isFinite(salt) && salt >= 0) {
+        const valStr = `${salt.toFixed(2).replace('.', ',')} გ`;
+        if (salt >= 1.2) negatives.push({ title: 'მარილი', sub: salt >= 2 ? 'ძალიან მარილიანი' : 'მომატებული მარილი', value: valStr, risk: salt >= 2 ? 'high' : 'moderate' });
+        else if (salt <= 0.3) positives.push({ title: 'მარილი', sub: 'დაბალი მარილის შემცველობა', value: valStr, risk: 'safe' });
+      }
+
+      if (Number.isFinite(protein) && protein >= 8) {
+        positives.push({ title: 'ცილა (პროტეინი)', sub: 'ცილის კარგი წყარო', value: `${protein.toFixed(1).replace('.', ',')} გ`, risk: 'safe' });
+      }
+
+      if (Number.isFinite(fiber) && fiber >= 3.5) {
+        positives.push({ title: 'ბოჭკო', sub: 'მდიდარია საკვები ბოჭკოთი', value: `${fiber.toFixed(1).replace('.', ',')} გ`, risk: 'safe' });
+      }
+
+      if (Number.isFinite(fruitVeg) && fruitVeg >= 40) {
+        positives.push({ title: 'ხილი და ბოსტნეული', sub: 'მაღალი ბუნებრივი წილი', value: `${Math.round(fruitVeg)}%`, risk: 'safe' });
+      }
+
+      // 2. დანამატების ქულა (მაქს. 30)
+      const additives = extractAdditivesList(offProd, `${prod.shortDescription || ''} ${prod.longDescription || ''}`);
+      const highAdd = additives.filter(a => a.risk === 'high');
+      const modAdd = additives.filter(a => a.risk === 'moderate');
+      const lowAdd = additives.filter(a => a.risk === 'low');
+
+      let addPts = 30 - (highAdd.length * 15) - (modAdd.length * 8) - (lowAdd.length * 3);
+      addPts = Math.max(0, addPts);
+
+      if (highAdd.length > 0) {
+        negatives.unshift({ title: 'სარისკო დანამატები', sub: `აღმოჩენილია ${highAdd.length} მაღალი რისკის დანამატი`, value: highAdd.map(a => a.code).slice(0, 3).join(', '), risk: 'high' });
+      } else if (modAdd.length > 0) {
+        negatives.push({ title: 'დანამატები', sub: `${modAdd.length} საშუალო რისკის დანამატი`, value: modAdd.map(a => a.code).slice(0, 3).join(', '), risk: 'moderate' });
+      } else if (offProd && additives.length === 0) {
+        positives.push({ title: 'დანამატების გარეშე', sub: 'სარისკო E-დანამატები არ შეიცავს', value: '0 დანამატი', risk: 'safe' });
+      }
+
+      // 3. ბიო სტატუსი (მაქს. 10)
+      const labelsLower = (offProd?.labels_tags || []).join(' ').toLowerCase();
+      const isBio = /\b(organic|eu-organic|bio|demeter|bioland|naturland)\b/i.test(`${labelsLower} ${prod.name} ${prod.brandName} ${prod.salesUnit}`);
+      const bioPts = isBio ? 10 : 0;
+      if (isBio) {
+        positives.push({ title: 'ბიო პროდუქტი', sub: 'სერტიფიცირებული ორგანული წარმოება', value: '+10 ქულა', risk: 'safe' });
+      }
+
+      // საბოლოო ქულა + Yuka-ს ზღვრის წესი (Cap)
+      let total = Math.round(nutriPts + addPts + bioPts);
+      if (highAdd.length > 0) total = Math.min(total, 49);
+      else if (modAdd.length > 0) total = Math.min(total, 74);
+      total = Math.max(0, Math.min(100, total));
+
+      return {
+        type: 'food',
+        score: total,
+        style: getYukaStyleForScore(total),
+        weights: [
+          `კვებითი: ${Math.round(nutriPts)}/60`,
+          `დანამატები: ${Math.round(addPts)}/30`,
+          `ბიო: ${bioPts}/10`
+        ],
+        positives,
+        negatives,
+        additives,
+        ingredientsText: offProd?.ingredients_text_de || offProd?.ingredients_text || '',
+        matchedName: offProd ? `${offProd.brands ? offProd.brands + ' — ' : ''}${offProd.product_name_de || offProd.product_name || ''}` : '',
+        sourceLabel: offProd ? 'Open Food Facts (100გ-ზე გათვლილი)' : 'სავარაუდო შეფასება (მაღაზიის მონაცემებით)'
+      };
+    }
+
+    function computeYukaCosmeticAnalysis(prod, obfProd) {
+      const rawInci = String(obfProd?.ingredients_text_de || obfProd?.ingredients_text || prod.longDescription || '').trim();
+      const foundRisks = [];
+
+      YUKA_COSMETIC_RISKS.forEach(rule => {
+        if (rule.re.test(rawInci)) {
+          foundRisks.push({ code: 'INCI', name: rule.name, risk: rule.risk, note: rule.note });
+        }
+      });
+
+      const highCnt = foundRisks.filter(r => r.risk === 'high').length;
+      const modCnt = foundRisks.filter(r => r.risk === 'moderate').length;
+      const lowCnt = foundRisks.filter(r => r.risk === 'low').length;
+
+      let total = 100 - (highCnt * 30) - (modCnt * 14) - (lowCnt * 5);
+      if (highCnt > 0) total = Math.min(total, 45);
+      else if (modCnt > 0) total = Math.min(total, 74);
+      total = Math.max(0, Math.min(100, Math.round(total)));
+
+      const positives = [];
+      const negatives = foundRisks.map(r => ({
+        title: r.name,
+        sub: r.note,
+        value: getYukaRiskMeta(r.risk).label,
+        risk: r.risk
+      }));
+
+      if (highCnt === 0) positives.push({ title: 'მაღალი რისკის ნივთიერებების გარეშე', sub: 'არ შეიცავს პარაბენებს, ტრიკლოზანს ან BHT-ს', value: 'უსაფრთხო', risk: 'safe' });
+      if (/\b(naturkosmetik|natrue|ecocert|cosmos|bio)\b/i.test(`${prod.name} ${obfProd?.labels_tags?.join(' ') || ''}`)) {
+        positives.push({ title: 'ნატურალური კოსმეტიკა', sub: 'მცენარეული/ბიო შემადგენლობა', value: 'ბიო', risk: 'safe' });
+      }
+
+      return {
+        type: 'cosmetic',
+        score: total,
+        style: getYukaStyleForScore(total),
+        weights: [`INCI ანალიზი • ${foundRisks.length} საყურადღებო ნივთიერება`],
+        positives,
+        negatives,
+        additives: foundRisks,
+        ingredientsText: rawInci,
+        matchedName: obfProd ? `${obfProd.brands ? obfProd.brands + ' — ' : ''}${obfProd.product_name_de || obfProd.product_name || ''}` : '',
+        sourceLabel: 'Open Beauty Facts (INCI ანალიზი)'
+      };
+    }
+
+async function fetchYukaAnalysisForProduct(prod) {
+      try {
+        if (yukaAnalysisCache.has(prod.mapKey)) return yukaAnalysisCache.get(prod.mapKey);
+
+        const domain = detectProductDomain(`${prod.name || ''} ${prod.shortDescription || ''}`);
+        if (['appliance', 'kitchenware_home', 'clothing', 'pet', 'household'].includes(domain)) {
+          const res = { unsupported: true };
+          yukaAnalysisCache.set(prod.mapKey, res);
+          return res;
+        }
+
+        const isCosmetic = domain === 'cosmetic';
+        const queries = buildYukaSearchQueries(prod);
+        const apiHost = isCosmetic ? 'https://world.openbeautyfacts.org' : 'https://world.openfoodfacts.org';
+        const fullFields = 'code,product_name,product_name_de,generic_name,generic_name_de,brands,quantity,image_small_url,nutriments,nutriscore_grade,nutriscore_score,additives_tags,ingredients_text_de,ingredients_text,labels_tags,categories,countries_tags,stores_tags';
+
+        let matched = null;
+
+        // 1. ნამდვილი EAN ბარკოდით ძებნა (მხოლოდ თუ პროდუქტს აქვს რეალური ean/gtin)
+        const barcode = String(prod.ean || '').replace(/\D/g, '');
+        if (/^\d{8,14}$/.test(barcode)) {
+          const j = await fetchYukaJson(`${apiHost}/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${fullFields}`, 5500);
+          if (j?.status === 1 && j.product) matched = j.product;
+        }
+
+        // 2. დასახელებით ძებნა: საკვებისთვის პარალელურად de.openfoodfacts.org + search.openfoodfacts.org
+        if (!matched) {
+          const searchStep = async (idx) => {
+            if (idx >= queries.length) return null;
+            const q = queries[idx];
+
+            let candidates = [];
+            if (isCosmetic) {
+              const obfUrl = `https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=15&fields=${fullFields}`;
+              const j = await fetchYukaJson(obfUrl, 6500);
+              candidates = Array.isArray(j?.products) ? j.products : [];
+            } else {
+              const deUrl = `https://de.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=${fullFields}`;
+              const salUrl = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=20`;
+              const [deRes, salRes] = await Promise.all([
+                fetchYukaJson(deUrl, 5500),
+                fetchYukaJson(salUrl, 4500)
+              ]);
+              const deItems = Array.isArray(deRes?.products) ? deRes.products : [];
+              const salItems = Array.isArray(salRes?.hits) ? salRes.hits : [];
+              candidates = [...deItems, ...salItems];
+            }
+
+            const hit = pickBestOffMatch(prod, candidates);
+            if (hit) {
+              const hasDetails = Boolean(
+                (hit.nutriments && Object.keys(hit.nutriments).length > 2) ||
+                hit.ingredients_text_de ||
+                hit.ingredients_text
+              );
+              if (!hasDetails && hit.code) {
+                const full = await fetchYukaJson(`${apiHost}/api/v2/product/${encodeURIComponent(hit.code)}.json?fields=${fullFields}`, 5500);
+                if (full?.status === 1 && full.product) {
+                  return { ...hit, ...full.product, brands: full.product.brands || (Array.isArray(hit.brands) ? hit.brands.join(', ') : hit.brands) };
+                }
+              }
+              return { ...hit, brands: Array.isArray(hit.brands) ? hit.brands.join(', ') : (hit.brands || '') };
+            }
+
+            return searchStep(idx + 1);
+          };
+
+          matched = await searchStep(0);
+        }
+
+        let result = null;
+        if (isCosmetic) {
+          if (matched && (matched.ingredients_text_de || matched.ingredients_text)) {
+            result = computeYukaCosmeticAnalysis(prod, matched);
+          } else {
+            result = { notFound: true };
+          }
+        } else {
+          const hasLocalNutrition = Boolean(prod.nutriScore) || /\bE\s?\d{3}/i.test(prod.longDescription || '');
+          if (matched) {
+            result = computeYukaFoodAnalysis(prod, matched);
+          } else if (hasLocalNutrition) {
+            result = computeYukaFoodAnalysis(prod, null);
+          } else {
+            result = { notFound: true };
+          }
+        }
+
+        if (matched) {
+          result.barcode = String(matched.code || '');
+          result.matchedImage = matched.image_small_url || '';
+        }
+
+        if (!result.notFound) {
+          yukaAnalysisCache.set(prod.mapKey, result);
+        }
+        return result;
+      } catch (err) {
+        console.warn('Yuka analysis error:', err);
+        return { notFound: true };
+      }
+    }
+
+    function openYukaAnalysisModal(prod, data) {
+      document.getElementById('yukaModalTitle').textContent = prod.name;
+      const body = document.getElementById('yukaModalBody');
+
+      const r = 32;
+      const circ = 2 * Math.PI * r;
+      const dashOffset = circ * (1 - data.score / 100);
+
+      const renderFactorRow = (item) => {
+        const rm = getYukaRiskMeta(item.risk);
+        return `
+          <div class="yuka-row">
+            <div class="yuka-row-left">
+              <div class="yuka-row-ico" style="background:${rm.bg};color:${rm.color};">
+                ${getYukaDotSvg(rm.color, 18)}
+              </div>
+              <div style="min-width:0;">
+                <div class="yuka-row-title">${escHtml(item.title)}</div>
+                <div class="yuka-row-sub">${escHtml(item.sub)}</div>
+              </div>
+            </div>
+            <div class="yuka-row-right">
+              <div class="yuka-row-val" style="color:${rm.color};">${escHtml(item.value)}</div>
+            </div>
+          </div>`;
+      };
+
+      const renderAdditiveRow = (add) => {
+        const rm = getYukaRiskMeta(add.risk);
+        return `
+          <div class="yuka-row">
+            <div class="yuka-row-left">
+              <div class="yuka-row-ico" style="background:${rm.bg};color:${rm.color};">
+                ${getYukaDotSvg(rm.color, 16)}
+              </div>
+              <div style="min-width:0;">
+                <div class="yuka-row-title">${add.code !== 'INCI' ? `${escHtml(add.code)} — ` : ''}${escHtml(add.name)}</div>
+                <div class="yuka-row-sub">${escHtml(add.note)}</div>
+              </div>
+            </div>
+            <div class="yuka-row-right">
+              <span class="yuka-risk-pill" style="background:${rm.bg};color:${rm.color};">${escHtml(rm.label)}</span>
+            </div>
+          </div>`;
+      };
+
+      body.innerHTML = `
+<div class="yuka-hero">
+          <div class="yuka-ring-wrap">
+            <svg width="78" height="78" viewBox="0 0 78 78">
+              <circle cx="39" cy="39" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="7"/>
+              <circle cx="39" cy="39" r="${r}" fill="none" stroke="${data.style.color}" stroke-width="7" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/>
+            </svg>
+            <div class="yuka-ring-center">
+              <span class="yuka-ring-score">${data.score}</span>
+              <span class="yuka-ring-max">/100</span>
+            </div>
+          </div>
+          <div class="yuka-hero-info">
+            <div class="yuka-verdict" style="color:${data.style.color};">${escHtml(data.style.label)}</div>
+            <div class="yuka-source-note">
+              ${escHtml(data.sourceLabel)}
+              ${data.barcode ? ` • EAN: <strong>${escHtml(data.barcode)}</strong>` : ''}
+              ${data.matchedName ? `<br>ნაპოვნია: <strong>${escHtml(data.matchedName)}</strong>` : ''}
+            </div>
+            <div class="yuka-weights-row">
+              ${data.weights.map(w => `<span class="yuka-weight-chip">${escHtml(w)}</span>`).join('')}
+            </div>
+          </div>
+          ${data.matchedImage ? `<img src="${escHtml(data.matchedImage)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px;margin-left:auto;flex-shrink:0;" />` : ''}
+        </div>
+
+        ${data.negatives.length > 0 ? `
+          <div class="yuka-section">
+            <div class="yuka-sec-head">
+              <span style="color:var(--promo-red);">უარყოფითი მხარეები</span>
+              <span class="section-count">${data.negatives.length}</span>
+            </div>
+            <div class="yuka-list">${data.negatives.map(renderFactorRow).join('')}</div>
+          </div>` : ''}
+
+        ${data.positives.length > 0 ? `
+          <div class="yuka-section">
+            <div class="yuka-sec-head">
+              <span style="color:var(--green);">დადებითი მხარეები</span>
+              <span class="section-count">${data.positives.length}</span>
+            </div>
+            <div class="yuka-list">${data.positives.map(renderFactorRow).join('')}</div>
+          </div>` : ''}
+
+        ${data.additives.length > 0 ? `
+          <div class="yuka-section">
+            <div class="yuka-sec-head">
+              <span>${data.type === 'cosmetic' ? 'საყურადღებო ნივთიერებები (INCI)' : 'დანამატები (E-ნომრები)'}</span>
+              <span class="section-count">${data.additives.length}</span>
+            </div>
+            <div class="yuka-list">${data.additives.map(renderAdditiveRow).join('')}</div>
+          </div>` : ''}
+
+        ${data.ingredientsText ? `
+          <div class="yuka-section">
+            <div class="yuka-sec-head"><span>შემადგენლობა</span></div>
+            <div class="yuka-ingredients-box">${escHtml(data.ingredientsText)}</div>
+          </div>` : ''}`;
+
+      openModal('yukaModal');
+    }
+    
     // =========================================================================
     // 11. PRODUCT DETAIL MODALS (SINGLE PRODUCT + SIDE-BY-SIDE COMPARE)
     // =========================================================================
@@ -10513,7 +11594,7 @@ if (isAldi && state.promoOnlySpecial) {
             ${thumbsHtml}
             ${sealsHtml}
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               ${prod.discountPct ? `<span class="badge badge-discount">${escHtml(prod.discountPct)}</span>` : ''}
               ${prod.promoDateText ? `<span class="badge badge-offer">${escHtml(prod.promoDateText)}</span>` : ''}
@@ -10524,6 +11605,7 @@ if (isAldi && state.promoOnlySpecial) {
               <span style="font-size:28px;font-weight:800;color:${prod.hasDiscount ? 'var(--promo-red)' : 'var(--brand-dark)'};">${fmtEuro(prod.price)}</span>
               ${prod.strikePrice ? `<span style="font-size:15px;color:var(--text-muted);text-decoration:line-through;">${fmtEuro(prod.strikePrice)} ${escHtml(prod.strikeLabel)}</span>` : ''}
             </div>
+            <div class="yuka-score-slot" id="yukaScoreSlot"></div>
             <div style="font-size:13px;line-height:1.68;color:#334155;overflow-wrap:anywhere;word-break:break-word;">${infoRows}</div>
             ${prod.shortDescription ? `<div style="font-size:13px;color:#0F172A;font-weight:500;">${escHtml(prod.shortDescription)}</div>` : ''}
             <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;">
@@ -10548,7 +11630,52 @@ if (isAldi && state.promoOnlySpecial) {
       });
 
       openModal('detailModal');
+
+      // Yuka შეფასების ჩატვირთვა და ღილაკის ჩვენება
+      const yukaSlot = document.getElementById('yukaScoreSlot');
+      const curYukaReq = ++yukaDetailReqId;
+      if (yukaSlot) {
+        yukaSlot.innerHTML = `
+          <div class="yuka-score-pill loading">
+            <div class="spinner" style="width:15px;height:15px;border-width:2px;"></div>
+            <span>შემადგენლობის შეფასება...</span>
+          </div>`;
+
+        fetchYukaAnalysisForProduct(prod).then(res => {
+          if (curYukaReq !== yukaDetailReqId) return;
+          const liveSlot = document.getElementById('yukaScoreSlot');
+          if (!liveSlot) return;
+
+          if (!res || res.unsupported) {
+            liveSlot.style.display = 'none';
+            return;
+          }
+
+          if (res.notFound) {
+            liveSlot.innerHTML = `
+              <div class="yuka-score-pill unavailable">
+                ${getYukaDotSvg('#94A3B8', 16)}
+                <span>შეფასების გარეშე</span>
+              </div>`;
+            return;
+          }
+
+          liveSlot.innerHTML = `
+            <button type="button" class="yuka-score-pill" id="openYukaDetailBtn" style="border-color:${res.style.border};background:${res.style.bg};">
+              ${getYukaDotSvg(res.style.color, 20)}
+              <span class="yuka-pill-num" style="color:${res.style.color};">${res.score}<span>/100</span></span>
+              <span class="yuka-pill-label" style="color:${res.style.color};border-color:${res.style.border};">${escHtml(res.style.label)}</span>
+              <span class="yuka-pill-arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </button>`;
+
+          const openBtn = document.getElementById('openYukaDetailBtn');
+          if (openBtn) openBtn.addEventListener('click', () => openYukaAnalysisModal(prod, res));
+        });
+      }
     }
+
 
     // Side-by-Side Compare Detail Modal (Maximized to 1cm margins + FULL product details)
     function openCompareGroupDetail(groupId) {
@@ -10978,11 +12105,12 @@ if (isAldi && state.promoOnlySpecial) {
     document.getElementById('printReceiptBtn').addEventListener('click', downloadReceiptPdf);
     document.getElementById('deleteListBtn').addEventListener('click', handleDeleteOpenedList);
 
-    document.getElementById('closeCategoriesModal').addEventListener('click', () => closeModal('categoriesModal'));
+document.getElementById('closeCategoriesModal').addEventListener('click', () => closeModal('categoriesModal'));
     document.getElementById('closeDetailModal').addEventListener('click', () => closeModal('detailModal'));
     document.getElementById('closeSysPopup').addEventListener('click', () => closeModal('systemPopupModal'));
+    document.getElementById('closeYukaModal').addEventListener('click', () => closeModal('yukaModal'));
 
-    ['compareStoresModal', 'categoriesModal', 'detailModal', 'systemPopupModal'].forEach(id => {
+    ['compareStoresModal', 'categoriesModal', 'detailModal', 'systemPopupModal', 'yukaModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
