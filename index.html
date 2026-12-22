@@ -637,6 +637,15 @@
   border-radius: 4px;
 }
 
+.badge-upcoming-offer {
+  background: var(--amber);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
     /* Promo Page Filter Bar */
     .promo-filters-bar {
       background: var(--surface);
@@ -4115,10 +4124,9 @@
       return items;
     }
 
-const ALDI_SPECIAL_SEEN_KEY = 'shogi_aldi_special_seen_v1';
+const ALDI_SPECIAL_SEEN_KEY = 'shogi_aldi_special_seen_v2';
 let aldiSpecialSeenCache = null;
 
-// ALDI-ს მუდმივი ასორტიმენტის (Sortiment) ოფიციალური Algolia lvl0 კატეგორიები
 const ALDI_SORTIMENT_LVL0_SET = new Set(
   CATEGORY_PROFILES.supermarket
     .map(c => c.lvl0)
@@ -4126,46 +4134,109 @@ const ALDI_SORTIMENT_LVL0_SET = new Set(
     .map(l => l.trim().toLowerCase())
 );
 
-function getAldiSpecialSeenMap() {
+function getAldiSpecialSeenStore() {
   if (aldiSpecialSeenCache) return aldiSpecialSeenCache;
   try {
-    aldiSpecialSeenCache = JSON.parse(localStorage.getItem(ALDI_SPECIAL_SEEN_KEY) || '{}') || {};
-  } catch (e) {
-    aldiSpecialSeenCache = {};
-  }
+    const raw = JSON.parse(localStorage.getItem(ALDI_SPECIAL_SEEN_KEY) || 'null');
+    if (raw && typeof raw === 'object' && raw.items && typeof raw.baselineAt === 'number') {
+      aldiSpecialSeenCache = raw;
+      return aldiSpecialSeenCache;
+    }
+  } catch (e) {}
+  aldiSpecialSeenCache = { baselineAt: Date.now(), items: {} };
+  try {
+    localStorage.setItem(ALDI_SPECIAL_SEEN_KEY, JSON.stringify(aldiSpecialSeenCache));
+  } catch (e) {}
   return aldiSpecialSeenCache;
 }
 
-function trackAldiSpecialDate(objectID, validFromIso) {
-  const map = getAldiSpecialSeenMap();
-  const key = String(objectID);
+function parseIsoLocalMidnight(isoStr) {
+  if (!isoStr) return NaN;
+  const parts = String(isoStr).split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return NaN;
+  return new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+}
 
-  if (!map[key]) {
-    map[key] = { ts: Date.now(), dateLabel: todayDateLabel() };
+function trackAldiSpecialDate(objectID, validFromIso, validUntilIso) {
+  const store = getAldiSpecialSeenStore();
+  const key = String(objectID);
+  const now = Date.now();
+
+  if (!store.items[key]) {
+    // პირველი გაშვებისას (პირველი 30 წამი) ყველა უკვე არსებული პროდუქტი ინიშნება როგორც ძველი/საბაზისო
+    const isBaseline = (now - store.baselineAt) < 30000;
+    store.items[key] = { ts: now, dateLabel: todayDateLabel(), isBaseline };
     try {
-      localStorage.setItem(ALDI_SPECIAL_SEEN_KEY, JSON.stringify(map));
+      localStorage.setItem(ALDI_SPECIAL_SEEN_KEY, JSON.stringify(store));
     } catch (e) {}
   }
 
+  const record = store.items[key];
+  const untilSuffix = validUntilIso ? ` (${fmtDayMonth(validUntilIso)}-მდე)` : '';
+
+  // 1. თუ ALDI-ს აქვს აქციის დაწყების ზუსტი თარიღი
   if (validFromIso) {
-    const isoTs = Date.parse(validFromIso + 'T00:00:00');
+    const isoTs = parseIsoLocalMidnight(validFromIso);
     if (Number.isFinite(isoTs)) {
+      const todayD = new Date();
+      const todayTs = new Date(todayD.getFullYear(), todayD.getMonth(), todayD.getDate()).getTime();
+      const diffDays = Math.round((todayTs - isoTs) / 86400000);
+
       const parts = validFromIso.split('-');
       const fullDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : validFromIso;
-      const isNew = (Date.now() - map[key].ts) < 48 * 3600 * 1000 && (Date.now() - isoTs) < 5 * 86400 * 1000;
-      return { ts: isoTs, dateLabel: fullDate, isNew };
+
+      if (diffDays < 0) {
+        // მომავალი თარიღია (ჯერ არ დაწყებულა)
+        return {
+          ts: isoTs,
+          text: `იწყება: ${fullDate}${untilSuffix}`,
+          badgeType: 'upcoming'
+        };
+      }
+
+      // უკვე მაღაზიაშია: „ახალი“ მხოლოდ მაშინ, თუ ბოლო 2 დღეში დაიწყო (0, 1 ან 2 დღის წინ)
+      return {
+        ts: isoTs,
+        text: `აქტიურია: ${fullDate}-დან${untilSuffix}`,
+        badgeType: diffDays <= 2 ? 'new' : ''
+      };
     }
   }
 
-  const isNew = (Date.now() - map[key].ts) < 48 * 3600 * 1000;
-  return { ts: map[key].ts, dateLabel: map[key].dateLabel, isNew };
+  // 2. თუ ALDI-ს თარიღი არ უწერია: მხოლოდ პირველი სკანირების შემდეგ ახალგამოჩენილს ეწერება თარიღი და „ახალი“
+  if (!record.isBaseline) {
+    const isFresh = (now - record.ts) < 48 * 3600 * 1000;
+    return {
+      ts: record.ts,
+      text: `დაემატა: ${record.dateLabel}`,
+      badgeType: isFresh ? 'new' : ''
+    };
+  }
+
+  return { ts: 0, text: '', badgeType: '' };
 }
 
+const ALDI_FOOD_PROMO_LABELS = new Set([
+  'ხილი და ბოსტნეული', 'რძის პროდუქტები', 'ხორცი და ძეხვეული',
+  'თევზი და ზღვის პროდუქტები', 'პური, საცხობი და საუზმე',
+  'სასმელები, ყავა და ჩაი', 'მარაგი და ბურღულეული', 'ტკბილეული და სნექები',
+  'ნაყინი და დესერტები', 'მზა კერძები', 'ალკოჰოლური სასმელები',
+  'ბიო პროდუქტები', 'ვეგანური პროდუქტები'
+]);
+
+// იცავს სამზარეულოს ნივთებს/ტექნიკას, რომელთა სახელშიც საკვების სიტყვა ურევია (მაგ. Kaffeemaschine, Brotkasten, Käsemesser)
+const ALDI_NONFOOD_OBJECT_RE = /(maschine|automat|kocher|eisen|ofen|grill|toaster|mixer|presse|schäumer|mühle|reibe|schneider|messer|besteck|topf|pfanne|bräter|backform|auflaufform|pizzastein|schneidebrett|obstschale|salatschüssel|suppenteller|kaffeetasse|kaffeebecher|thermobecher|eierbecher|weinglas|weingläser|sektglas|bierglas|trinkglas|gläser-?set|teekanne|kaffeekanne|thermoskanne|isolierkanne|trinkflasche|isolierflasche|brotdose|butterdose|vorratsdose|frischhaltedose|brotkasten|teebox|snackbox|käseglocke|tortenplatte|gewürzregal|weinkühler|kissen|decke|bettwäsche|handtuch|tischdecke|teppich|lampe|leuchte|werkzeug|schrauber|kleidung|shirt|hose|jacke|pullover|schuhe|socken|spielzeug)/i;
+
+// საკვების აუცილებელი სამართლებრივი/შემადგენლობის ნიშნები აღწერაში
+const ALDI_FOOD_LEGAL_RE = /(zutaten|nährwert|brennwert|\bkcal\b|\bkj\b|allergen|kann spuren von|fettgehalt|fett i\.?\s*tr|trockenmasse|mindestens haltbar|kühl lagern|gekühlt lagern|verzehrfertig|trinkfertig|zubereitungsempfehlung|alkoholgehalt|\bvol\.?\s*%|handelsklasse|\bhkl\.?\b|fanggebiet|fleischanteil|kakaogehalt|fruchtgehalt|speisesalz|zuckerzusatz|süßungsmittel|konservierungsstoff|geschmacksverstärker|lebensmittelunternehmer|backwaren)/i;
+
+// ცალობით გაყიდული საკვებისა და სასმელის დასახელებები (პური, ყველი, ძეხვი, ხილი, სასმელი და ა.შ.)
+const ALDI_FOOD_NAME_RE = /(brot|brötchen|baguette|ciabatta|croissant|brezel|laugen|toast|gebäck|kuchen|torte|muffin|donut|berliner|stollen|lebkuchen|spekulatius|plätzchen|keks|waffel|käse|gouda|emmentaler|edamer|cheddar|mozzarella|feta|camembert|brie|parmesan|frischkäse|butter|streichfett|margarine|milch|joghurt|quark|skyr|sahne|schmand|kefir|pudding|dessert|wurst|salami|schinken|speck|bacon|fleisch|hack|steak|schnitzel|braten|filet|hähnchen|huhn|pute|ente|gans|rind|schwein|lamm|aufschnitt|leberkäse|frikadelle|fisch|lachs|forelle|hering|makrele|thunfisch|garnelen|shrimps|\beier\b|obst|gemüse|apfel|äpfel|banane|birne|traube|erdbeer|himbeer|heidelbeer|blaubeer|orange|mandarine|clementine|zitrone|limette|kiwi|mango|avocado|ananas|melone|pfirsich|kirsch|pflaume|tomate|kartoffel|zwiebel|knoblauch|gurke|paprika|karotte|möhre|brokkoli|blumenkohl|spinat|salat|rucola|zucchini|aubergine|champignon|pilze|lauch|kohl|sellerie|radieschen|ingwer|kräuter|nudeln|pasta|spaghetti|penne|fusilli|lasagne|pizza|flammkuchen|suppe|eintopf|\breis\b|mehl|zucker|honig|marmelade|konfitüre|aufstrich|müsli|cornflakes|haferflocken|schoko|praline|riegel|chips|flips|cracker|popcorn|nüsse|mandeln|cashew|pistazi|erdnuss|bonbon|gummibär|fruchtgummi|lakritz|eiscreme|speiseeis|sorbet|kaffee|espresso|cappuccino|\btee\b|kakao|wasser|saft|nektar|smoothie|cola|limonade|schorle|eistee|energy|bier|pils|wein|sekt|prosecco|champagne|glühwein|vodka|wodka|whisky|whiskey|\brum\b|\bgin\b|likör|aperitif|aperol|schnaps|spirituose|pesto|sauce|soße|ketchup|senf|mayonnaise|essig|olivenöl|rapsöl|speiseöl|antipasti|hummus|tofu|oliven|pommes|nuggets)/i;
+
 function classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot) {
-  // 1. აუცილებლად უნდა ეკუთვნოდეს ALDI-ს Angebote-ს
+  // 1. მხოლოდ ALDI-ს დროებითი შეთავაზებები (არა მუდმივი Sortiment)
   if (!isExplicitAngebot) return false;
 
-  // 2. არ უნდა ეკუთვნოდეს მუდმივ ასორტიმენტს (Sortiment)
   const mainCat = String(hit.mainCategoryID || '').trim().toLowerCase();
   const catIds = (Array.isArray(hit.categoryIDs) ? hit.categoryIDs : []).map(c => String(c).trim().toLowerCase());
   const lvl0 = (parsed.lvl0 || []).map(l => String(l).trim().toLowerCase());
@@ -4176,12 +4247,46 @@ function classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot) {
 
   if (isInSortiment) return false;
 
-  // 3. თუ ჩვეულებრივი ფასდაკლებაა (არა UVP), მაშინ ფასდაკლებული საქონელია და არა დროებითი შეთავაზება
-  const isUvp = /uvp/i.test(parsed.strikeLabel || '');
-  const hasOwnPriceDrop = (Boolean(parsed.strikePrice) && !isUvp)
-    || (Array.isArray(hit.promotionPrices) && hit.promotionPrices.length > 0 && !isUvp);
+  // 2. საკვების უპირობო ტექნიკური ნიშნები (მაცივარი, გაყინული, Pfand, Nutri-Score, წონა/მოცულობა)
+  const baseArr = [
+    ...(Array.isArray(hit.currentPrice?.basePrice) ? hit.currentPrice.basePrice : []),
+    ...(Array.isArray(hit.promotionPrices?.[0]?.basePrice) ? hit.promotionPrices[0].basePrice : [])
+  ];
+  const hasWeightOrVolumeBasePrice = baseArr.some(bp =>
+    /(kg|(?:\b|\d)g\b|liter|(?:\b|\d)l\b|ml|cl|dl)/i.test(String(bp?.basePriceScale || ''))
+  );
 
-  if (hasOwnPriceDrop) return false;
+  if (
+    hasWeightOrVolumeBasePrice
+    || parsed.isCooling
+    || parsed.isFreezing
+    || parsed.depositValue > 0
+    || Boolean(parsed.drainedWeight)
+    || Boolean(parsed.nutriScore)
+  ) {
+    return false;
+  }
+
+  // 3. თუ აშკარა ნივთი/ტექნიკაა (მაგ. Kaffeemaschine, Brotkasten, Käsemesser) -> ვაჩვენებთ
+  const nameText = String(parsed.name || '');
+  if (ALDI_NONFOOD_OBJECT_RE.test(nameText)) return true;
+
+  // 4. თუ შეფუთვა სუფთა წონა/მოცულობაა (მაგ. "250 g", "500-ml-Flasche", მაგრამ არა "200 g/m²") -> გამოვრიცხავთ
+  if (/(?:^|\s)(?:ca\.?\s*)?(?:\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?[\s-]*(?:kg|g|ml|cl|dl|l|liter)(?=\b|-)(?!\s*\/)/i.test(parsed.salesUnit || '')) {
+    return false;
+  }
+
+  // 5. ვამოწმებთ ALDI-ს legalInformation-სა და აღწერას (Zutaten, kcal, Allergene, vol.%, Handelsklasse...)
+  const legalText = typeof hit.legalInformation === 'string'
+    ? hit.legalInformation
+    : (hit.legalInformation ? JSON.stringify(hit.legalInformation) : '');
+  const descBundle = `${parsed.shortDescription || ''} ${parsed.longDescription || ''} ${legalText}`;
+  if (ALDI_FOOD_LEGAL_RE.test(descBundle)) return false;
+
+  // 6. საბოლოო დაცვა ცალობით გაყიდული საკვებისთვის (პური, ყველი, ძეხვი, ტკბილეული, სასმელი)
+  const promoCat = inferPromoCategoryLabel(parsed);
+  if (ALDI_FOOD_PROMO_LABELS.has(promoCat)) return false;
+  if (ALDI_FOOD_NAME_RE.test(nameText)) return false;
 
   return true;
 }
@@ -4278,14 +4383,14 @@ const isExplicitAngebot = hit.mainCategoryID === 'Angebote'
 
 parsed.isSpecialOffer = classifyAldiSpecialOffer(hit, parsed, isExplicitAngebot);
       if (parsed.isSpecialOffer) {
-        const tracked = trackAldiSpecialDate(parsed.objectID, validFromIso);
+        const tracked = trackAldiSpecialDate(parsed.objectID, validFromIso, validUntilIso);
         parsed.specialAddedTs = tracked.ts;
-        parsed.specialAddedDateLabel = tracked.dateLabel;
-        parsed.isNewSpecialOffer = tracked.isNew;
+        parsed.specialDateText = tracked.text;
+        parsed.specialBadgeType = tracked.badgeType;
       } else {
         parsed.specialAddedTs = 0;
-        parsed.specialAddedDateLabel = '';
-        parsed.isNewSpecialOffer = false;
+        parsed.specialDateText = '';
+        parsed.specialBadgeType = '';
       }
       state.productMap.set(parsed.mapKey, parsed);
       return parsed;
@@ -8906,13 +9011,13 @@ state.promoOnlySpecial = false;
           <div class="card-body">
             <div class="card-title" ${detailAttr}>${escHtml(p.name)}</div>
             <div class="card-unit">${escHtml(p.salesUnit)}${p.shortDescription ? (p.salesUnit ? ' • ' : '') + escHtml(p.shortDescription.split('\n')[0]) : ''}</div>
-            ${p.promoDateText && !isCompareCard ? `<div class="card-promo-date">${escHtml(p.promoDateText)}</div>` : ''}
-            ${state.viewMode === 'promos' && state.promoOnlySpecial && p.specialAddedDateLabel
-  ? `<div class="card-added-date">
-       დაემატა: ${escHtml(p.specialAddedDateLabel)}
-       ${p.isNewSpecialOffer ? '<span class="badge-new-offer">ახალი</span>' : ''}
-     </div>`
-  : ''}
+${state.viewMode === 'promos' && state.promoOnlySpecial && p.specialDateText
+              ? `<div class="card-added-date">
+                   ${escHtml(p.specialDateText)}
+                   ${p.specialBadgeType === 'new' ? '<span class="badge-new-offer">ახალი</span>' : ''}
+                   ${p.specialBadgeType === 'upcoming' ? '<span class="badge-upcoming-offer">მალე</span>' : ''}
+                 </div>`
+              : (p.promoDateText && !isCompareCard ? `<div class="card-promo-date">${escHtml(p.promoDateText)}</div>` : '')}
             ${priceBlockHtml}
           </div>
         </article>`;
