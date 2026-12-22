@@ -9138,7 +9138,7 @@ const isAldi = state.currentStoreId === 'aldi_nord';
         ${isAldi ? `
           <button class="special-promo-btn ${state.promoOnlySpecial ? 'active' : ''}" id="aldiSpecialPromosBtn">
             ${getIconSvg('sparkle', 14)}
-            სააქციო პროდუქტი${specialCount > 0 ? ` (${specialCount})` : ''}
+            სააქციო${specialCount > 0 ? ` (${specialCount})` : ''}
           </button>
         ` : ''}`;
 
